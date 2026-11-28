@@ -85,9 +85,9 @@ Done when
 DELETE /threads/<id> answers with 204 and an empty body,
 and GET /threads/abc answers with 400.
 
-Before	            After
-findOneBy({ id })   >> findOne({ where, relations })
-Only thread columns	>> Thread + comments
+Before	              After
+findOneBy({ id })     >> findOne({ where, relations })
+Only thread columns	 >> Thread + comments
 comments missing	  >> comments loaded
 TypeScript error	  >> Correct response structure
 
