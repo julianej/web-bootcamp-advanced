@@ -1,3 +1,6 @@
+<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/6a1564d3-49e0-44d1-afee-04358e377630" />
+<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/db594217-a912-42e3-9cbc-c17b4a987b19" />
+<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/9f2bb491-a2c9-44b8-9f22-640270d10878" />
 # web-nest-js-typeorm
 
 To install dependencies:
