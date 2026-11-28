@@ -1,3 +1,4 @@
+
 # web-nest-js-typeorm
 
 To install dependencies:
@@ -83,7 +84,18 @@ as if the thread had been deleted. Both mislead their code.
 Done when
 DELETE /threads/<id> answers with 204 and an empty body,
 and GET /threads/abc answers with 400.
+
+Before	            After
+findOneBy({ id })   >> findOne({ where, relations })
+Only thread columns	>> Thread + comments
+comments missing	  >> comments loaded
+TypeScript error	  >> Correct response structure
+
 ```
+
+<img width="2856" height="1522" alt="Bildschirmfoto 2026-11-28 um 18 13 45" src="https://github.com/user-attachments/assets/49617796-80e7-4dd8-a299-65fe407285e0" />
+<img width="2840" height="1528" alt="Bildschirmfoto 2026-11-28 um 18 29 35" src="https://github.com/user-attachments/assets/718af2c7-962a-460f-9efa-8fdcd3e84660" />
+<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/9f2bb491-a2c9-44b8-9f22-640270d10878" />
 
 Task05
 ```bash
