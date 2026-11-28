@@ -66,7 +66,12 @@ The new column of the Thread entity:
 
 @Column({ type: "text", nullable: true })
 moderationNote: string | null;
+
+needs migration/598798ß0.ts
 ```
+
+<img width="2554" height="1126" alt="Bildschirmfoto 2026-11-28 um 16 13 39" src="https://github.com/user-attachments/assets/7fcd4cb8-4b62-4300-98a3-a7fc3f31fde2" />
+
 
 Task04
 ```bash
