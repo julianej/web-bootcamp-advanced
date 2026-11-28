@@ -27,9 +27,7 @@ import { ThreadResponseDto } from './thread-response.dto.js';
 
 
 // An empty database is the normal start. If you want sample threads to try things out,
-const sampleThreads: Pick<
-  Thread,
-  'title' | 'author' | 'body'>[] = [
+const sampleThreads: Pick<Thread, 'title' | 'author' | 'body'>[] = [
   {
     title: "Tabs or spaces, final answer?",
     author: "pixelpirate",
@@ -150,6 +148,15 @@ async update(
   }
 
   this.threads.merge(thread, dto);
+
+// OR EXPLICIT
+//   if (dto.title !== undefined) {
+//   thread.title = dto.title;
+// }
+
+// if (dto.body !== undefined) {
+//   thread.body = dto.body;
+// }
 
   const updatedThread = await this.threads.save(thread);
 

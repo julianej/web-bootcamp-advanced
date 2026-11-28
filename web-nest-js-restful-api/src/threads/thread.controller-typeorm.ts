@@ -74,6 +74,11 @@ async findAll(
   );
 }
 
+// STATIC ROUTE /threads/authors
+@Get('authors')
+  findAllAuthors() {
+    return this.threadsService.findAllAuthors();
+}
 
 // ------- OLD: payload type: ------- //
 // @Get(':id')
