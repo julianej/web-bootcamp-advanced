@@ -84,13 +84,16 @@ Done when
 DELETE /threads/<id> answers with 204 and an empty body,
 and GET /threads/abc answers with 400.
 
-Before	After
+Before	            After
 findOneBy({ id })   >> findOne({ where, relations })
 Only thread columns	>> Thread + comments
 comments missing	  >> comments loaded
 TypeScript error	  >> Correct response structure
 
 ```
+
+<img width="2856" height="1522" alt="Bildschirmfoto 2026-11-28 um 18 13 45" src="https://github.com/user-attachments/assets/49617796-80e7-4dd8-a299-65fe407285e0" />
+
 
 Task05
 ```bash
