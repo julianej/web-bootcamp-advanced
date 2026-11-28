@@ -5,12 +5,15 @@ import {
   Delete,
   Body,
   Param,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 
 import { CommentsService } from './comments.service.js';
 import type { Comment } from './comments.type.js';
 import { CreateCommentDto } from './create-comment.dto.js';
 
+import { plainToInstance } from 'class-transformer';
+import { CommentResponseDto } from './comment-response.dto.js';
 
 // @Controller('comments')
 // export class CommentsController {
@@ -26,30 +29,43 @@ export class CommentsController {
     private readonly commentsService: CommentsService,
   ) {}
 
+@Get()
+findAll(
+  @Param('id', ParseUUIDPipe) threadId: string,
+): Promise<Comment[]> {
+  return this.commentsService.findByThread(threadId);
+}
+
   // /threads/:id/comments/:commentId
-  @Get(':commentId')
-  findById(
-    @Param('commentId') commentId: string,
-  ): Promise<Comment> {
-    return this.commentsService.findById(commentId);
-  }
+@Get(':commentId')
+findById(
+  @Param('commentId', ParseUUIDPipe) commentId: string,
+): Promise<Comment> {
+  return this.commentsService.findById(commentId);
+}
 
 // OLD //  @Get(':id')
 // findById(@Param('id') id: string): Comment {
 
-  @Post()
-  create(
-    @Param('id') threadId: string,
+@Post()
+  async create(
+    @Param('id', ParseUUIDPipe) threadId: string,
     @Body() payload: CreateCommentDto,
   ) {
     return this.commentsService.create(threadId, payload);
   }
 
-  @Delete(':commentId')
-  markDeleted(
-    @Param('commentId') commentId: string,
-  ): Promise<Comment> {
-    return this.commentsService.markDeleted(commentId);
+  @Delete(':id')
+  async remove(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<CommentResponseDto> {
+    const comment = await this.commentsService.remove(id);
+
+    return plainToInstance(
+      CommentResponseDto,
+      comment,
+      { excludeExtraneousValues: true },
+    );
   }
 }
 

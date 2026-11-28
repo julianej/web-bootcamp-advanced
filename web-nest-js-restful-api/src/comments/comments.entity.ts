@@ -29,6 +29,9 @@ export class Comment {
   @CreateDateColumn()
   createdAt: Date;
 
+  @Column({ type: 'datetime', nullable: true })
+  deletedAt: Date | null;
+
   @Column()
   threadId: string;
 

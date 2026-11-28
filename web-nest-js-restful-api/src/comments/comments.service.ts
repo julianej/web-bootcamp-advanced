@@ -1,5 +1,4 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-
 import { Comment } from './comments.entity.js';
 import { CreateCommentDto } from './create-comment.dto.js';
 // import type { CommentPayload } from './comments.entity.js';
@@ -19,6 +18,13 @@ export class CommentsService {
   @InjectRepository(Comment)
     private readonly commentsRepository: Repository<Comment>,
   ) {}
+
+  
+  async findAll(threadId: string): Promise<Comment[]> {
+    return this.commentsRepository.find({
+      where: { threadId },
+    });
+  }
 
   // findById(id: string): Comment {
   // const comment = this.commentsRepository.findById(id);
@@ -67,19 +73,35 @@ async findByThread(threadId: string): Promise<Comment[]> {
   // }
 
   // DELETE /comments/:id
-  async markDeleted(id: string): Promise<Comment> {
-    const comment = await this.findById(id);
 
-    comment.body = 'deleted';
+  // markDeleted() replaces the comment body with 'deleted'.
+  // async markDeleted(id: string): Promise<Comment> {
+  //   const comment = await this.findById(id);
 
-    return this.commentsRepository.save(comment);
-  }
+  //   comment.body = 'deleted';
+
+  //   return this.commentsRepository.save(comment);
+  // }
+
 
   async deleteByThread(threadId: string): Promise<void> {
     await this.commentsRepository.delete({
       threadId,
     });
   }
+
+async remove(id: string): Promise<Comment> {
+  const comment = await this.commentsRepository.findOneBy({ id });
+
+  if (!comment) {
+    throw new NotFoundException('Comment not found');
+  }
+
+  comment.deletedAt = new Date();
+
+  return this.commentsRepository.save(comment);
+}
+
 
   // Count comments belonging to one thread
   async countByThread(threadId: string): Promise<number> {

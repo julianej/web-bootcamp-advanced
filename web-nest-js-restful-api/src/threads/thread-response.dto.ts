@@ -37,6 +37,11 @@ export class ThreadResponseDto {
 
   @Expose()
   createdAt: Date;
+
+  // ADD THIS
+  @Expose()
+  @Type(() => CommentResponseDto)
+  comments: CommentResponseDto[];
 }
 
 // ========================================
@@ -50,8 +55,9 @@ export class ThreadResponseDto {
 //   comments: CommentResponseDto[];
 // }
 
-export class ThreadWithCommentsResponseDto extends ThreadResponseDto {
-  @Expose()
-    @Type(() => CommentResponseDto)
-    comments: CommentResponseDto[];
-}
+// NOT LIKE THIS
+// export class ThreadWithCommentsResponseDto extends ThreadResponseDto {
+//   @Expose()
+//     @Type(() => CommentResponseDto)
+//     comments: CommentResponseDto[];
+// }

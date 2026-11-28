@@ -73,6 +73,9 @@ export class ThreadsService implements OnApplicationBootstrap {
 async findAll(author?: string): Promise<ThreadResponseDto[]> {
   const threads = await this.threads.find({
     where: author !== undefined ? { author } : {},
+    relations: {
+      comments: true,
+    },
     order: {
       createdAt: 'DESC',
     },
@@ -133,25 +136,22 @@ async update(
   id: string,
   dto: UpdateThreadDto,
 ): Promise<ThreadResponseDto> {
-  const thread = await this.threads.findOneBy({ id });
+  const thread = await this.threads.findOne({
+    where: { id },
+    relations: {
+      comments: true,
+    },
+  });
 
   if (!thread) {
-    throw new NotFoundException(`Thread with ID ${id} not found`);
+    throw new NotFoundException(
+      `Thread with ID ${id} not found`,
+    );
   }
 
   this.threads.merge(thread, dto);
-  //  Only update title and body
-  // check for !== undefined
-  // if (changes.title !== undefined) {
-  //   thread.title = changes.title;
-  // }
-
-  // if (changes.body !== undefined) {
-  //   thread.body = changes.body;
-  // }
 
   const updatedThread = await this.threads.save(thread);
-
 
   // return this.threadsRepository.save(thread);
   // return this.threads.save(thread);
@@ -203,6 +203,8 @@ async remove(id: string): Promise<void> {
       author: thread.author,
       body: thread.body,
       createdAt: thread.createdAt,
+      // COMMENTS
+      comments: thread.comments ?? [],
     };
   }
 }

@@ -9,14 +9,19 @@ import {
   Body,
   Patch,
   Param,
-  Query
+  Query,
+  ParseUUIDPipe,
+  HttpStatus,
+  HttpCode,
 } from '@nestjs/common';
 
 // DTOs
 import { CreateCommentDto } from '../comments/create-comment.dto.js';
+import { CommentResponseDto } from '../comments/comment-response.dto.js';
+
 import { CreateThreadDto } from './create-thread.dto.js';
 import { UpdateThreadDto } from './update-thread.dto.js';
-import { ThreadResponseDto, ThreadWithCommentsResponseDto } from './thread-response.dto.js';
+import { ThreadResponseDto} from './thread-response.dto.js';
 
 // Service
 import { ThreadsService } from './thread.service-typeorm.js';
@@ -56,10 +61,10 @@ export class ThreadsController {
 
 
 // GET /threads
-  @Get()
-  async findAll(
+@Get()
+async findAll(
   @Query('author') author?: string,
-  ): Promise<ThreadResponseDto[]> {
+): Promise<ThreadResponseDto[]> {
   const threads = await this.threadsService.findAll(author);
 
   return plainToInstance(
@@ -80,7 +85,9 @@ export class ThreadsController {
 
 
 @Get(':id')
-async findOne(@Param('id') id: string): Promise<ThreadResponseDto> {
+async findOne(
+  @Param('id', ParseUUIDPipe) id: string,
+): Promise<ThreadResponseDto> {
   const thread = await this.threadsService.findOne(id);
 
   return plainToInstance(
@@ -136,21 +143,23 @@ async findOne(@Param('id') id: string): Promise<ThreadResponseDto> {
   //   return this.threadsService.addComment(threadId, payload);
   // }
 
-  // POST /threads/:threadId/comments
-  @Post(':threadId/comments')
-  async addComment(
-  @Param('threadId') threadId: string,
+// POST /threads/:threadId/comments
+@Post(':threadId/comments')
+async addComment(
+  @Param('threadId', ParseUUIDPipe) threadId: string,
   @Body() payload: CreateCommentDto,
-  ): Promise<ThreadWithCommentsResponseDto> {
-  const thread = await this.threadsService.addComment(threadId, payload);
+): Promise<ThreadResponseDto> {
+  const thread = await this.threadsService.addComment(
+    threadId,
+    payload,
+  );
 
   return plainToInstance(
-    ThreadWithCommentsResponseDto,
+    ThreadResponseDto,
     thread,
     { excludeExtraneousValues: true },
   );
-
-  }
+}
 
   // ------- OLD: payload type update: ------- //
   // @Patch(':id')
@@ -173,10 +182,10 @@ async findOne(@Param('id') id: string): Promise<ThreadResponseDto> {
   // }
 
 
-  // PATCH /threads/:id
+// PATCH /threads/:id
 @Patch(':id')
-  async update(
-  @Param('id') id: string,
+async update(
+  @Param('id', ParseUUIDPipe) id: string,
   @Body() changes: UpdateThreadDto,
   ): Promise<ThreadResponseDto> {
   const thread = await this.threadsService.update(id, changes);
@@ -188,8 +197,15 @@ async findOne(@Param('id') id: string): Promise<ThreadResponseDto> {
   );
 }
 
+  // @Delete(':id')
+  // remove(@Param('id') id: string): Promise<void> {
+  //   return this.threadsService.remove(id);
+  // }
   @Delete(':id')
-  remove(@Param('id') id: string): Promise<void> {
-    return this.threadsService.remove(id);
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async remove(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<void> {
+    await this.threadsService.remove(id);
   }
 }

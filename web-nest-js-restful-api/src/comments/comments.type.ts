@@ -4,6 +4,7 @@ export interface Comment {
   author: string;
   body: string;
   createdAt: Date;
+  deletedAt: Date | null;
 }
 
 
@@ -13,7 +14,6 @@ export interface Comment {
 // export type CommentPayload = Pick<Comment, 'author' | 'body'>;
 
 // This tells TypeScript:
-// - title must exist.
 // - author must exist.
 // - body must exist.
 
