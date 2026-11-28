@@ -83,6 +83,13 @@ as if the thread had been deleted. Both mislead their code.
 Done when
 DELETE /threads/<id> answers with 204 and an empty body,
 and GET /threads/abc answers with 400.
+
+Before	After
+findOneBy({ id })   >> findOne({ where, relations })
+Only thread columns	>> Thread + comments
+comments missing	  >> comments loaded
+TypeScript error	  >> Correct response structure
+
 ```
 
 Task05
