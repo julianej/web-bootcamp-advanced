@@ -1,6 +1,4 @@
-<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/6a1564d3-49e0-44d1-afee-04358e377630" />
-<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/db594217-a912-42e3-9cbc-c17b4a987b19" />
-<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/9f2bb491-a2c9-44b8-9f22-640270d10878" />
+
 # web-nest-js-typeorm
 
 To install dependencies:
@@ -97,7 +95,7 @@ TypeScript error	  >> Correct response structure
 
 <img width="2856" height="1522" alt="Bildschirmfoto 2026-11-28 um 18 13 45" src="https://github.com/user-attachments/assets/49617796-80e7-4dd8-a299-65fe407285e0" />
 <img width="2840" height="1528" alt="Bildschirmfoto 2026-11-28 um 18 29 35" src="https://github.com/user-attachments/assets/718af2c7-962a-460f-9efa-8fdcd3e84660" />
-
+<img width="2826" height="1524" alt="Bildschirmfoto 2026-11-28 um 18 47 42" src="https://github.com/user-attachments/assets/9f2bb491-a2c9-44b8-9f22-640270d10878" />
 
 Task05
 ```bash
