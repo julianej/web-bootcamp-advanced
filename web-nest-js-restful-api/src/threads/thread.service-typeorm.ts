@@ -1,9 +1,13 @@
+
+// ThreadsService handles business logic.
+
 import {
   Injectable,
   NotFoundException,
   OnApplicationBootstrap,
 } from '@nestjs/common';
 
+// migrated from your custom repository to TypeORM's injected Repository.
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
@@ -19,17 +23,13 @@ import { UpdateThreadDto } from './update-thread.dto.js';
 // import type { ThreadChanges } from './thread.entity.js';
 // import { ThreadPayload } from './thread.entity.js';
 
+import { ThreadResponseDto } from './thread-response.dto.js';
 
-
-export type ThreadWithComments = Thread & {
-  comments: Comment[];
-};
 
 // An empty database is the normal start. If you want sample threads to try things out,
 const sampleThreads: Pick<
   Thread,
-  'title' | 'author' | 'body'
->[] = [
+  'title' | 'author' | 'body'>[] = [
   {
     title: "Tabs or spaces, final answer?",
     author: "pixelpirate",
@@ -56,37 +56,60 @@ export class ThreadsService implements OnApplicationBootstrap {
     private readonly commentsService: CommentsService,
   ) {}
 
-  // GET /threads
-  // Every repository method returns a Promise.
-  async findAll(author?: string): Promise<Thread[]> {
-  return this.threads.find({
+// GET /threads
+// Every repository method returns a Promise.
+
+// returns complete Thread entities:
+
+//   async findAll(author?: string): Promise<Thread[]> {
+//   return this.threads.find({
+//     where: author !== undefined ? { author } : {},
+//     order: {
+//       createdAt: 'DESC',
+//     },
+//   });
+// }
+
+async findAll(author?: string): Promise<ThreadResponseDto[]> {
+  const threads = await this.threads.find({
     where: author !== undefined ? { author } : {},
     order: {
       createdAt: 'DESC',
     },
   });
+
+  return threads.map((thread) => this.toThreadResponse(thread));
 }
 
   // TypeORM database operations are asynchronous. That's why we now use:
   // Finds the existing thread
   // GET /threads/:id
   async findOne(id: string): Promise<ThreadWithComments> {
-    const thread = await this.threads.findOneBy({ id });
+    const thread = await this.threads.findOne({
+      where: { id },
+      relations: ['comments'],
+    });
 
     if (!thread) {
-      throw new NotFoundException(`Thread with ID ${id} not found`);
+      throw new NotFoundException(`Thread ${id} not found`);
     }
 
-    // PROPERTY: findBYThread
-  const comments = await this.commentsService.findByThread(id);
+    return thread;
+  }
 
-  return {
-    ...thread,
-    comments,
-  };
+// POST /threads
+// create(data: ThreadPayload): Thread {
+//   return this.threadsRepository.create(data);
+// }
+
+async create(payload: CreateThreadDto): Promise<ThreadResponseDto> {
+  const thread = this.threads.create(payload);
+  const savedThread = await this.threads.save(thread);
+
+  return this.toThreadResponse(savedThread);
 }
 
-  // POST /threads/:id/comments
+// POST /threads/:id/comments
 async addComment(
   threadId: string,
   payload: CreateCommentDto,
@@ -104,22 +127,12 @@ async addComment(
   return this.commentsService.create(threadId, payload);
 }
 
-// POST /threads
-// create(data: ThreadPayload): Thread {
-//   return this.threadsRepository.create(data);
-// }
-
-async create(payload: CreateThreadDto): Promise<Thread> {
-  const thread = this.threads.create(payload);
-  return this.threads.save(thread);
-}
-
 // PATCH /threads/:id
 // NEW
 async update(
   id: string,
   dto: UpdateThreadDto,
-): Promise<Thread> {
+): Promise<ThreadResponseDto> {
   const thread = await this.threads.findOneBy({ id });
 
   if (!thread) {
@@ -137,8 +150,12 @@ async update(
   //   thread.body = changes.body;
   // }
 
+  const updatedThread = await this.threads.save(thread);
+
+
   // return this.threadsRepository.save(thread);
-  return this.threads.save(thread);
+  // return this.threads.save(thread);
+  return this.toThreadResponse(updatedThread);
 }
 
 // GET /authors
@@ -169,7 +186,7 @@ async remove(id: string): Promise<void> {
   await this.commentsService.deleteByThread(id);
 }
 
-  // FOR TESTING SAMPLE DATA
+// FOR TESTING SAMPLE DATA
   async onApplicationBootstrap(): Promise<void> {
     if ((await this.threads.count()) > 0) return;
 
@@ -177,8 +194,24 @@ async remove(id: string): Promise<void> {
 
     await this.threads.save(threads);
   }
+
+// FPRIVAT moderationNote
+  private toThreadResponse(thread: Thread): ThreadResponseDto {
+    return {
+      id: thread.id,
+      title: thread.title,
+      author: thread.author,
+      body: thread.body,
+      createdAt: thread.createdAt,
+    };
+  }
 }
 
 export type ThreadWithCommentCount = Thread & {
   commentCount: number;
+};
+
+
+export type ThreadWithComments = Thread & {
+  comments: Comment[];
 };

@@ -8,8 +8,10 @@ import {
 } from 'typeorm';
 
 import type { Relation } from 'typeorm';
-
 import { Comment } from '../comments/comments.entity.js';
+
+// A thread in a response has the fields id, title, author, body, 
+// and createdAt, and in GET /threads/:id also comments. If your list shows commentCount, it stays.
 
 @Entity('threads')
 export class Thread {
@@ -25,6 +27,15 @@ export class Thread {
   @Column()
   body: string;
 
+  // Fix: Explicitly declare the column type
+  // This explicitly tells TypeORM to create a SQLite TEXT column.
+  @Column({
+    type: 'text',
+    nullable: true,
+    default: null,
+  })
+  moderationNote: string | null;
+
   @CreateDateColumn()
   createdAt: Date;
 
@@ -32,6 +43,7 @@ export class Thread {
     () => Comment,
     (comment) => comment.thread,
   )
+
   comments: Relation<Comment[]>;
 }
 

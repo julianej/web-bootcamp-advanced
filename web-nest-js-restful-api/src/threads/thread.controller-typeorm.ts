@@ -1,4 +1,3 @@
-
 import {
   Controller,
   Get,
@@ -10,21 +9,23 @@ import {
   Query,
 } from '@nestjs/common';
 
-// IMPORT DTO
+import { plainToInstance } from 'class-transformer';
+
+// Request DTOs
 import { CreateCommentDto } from '../comments/create-comment.dto.js';
 import { CreateThreadDto } from './create-thread.dto.js';
-
-import { ThreadsService } from './thread.service-typeorm.js';
-import type { ThreadWithComments } from './thread.service-typeorm.js';
-
-import { Thread } from './thread.entity.js';
 import { UpdateThreadDto } from './update-thread.dto.js';
-// import type { ThreadPayload, ThreadChanges,} from './thread.entity.js';
 
-import type {
-  // CommentPayload,
-  Comment as ThreadComment,
-} from '../comments/comments.type.js';
+// Response DTOs
+import {
+  ThreadResponseDto,
+  ThreadWithCommentsResponseDto,
+} from './thread-response.dto.js';
+
+import { CommentResponseDto } from '../comments/comment-response.dto.js';
+
+// Service
+import { ThreadsService } from './thread.service-typeorm.js';
 
 @Controller('threads')
 export class ThreadsController {
@@ -32,53 +33,79 @@ export class ThreadsController {
     private readonly threadsService: ThreadsService,
   ) {}
 
+  // GET /threads
   @Get()
-  findAll(
+  async findAll(
     @Query('author') author?: string,
-  ): Promise<Thread[]> {
-    return this.threadsService.findAll(author);
+  ): Promise<ThreadResponseDto[]> {
+    const threads = await this.threadsService.findAll(author);
+
+    return plainToInstance(
+      ThreadResponseDto,
+      threads,
+      { excludeExtraneousValues: true },
+    );
   }
 
+  // GET /threads/:id
   @Get(':id')
-  findOne(
+  async findOne(
     @Param('id') id: string,
-  ): Promise<ThreadWithComments> {
-    return this.threadsService.findOne(id);
+  ): Promise<ThreadWithCommentsResponseDto> {
+    const thread = await this.threadsService.findOne(id);
+
+    return plainToInstance(
+      ThreadWithCommentsResponseDto,
+      thread,
+      { excludeExtraneousValues: true },
+    );
   }
 
-  // @Post()
-  // create(
-  //   @Body() body: ThreadPayload,
-  // ): Promise<Thread> {
-  //   return this.threadsService.create(body);
-  // }
-
+  // POST /threads
   @Post()
-  create(
+  async create(
     @Body() payload: CreateThreadDto,
-  ): Promise<Thread> {
-    return this.threadsService.create(payload);
+  ): Promise<ThreadResponseDto> {
+    const thread = await this.threadsService.create(payload);
+
+    return plainToInstance(
+      ThreadResponseDto,
+      thread,
+      { excludeExtraneousValues: true },
+    );
   }
 
+  // POST /threads/:threadId/comments
   @Post(':threadId/comments')
-  addComment(
+  async addComment(
     @Param('threadId') threadId: string,
-    // @Body() payload: CommentPayload,
     @Body() payload: CreateCommentDto,
-  ): Promise<ThreadComment> {
-    return this.threadsService.addComment(threadId, payload);
+  ): Promise<ThreadWithCommentsResponseDto> {
+    const thread = await this.threadsService.addComment(threadId, payload);
+
+    return plainToInstance(
+      ThreadWithCommentsResponseDto,
+      thread,
+      { excludeExtraneousValues: true },
+    );
   }
 
-
+  // PATCH /threads/:id
   @Patch(':id')
-  update(
+  async update(
     @Param('id') id: string,
-    // @Body() changes: ThreadChanges,
-     @Body() changes: UpdateThreadDto,
-  ): Promise<Thread> {
-    return this.threadsService.update(id, changes);
+    @Body() changes: UpdateThreadDto,
+  ): Promise<ThreadResponseDto> {
+    const thread = await this.threadsService.update(id, changes);
+
+    return plainToInstance(
+      ThreadResponseDto,
+      thread,
+      { excludeExtraneousValues: true },
+    );
   }
 
+  // DELETE /threads/:id
   @Delete(':id')
   remove(@Param('id') id: string): Promise<void> {
     return this.threadsService.remove(id);

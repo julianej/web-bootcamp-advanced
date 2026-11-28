@@ -26,14 +26,13 @@ import { ValidationPipe } from '@nestjs/common';
 @Module({
   imports: [
      // Load environment variables from .env
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
 
     // Configures TypeORM asynchronously
     TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
       inject: [ConfigService],
-      
-
        useFactory: (configService: ConfigService) => ({
         type: 'better-sqlite3',
         // Requires DATABASE_PATH

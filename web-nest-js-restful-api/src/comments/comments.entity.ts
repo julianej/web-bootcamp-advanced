@@ -8,8 +8,12 @@ import {
 } from 'typeorm';
 
 import type { Relation } from 'typeorm';
-
 import { Thread } from '../threads/thread.entity.js';
+
+
+
+// A comment in a response, alone or inside a thread, 
+// has the fields id, threadId, author, body, and createdAt
 
 @Entity()
 export class Comment {

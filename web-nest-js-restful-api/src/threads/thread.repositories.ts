@@ -58,6 +58,7 @@ export class ThreadsRepository {
     ],
   ]);
 
+  
 findAll(author?: string): Thread[] {
   const threads = Array.from(this.threads.values());
 

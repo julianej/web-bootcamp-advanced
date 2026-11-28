@@ -14,6 +14,6 @@
     "strictPropertyInitialization": false,
     "types": ["node"]
   },
-  "include": ["src"],
+  "include": ["src", "dist/data-source.js"],
   "exclude": ["**/*spec.ts"]
 }
