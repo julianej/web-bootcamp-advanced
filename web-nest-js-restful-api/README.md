@@ -107,6 +107,9 @@ GET /threads?since=2099-01-01 returns an empty array,
 and GET /threads?since=yesterday answers with 400.
 ```
 
+<img width="2848" height="1532" alt="Bildschirmfoto 2026-11-29 um 12 27 25" src="https://github.com/user-attachments/assets/87024963-347d-4a1a-87d0-3b6672cc5a92" />
+
+
 Test with Bruno:
 
 ```bash
