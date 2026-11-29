@@ -30,6 +30,9 @@ import type { ThreadWithComments } from './thread.service-typeorm.js';
 // Controllers: transform responses
 import { plainToInstance } from 'class-transformer';
 
+// DATE pipe
+import { ParseDatePipe } from '../common/pipes/parse-date.pipe.js';
+
 // Comment type
 import type {
   Comment as ThreadComment,
@@ -63,9 +66,10 @@ export class ThreadsController {
 // GET /threads
 @Get()
 async findAll(
+  @Query('since', ParseDatePipe) since?: Date,
   @Query('author') author?: string,
 ): Promise<ThreadResponseDto[]> {
-  const threads = await this.threadsService.findAll(author);
+  const threads = await this.threadsService.findAll(since, author);
 
   return plainToInstance(
     ThreadResponseDto,

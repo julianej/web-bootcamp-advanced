@@ -9,7 +9,7 @@ import {
 
 // migrated from your custom repository to TypeORM's injected Repository.
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, MoreThanOrEqual, FindOptionsWhere, } from 'typeorm';
 
 import { Thread } from './thread.entity.js';
 
@@ -68,9 +68,23 @@ export class ThreadsService implements OnApplicationBootstrap {
 //   });
 // }
 
-async findAll(author?: string): Promise<ThreadResponseDto[]> {
+async findAll(
+  since?: Date,
+  author?: string,
+): Promise<ThreadResponseDto[]> {
+  
+  const where: FindOptionsWhere<Thread> = {};
+
+  if (author !== undefined) {
+    where.author = author;
+  }
+
+  if (since !== undefined) {
+    where.createdAt = MoreThanOrEqual(since);
+  }
+
   const threads = await this.threads.find({
-    where: author !== undefined ? { author } : {},
+    where,
     relations: {
       comments: true,
     },
@@ -79,7 +93,9 @@ async findAll(author?: string): Promise<ThreadResponseDto[]> {
     },
   });
 
-  return threads.map((thread) => this.toThreadResponse(thread));
+  return threads.map((thread) =>
+    this.toThreadResponse(thread),
+  );
 }
 
   // TypeORM database operations are asynchronous. That's why we now use:

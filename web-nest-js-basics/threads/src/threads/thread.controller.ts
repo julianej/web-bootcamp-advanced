@@ -2,6 +2,7 @@
 import { Body, Controller, Get, Query, Param, Post } from '@nestjs/common';
 import { ThreadsService } from './thread.service.js';
 import type { Thread } from './thread.type.js';
+import type { CommentPayload } from '../comments/comments.type.js';
 
 //creates the URL: /threads GET /threads/
 
@@ -29,4 +30,12 @@ export class ThreadsController {
   create(@Body() body: Omit<Thread, 'id' | 'createdAt'>): Thread {
     return this.threadsService.create(body);
   }
+
+  @Post(':id/comments')
+    addComment(
+      @Param('id') threadId: string,
+      @Body() payload: CommentPayload,
+    ): Comment {
+      return this.threadsService.addComment(threadId, payload);
+    }
 }

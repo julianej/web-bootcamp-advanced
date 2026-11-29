@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { ThreadsRepository } from './thread.repositories.js';
 import type { Thread } from './thread.type.js';
+import { CommentsService } from '../comments/comments.service.js';
 
+export type ThreadWithComments = Thread & {
+  comments: Comment[];
+};
 
 // TypeScript creates the threadsService property
 // as PROVIDER CLASS
@@ -12,6 +16,7 @@ export class ThreadsService {
   // WE INJECT DEPENDENCY here: 
   constructor(
     private readonly threadsRepository: ThreadsRepository,
+    private readonly commentsService: CommentsService,
   ) {}
 
   findAll(author?: string): Thread[] {
@@ -26,13 +31,26 @@ export class ThreadsService {
 
 //   return this.threads.filter(
 //     (thread) => thread.author === author
-//   );
+//   )
 // }
 
-  findOne(id: string): Thread | undefined {
-    return this.threadsRepository.findOne(id);
+// 03------------------ //
+
+    findOne(id: string): ThreadWithComments {
+    const thread = this.threadsRepository.findOne(id);
+
+    return {
+      ...thread,
+      comments: this.commentsService.findByThread(id),
+    };
   }
 
+// 02------------------ //
+// findOne(id: string): Thread | undefined {
+//   return this.threadsRepository.findOne(id);
+// }
+
+// 01------------------ //
 // findOne(id: string): Thread {
 //   const thread = this.threads.find((thread) => thread.id === id);
 
@@ -43,6 +61,19 @@ export class ThreadsService {
 //   return thread;
 // }
 
+// ------------------ //
+  addComment(
+    threadId: string,
+    payload: CommentPayload,
+  ): Comment {
+    // First verify that the thread exists
+    this.threadsRepository.findOne(threadId);
+
+    // Then create the comment
+    return this.commentsService.create(threadId, payload);
+  }
+
+// ------------------ //
   create(data: Omit<Thread, 'id' | 'createdAt'>): Thread {
     return this.threadsRepository.create(data);
   }
@@ -60,6 +91,7 @@ export class ThreadsService {
   // }
 
 
+// ------------------ //
   findAllAuthors(): { author: string; threads: number }[] {
     return this.threadsRepository.findAllAuthors();
   }
