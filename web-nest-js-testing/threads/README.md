@@ -153,6 +153,8 @@ Invalid thread	POST	/threads	400
 Check Scripts
 ```bash
 npm run
+npm install -D @vitest/coverage-v8@5.1.2
+npm run test:cov   
 ```
 
 <img width="1734" height="620" alt="Bildschirmfoto 2026-11-29 um 20 07 58" src="https://github.com/user-attachments/assets/478dffc8-44c8-43c8-b4ad-b0b9eb98a23a" />
