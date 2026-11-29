@@ -14,6 +14,8 @@ import { CommentsService } from '../comments/comments.service.js';
 
 
 // MOCK REPOSITORY
+// The mocks are reset before every test, 
+// and satisfies checks each mock object against the type it replaces
 const mockThreadsRepository = {
   findOne: vi.fn().mockResolvedValue(null),
   find: vi.fn(),
@@ -30,11 +32,11 @@ const mockThreadsRepository = {
 // satisfies checks that your mock provides those methods.
 
 
-
 // MOCK COMMENTS SERVICE
 const mockCommentsService = {
   create: vi.fn(),
 } satisfies Pick<CommentsService, 'create'>;
+
 
 describe('ThreadsService', () => {
   let service: ThreadsService;
@@ -46,6 +48,8 @@ describe('ThreadsService', () => {
     vi.resetAllMocks();
 
     const module: TestingModule =
+    // The tests create ThreadsService with Test.createTestingModule() 
+    // and replace its repository and CommentsService with mocks
       await Test.createTestingModule({
         providers: [
           ThreadsService,
@@ -63,17 +67,24 @@ describe('ThreadsService', () => {
     service = module.get<ThreadsService>(ThreadsService);
   });
 
+  
+
   // TEST 1: UNKNOWN THREAD
   it('throws NotFoundException for an unknown thread ID', async () => {
     mockThreadsRepository.findOne.mockResolvedValue(null);
 
     await expect(
       service.findOne('unknown-id'),
-    ).rejects.toThrow(NotFoundException);
+    ).rejects.toThrow(NotFoundException); // return null;
   });
+  
 });
 
+// TEMPORARY TYPE ERROR — ADD THIS LINE HERE:
+// const testValue: string = 123;
+// console.log(testValue);
 
-// Done when
-// Run npm test, then let findById() 
+
+// Done when: npm run check > tsc --noEmit
+// npm test > then let findById() 
 // return null for an unknown ID instead of throwing: at least one test turns red. Undo the change.

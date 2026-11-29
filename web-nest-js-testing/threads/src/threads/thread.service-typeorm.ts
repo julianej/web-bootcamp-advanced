@@ -102,6 +102,7 @@ async findAll(
   // Finds the existing thread
   // GET /threads/:id
   async findOne(id: string): Promise<ThreadWithComments> {
+    // async findOne(id: string): Promise<ThreadWithComments | null> {
     const thread = await this.threads.findOne({
       where: { id },
       relations: ['comments'],
@@ -110,6 +111,11 @@ async findAll(
     if (!thread) {
       throw new NotFoundException(`Thread ${id} not found`);
     }
+
+    // THROWS ERROR, because we Promise<ThreadWithComments>
+    // if (!thread) {
+    //   return null;
+    // }
 
     return thread;
   }
