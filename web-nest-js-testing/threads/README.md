@@ -160,3 +160,5 @@ npm run test:cov
 <img width="1734" height="620" alt="Bildschirmfoto 2026-11-29 um 20 07 58" src="https://github.com/user-attachments/assets/478dffc8-44c8-43c8-b4ad-b0b9eb98a23a" />
 
 <img width="1658" height="1138" alt="Bildschirmfoto 2026-11-29 um 20 11 26" src="https://github.com/user-attachments/assets/3c9f0f3f-5213-4137-8c5f-8551bd351fac" />
+<img width="1612" height="898" alt="Bildschirmfoto 2026-11-29 um 20 13 01" src="https://github.com/user-attachments/assets/d63b4ee7-ba9f-4501-b0f6-5769caaf41af" />
+
