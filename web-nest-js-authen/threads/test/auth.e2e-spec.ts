@@ -1,0 +1,132 @@
+
+import { Test } from '@nestjs/testing';
+// import {
+//   INestApplication,
+//   ValidationPipe,
+// } from '@nestjs/common';
+
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  afterAll,
+} from 'vitest';
+
+import {
+  INestApplication,
+  ValidationPipe,
+} from '@nestjs/common';
+import request from 'supertest';
+import { AppModule } from '../src/app.module.js';
+
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User } from '../src/auth/user.entity.js';
+
+
+// npm install argon2
+import * as argon2 from 'argon2';
+
+
+describe('Auth registration (e2e)', () => {
+  let app: INestApplication;
+
+  // TEST USER REPO: USER
+  let usersRepository: Repository<User>;
+
+
+    beforeAll(async () => {
+    const moduleFixture = await Test.createTestingModule({
+        imports: [AppModule],
+    }).compile();
+
+    app = moduleFixture.createNestApplication();
+
+    usersRepository = moduleFixture.get<Repository<User>>(
+        getRepositoryToken(User),
+    );
+
+    app.useGlobalPipes(
+        new ValidationPipe({
+        whitelist: true,
+        transform: true,
+        }),
+    );
+
+    await app.init();
+    });
+
+    afterAll(async () => {
+        await app.close();
+    });
+
+
+  // EXACTLY 1x ID & UER NAME 201
+  it('registers a user and returns exactly id and username', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/auth/register')
+      .send({
+        username: 'ada',
+        password: 'correct horse battery staple',
+      })
+      .expect(201);
+
+    expect(response.body).toEqual({
+      id: expect.any(String),
+      username: 'ada',
+    });
+
+  });
+
+// USER EXIST ALREADY 409
+  it('returns 409 when username already exists', async () => {
+    const user = {
+      username: 'grace',
+      password: 'correct horse battery staple',
+    };
+
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send(user)
+      .expect(201);
+
+    await request(app.getHttpServer())
+      .post('/auth/register')
+      .send(user)
+      .expect(409);
+  });
+
+
+// TEST PASSWORD HASH
+// npx vitest run --config vitest.config.e2e.ts test/auth.e2e-spec.ts
+
+it('stores an Argon2id hash instead of the original password', async () => {
+  const password = 'correct horse battery staple';
+
+  await request(app.getHttpServer())
+    .post('/auth/register')
+    .send({
+      username: 'alan',
+      password,
+    })
+    .expect(201);
+
+    const user = await usersRepository.findOneBy({
+        username: 'alan',
+    });
+
+    expect(user).not.toBeNull();
+
+    // The users table stores an Argon2id hash for each user, never the password itself.
+    expect(user!.passwordHash).not.toBe(password);
+
+    // Hash uses Argon2id
+    expect(user!.passwordHash).toMatch(/^\$argon2id\$/);
+
+    expect(
+        await argon2.verify(user!.passwordHash, password),
+    ).toBe(true);
+    });
+
+});

@@ -1,5 +1,6 @@
 
 // npm install argon2
+// nest g module users
 
 // For this challenge, you're implementing 
 // user registration with Argon2id password hashing in your NestJS project.

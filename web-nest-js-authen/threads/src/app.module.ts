@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { ThreadsModule } from './threads/thread.module.js';
 import { CommentsModule } from './comments/comments.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 import { ConfigModule, ConfigService } from '@nestjs/config';
 
@@ -11,6 +12,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 // Reject Invalid Threads and Comments:
 import { APP_PIPE } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { UsersModule } from './users/users.module.js';
 
 // Make sure the data directory exists in your project root.
 // mkdir -p data
@@ -43,8 +45,10 @@ import { ValidationPipe } from '@nestjs/common';
         autoLoadEntities: true,
       }),
     }),
-        ThreadsModule,
+    ThreadsModule,
     CommentsModule,
+    UsersModule,
+    AuthModule, // <-- ADD THIS
   ],
    providers: [
     {
