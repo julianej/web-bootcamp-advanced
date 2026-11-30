@@ -1,7 +1,6 @@
 import {
   IsString,
   IsNotEmpty,
-  MaxLength,
 } from 'class-validator';
 
 import { Transform } from 'class-transformer';
@@ -35,9 +34,9 @@ export class CreateThreadDto {
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim() : value,
   )
-  @IsString()
-  @IsNotEmpty()
-  author: string;
+  // @IsString()
+  // @IsNotEmpty()
+  // author: string;
 
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim() : value,

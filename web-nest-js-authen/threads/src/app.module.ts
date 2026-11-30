@@ -11,6 +11,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 // including automated tests of the whole application.
 // Reject Invalid Threads and Comments:
 import { APP_PIPE } from '@nestjs/core';
+import { APP_GUARD } from '@nestjs/core';
+import { AuthGuard } from './auth/auth.guard.js';
+
 import { ValidationPipe } from '@nestjs/common';
 import { UsersModule } from './users/users.module.js';
 
@@ -50,20 +53,21 @@ import { UsersModule } from './users/users.module.js';
     UsersModule,
     AuthModule, // <-- ADD THIS
   ],
-   providers: [
-    {
-      provide: APP_PIPE,
-      useValue: new ValidationPipe({
-        // Only properties with validation decorators are allowed
-        whitelist: true,
-        // Rejects unknown properties instead of silently removing them
-        forbidNonWhitelisted: true,
-        // Converts incoming JSON into DTO instances
-        // Data Transfer Object
-        transform: true,
-      }),
-    },
-  ],
+    providers: [
+      {
+        provide: APP_PIPE,
+        useValue: new ValidationPipe({
+                  // Only properties with validation decorators are allowed
+
+          whitelist: true,
+                  // Rejects unknown properties instead of silently removing them
+          forbidNonWhitelisted: true,
+                  // Converts incoming JSON into DTO instances
+            // Data Transfer Object
+          transform: true,
+        }),
+      },
+    ],
 })
 export class AppModule {}
 

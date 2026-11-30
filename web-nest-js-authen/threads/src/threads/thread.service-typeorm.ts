@@ -125,8 +125,10 @@ async findAll(
 //   return this.threadsRepository.create(data);
 // }
 
-async create(payload: CreateThreadDto): Promise<ThreadResponseDto> {
-  const thread = this.threads.create(payload);
+async create(
+  data: Pick<Thread, 'title' | 'author' | 'body'>,
+): Promise<ThreadResponseDto> {
+  const thread = this.threads.create(data);
   const savedThread = await this.threads.save(thread);
 
   return this.toThreadResponse(savedThread);

@@ -25,10 +25,15 @@ import { ThreadResponseDto} from './thread-response.dto.js';
 
 // Service
 import { ThreadsService } from './thread.service-typeorm.js';
-import type { ThreadWithComments } from './thread.service-typeorm.js';
 
 // Controllers: transform responses
 import { plainToInstance } from 'class-transformer';
+
+import { CurrentUser } from '../auth/user-current.decorator.dto.js';
+import type { AuthUser } from '../auth/auth.types.js';
+
+// PUBLIC
+import { Public } from '../auth/auth.public.decorator.js';
 
 // DATE pipe
 import { ParseDatePipe } from '../common/pipes/parse-date.pipe.js';
@@ -37,9 +42,6 @@ import { ParseDatePipe } from '../common/pipes/parse-date.pipe.js';
 import type {
   Comment as ThreadComment,
 } from '../comments/comments.type.js';
-
-
-import type { Thread } from './thread.entity.js';
 
 // import type { Thread, ThreadPayload, ThreadChanges,} from './thread.entity.js';
 // import type {CommentPayload, } from '../comments/comments.type.js';
@@ -65,6 +67,7 @@ export class ThreadsController {
 
 // GET /threads
 @Get()
+@Public()
 async findAll(
   @Query('since', ParseDatePipe) since?: Date,
   @Query('author') author?: string,
@@ -83,6 +86,8 @@ async findAll(
   findAllAuthors() {
     return this.threadsService.findAllAuthors();
 }
+
+
 
 // ------- OLD: payload type: ------- //
 // @Get(':id')
@@ -128,11 +133,16 @@ async findOne(
   // }
 
 // POST /threads
-  @Post()
-  async create(
-  @Body() payload: CreateThreadDto,
-  ): Promise<ThreadResponseDto> {
-  const thread = await this.threadsService.create(payload);
+@Post()
+async create(
+  @Body() dto: CreateThreadDto,
+  @CurrentUser() user: AuthUser,
+): Promise<ThreadResponseDto> {
+  const thread = await this.threadsService.create({
+    title: dto.title,
+    body: dto.body,
+    author: user.username,
+  });
 
   return plainToInstance(
     ThreadResponseDto,
@@ -140,7 +150,6 @@ async findOne(
     { excludeExtraneousValues: true },
   );
 }
-
 
 // -------  Explicit DTO:  thread + comments ------- //
   // @Post(':threadId/comments')
@@ -155,6 +164,7 @@ async findOne(
 // POST /threads/:threadId/comments
 @Post(':threadId/comments')
 async addComment(
+  @CurrentUser() user: AuthUser,
   @Param('threadId', ParseUUIDPipe) threadId: string,
   @Body() payload: CreateCommentDto,
 ): Promise<ThreadResponseDto> {

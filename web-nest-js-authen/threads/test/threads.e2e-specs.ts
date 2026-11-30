@@ -2,6 +2,8 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Thread } from '../src/threads/thread.entity.js';
 
+import { signUp } from './signup.js';
+
 import request from 'supertest';
 
 import {
@@ -25,14 +27,17 @@ describe('Threads integration', () => {
 // and the requests go through Supertest
     let app: INestApplication;
     let module: TestingModule;
+    let token: string;
 
     beforeEach(async () => {
-    module = await Test.createTestingModule({
+      module = await Test.createTestingModule({
         imports: [AppModule],
-    }).compile();
+      }).compile();
 
-    app = module.createNestApplication();
-    await app.init();
+      app = module.createNestApplication();
+      await app.init();
+
+      token = await signUp(app);
     });
 
     afterEach(async () => {
@@ -41,15 +46,25 @@ describe('Threads integration', () => {
 
   describe('moderationNote', () => {
     it('should store moderationNote but not expose it in API responses', async () => {
-      const createResponse = await request(app.getHttpServer())
-        .post('/threads')
-        .send({
-          title: 'Test thread',
-          author: 'pixelpirate',
-          body: 'Test body',
-          moderationNote: 'Flagged for review',
-        })
-        .expect(201);
+      // const createResponse = await request(app.getHttpServer())
+      //   .post('/threads')
+      //   .send({
+      //     title: 'Test thread',
+      //     author: 'pixelpirate',
+      //     body: 'Test body',
+      //     moderationNote: 'Flagged for review',
+      //   })
+      //   .expect(201);
+
+     const createResponse = await request(app.getHttpServer())
+      .post('/threads')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        title: 'Test thread',
+        body: 'Test body',
+        moderationNote: 'Flagged for review',
+      })
+      .expect(201);
 
       const threadId = createResponse.body.id;
 

@@ -11,7 +11,11 @@ import { CommentsModule } from '../comments/comments.module.js';
     TypeOrmModule.forFeature([Thread]),
     CommentsModule,
   ],
-  controllers: [ThreadsController],
-  providers: [ThreadsService],
+  controllers: [
+    ThreadsController,
+  ],
+  providers: [
+    ThreadsService,
+  ],
 })
 export class ThreadsModule {}

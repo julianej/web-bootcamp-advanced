@@ -21,9 +21,9 @@ export class CreateCommentDto {
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim() : value,
   )
-  @IsString()
-  @IsNotEmpty()
-  author: string;
+  // @IsString()
+  // @IsNotEmpty()
+  // author: string;
 
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim() : value,

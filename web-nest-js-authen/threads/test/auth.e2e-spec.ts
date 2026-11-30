@@ -1,5 +1,6 @@
 
 import { Test } from '@nestjs/testing';
+
 // import {
 //   INestApplication,
 //   ValidationPipe,
@@ -27,6 +28,9 @@ import { User } from '../src/auth/user.entity.js';
 
 // npm install argon2
 import * as argon2 from 'argon2';
+
+// WOTHOUT ENV. // Without JWT_SECRET, the application does not start
+// cehck your env. File
 
 
 describe('Auth registration (e2e)', () => {
@@ -150,5 +154,42 @@ it('stores an Argon2id hash instead of the original password', async () => {
             accessToken: expect.any(String),
         });
      });
+
+  // REJECT THREAD without TOKEN
+     it('rejects creating a thread without a token', async () => {
+        await request(app.getHttpServer())
+            .post('/threads')
+            .send({
+            title: 'Hello',
+            body: 'My message',
+            })
+            .expect(401);
+        });
+
+// USER = AUTHOR
+    it('uses the authenticated user as the author', async () => {
+    // A client cannot provide a different author
+    await request(app.getHttpServer())
+        .post('/threads')
+        .set('Authorization', `Bearer ${token}`)
+        .send({
+        title: 'Hello',
+        body: 'My message',
+        author: 'eve',
+        })
+        .expect(400);
+
+  // The authenticated user becomes the author
+    const response = await request(app.getHttpServer())
+        .post('/threads')
+        .set('Authorization', `Bearer ${token}`)
+        .send({
+        title: 'Hello',
+        body: 'My message',
+        })
+        .expect(201);
+
+    expect(response.body.author).toBe('ada');
+    });
 
 });
