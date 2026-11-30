@@ -171,5 +171,11 @@ Unauthorized Author
 Authorized Author
 <img width="2848" height="1546" alt="Bildschirmfoto 2026-11-30 um 15 48 50" src="https://github.com/user-attachments/assets/1f217ee9-d655-4ddb-bd4d-d3ef4231b31e" />
 
+Authorized Author / Me with (ada token)
+```bash
+You need to generate a new token,
+or delete ada from sql light
+```
 
+<img width="2838" height="1528" alt="Bildschirmfoto 2026-11-30 um 17 54 58" src="https://github.com/user-attachments/assets/636bc8cb-1789-453b-8deb-aeacf49efd0c" />
 
