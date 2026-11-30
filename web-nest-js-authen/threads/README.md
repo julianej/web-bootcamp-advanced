@@ -150,4 +150,6 @@ Invalid thread	POST	/threads	400
 <img width="2554" height="1064" alt="Bildschirmfoto 2026-11-28 um 11 30 41" src="https://github.com/user-attachments/assets/10c845f9-e757-4d8e-bd1c-caa110cd88a5" />
 
 
+Authentification Access Token
+<img width="2842" height="1540" alt="Bildschirmfoto 2026-11-30 um 13 11 28" src="https://github.com/user-attachments/assets/c82605fe-5a9f-470c-adc1-6a74502bf15e" />
 
