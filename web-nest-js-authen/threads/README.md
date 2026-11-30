@@ -159,3 +159,9 @@ and show sub, username, and exp. Then log in with a wrong password: 401.
 
 <img width="2842" height="1540" alt="Bildschirmfoto 2026-11-30 um 13 11 28" src="https://github.com/user-attachments/assets/c82605fe-5a9f-470c-adc1-6a74502bf15e" />
 
+
+Understand the target behavior
+
+<img width="1540" height="1038" alt="Bildschirmfoto 2026-11-30 um 13 24 34" src="https://github.com/user-attachments/assets/e1503c9a-3ab9-49ca-b799-1542b05cf5b1" />
+
+
