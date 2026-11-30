@@ -151,5 +151,11 @@ Invalid thread	POST	/threads	400
 
 
 Authentification Access Token
+
+```bash
+Log in as ada, paste the token into the debugger at jwt.io,
+and show sub, username, and exp. Then log in with a wrong password: 401.
+```
+
 <img width="2842" height="1540" alt="Bildschirmfoto 2026-11-30 um 13 11 28" src="https://github.com/user-attachments/assets/c82605fe-5a9f-470c-adc1-6a74502bf15e" />
 
