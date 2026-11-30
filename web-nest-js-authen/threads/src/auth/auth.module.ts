@@ -13,7 +13,7 @@ import { AuthController } from './auth.controller.js';
   imports: [
     TypeOrmModule.forFeature([User]),
 
-    // Configure AuthModule
+    // Configure AuthModule // configures JWT dynamically.
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({

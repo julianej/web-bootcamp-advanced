@@ -116,17 +116,39 @@ it('stores an Argon2id hash instead of the original password', async () => {
         username: 'alan',
     });
 
-    expect(user).not.toBeNull();
+        expect(user).not.toBeNull();
 
-    // The users table stores an Argon2id hash for each user, never the password itself.
-    expect(user!.passwordHash).not.toBe(password);
+        // The users table stores an Argon2id hash for each user, never the password itself.
+        expect(user!.passwordHash).not.toBe(password);
 
-    // Hash uses Argon2id
-    expect(user!.passwordHash).toMatch(/^\$argon2id\$/);
+        // Hash uses Argon2id
+        expect(user!.passwordHash).toMatch(/^\$argon2id\$/);
 
-    expect(
-        await argon2.verify(user!.passwordHash, password),
-    ).toBe(true);
+        expect(
+            await argon2.verify(user!.passwordHash, password),
+        ).toBe(true);
     });
+
+// TEST ACCESS TOKEN
+    it('logs in and returns an access token', async () => {
+        const user = {
+            username: 'ada',
+            password: 'correct horse battery staple',
+        };
+
+        await request(app.getHttpServer())
+            .post('/auth/register')
+            .send(user)
+            .expect(201);
+
+        const response = await request(app.getHttpServer())
+            .post('/auth/login')
+            .send(user)
+            .expect(200);
+
+        expect(response.body).toEqual({
+            accessToken: expect.any(String),
+        });
+     });
 
 });
