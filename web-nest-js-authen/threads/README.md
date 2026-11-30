@@ -165,3 +165,8 @@ Understand the target behavior
 <img width="1540" height="1038" alt="Bildschirmfoto 2026-11-30 um 13 24 34" src="https://github.com/user-attachments/assets/e1503c9a-3ab9-49ca-b799-1542b05cf5b1" />
 
 
+Unauthorized Author
+<img width="2838" height="1528" alt="Bildschirmfoto 2026-11-30 um 14 24 29" src="https://github.com/user-attachments/assets/ee22628d-d56e-476e-818d-4ea3cecb6e86" />
+
+
+
