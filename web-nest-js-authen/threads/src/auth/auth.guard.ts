@@ -11,17 +11,21 @@ import { JwtService } from '@nestjs/jwt';
 import type { AuthenticatedRequest } from './auth.types.js';
 import { IS_PUBLIC_KEY } from './auth.public.decorator.js';
 
+
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
-    private readonly jwtService: JwtService,
-    private readonly reflector: Reflector,
+    private reflector: Reflector,
+    private jwtService: JwtService,
   ) {}
 
-  async canActivate(context: ExecutionContext): Promise<boolean> {
+  async canActivate(context: ExecutionContext) {
     const isPublic = this.reflector.getAllAndOverride<boolean>(
-      IS_PUBLIC_KEY,
-      [context.getHandler(), context.getClass()],
+        IS_PUBLIC_KEY,
+      [
+        context.getHandler(),
+        context.getClass(),
+      ],
     );
 
     if (isPublic) {

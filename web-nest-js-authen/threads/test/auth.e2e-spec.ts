@@ -6,6 +6,9 @@ import { Test } from '@nestjs/testing';
 //   ValidationPipe,
 // } from '@nestjs/common';
 
+// TEST WITH VITES
+// npx vitest run --config vitest.config.e2e.ts test/auth.e2e-spec.ts
+
 import {
   describe,
   it,
@@ -24,7 +27,7 @@ import { AppModule } from '../src/app.module.js';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../src/auth/user.entity.js';
-
+import { signUp } from './signup.js';
 
 // npm install argon2
 import * as argon2 from 'argon2';
@@ -102,23 +105,23 @@ describe('Auth registration (e2e)', () => {
   });
 
 
-// TEST PASSWORD HASH
-// npx vitest run --config vitest.config.e2e.ts test/auth.e2e-spec.ts
+    // TEST PASSWORD HASH
+    // npx vitest run --config vitest.config.e2e.ts test/auth.e2e-spec.ts
 
-it('stores an Argon2id hash instead of the original password', async () => {
-  const password = 'correct horse battery staple';
+    it('stores an Argon2id hash instead of the original password', async () => {
+    const password = 'correct horse battery staple';
 
-  await request(app.getHttpServer())
-    .post('/auth/register')
-    .send({
-      username: 'alan',
-      password,
-    })
-    .expect(201);
-
-    const user = await usersRepository.findOneBy({
+    await request(app.getHttpServer())
+        .post('/auth/register')
+        .send({
         username: 'alan',
-    });
+        password,
+        })
+        .expect(201);
+
+        const user = await usersRepository.findOneBy({
+            username: 'alan',
+        });
 
         expect(user).not.toBeNull();
 
@@ -136,7 +139,7 @@ it('stores an Argon2id hash instead of the original password', async () => {
 // TEST ACCESS TOKEN
     it('logs in and returns an access token', async () => {
         const user = {
-            username: 'ada',
+            username: 'ada-login',
             password: 'correct horse battery staple',
         };
 
@@ -166,8 +169,10 @@ it('stores an Argon2id hash instead of the original password', async () => {
             .expect(401);
         });
 
-// USER = AUTHOR
+    // Thread = AUTHOR
     it('uses the authenticated user as the author', async () => {
+    const token = await signUp(app, 'ada-thread');
+
     // A client cannot provide a different author
     await request(app.getHttpServer())
         .post('/threads')
@@ -179,7 +184,7 @@ it('stores an Argon2id hash instead of the original password', async () => {
         })
         .expect(400);
 
-  // The authenticated user becomes the author
+    // The authenticated user becomes the author
     const response = await request(app.getHttpServer())
         .post('/threads')
         .set('Authorization', `Bearer ${token}`)
@@ -189,7 +194,30 @@ it('stores an Argon2id hash instead of the original password', async () => {
         })
         .expect(201);
 
-    expect(response.body.author).toBe('ada');
+    expect(response.body.author).toBe('ada-thread');
     });
 
+
+  // AUTH ME TEST
+  it('returns the authenticated user', async () => {
+    const token = await signUp(app, 'ada-me');
+
+    const response = await request(app.getHttpServer())
+      .get('/auth/me')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+
+    expect(response.body).toEqual({
+      id: expect.any(String),
+      username: 'ada-me',
+    });
+  });
+
+  it('rejects requests without a token', async () => {
+    await request(app.getHttpServer())
+      .get('/auth/me')
+      .expect(401);
+  });
+
 });
+

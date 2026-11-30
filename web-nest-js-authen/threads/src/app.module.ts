@@ -11,8 +11,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 // including automated tests of the whole application.
 // Reject Invalid Threads and Comments:
 import { APP_PIPE } from '@nestjs/core';
-import { APP_GUARD } from '@nestjs/core';
-import { AuthGuard } from './auth/auth.guard.js';
 
 import { ValidationPipe } from '@nestjs/common';
 import { UsersModule } from './users/users.module.js';
