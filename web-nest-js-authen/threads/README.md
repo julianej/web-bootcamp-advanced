@@ -150,4 +150,23 @@ Invalid thread	POST	/threads	400
 <img width="2554" height="1064" alt="Bildschirmfoto 2026-11-28 um 11 30 41" src="https://github.com/user-attachments/assets/10c845f9-e757-4d8e-bd1c-caa110cd88a5" />
 
 
+Authentification Access Token
+
+```bash
+Log in as ada, paste the token into the debugger at jwt.io,
+and show sub, username, and exp. Then log in with a wrong password: 401.
+```
+
+<img width="2842" height="1540" alt="Bildschirmfoto 2026-11-30 um 13 11 28" src="https://github.com/user-attachments/assets/c82605fe-5a9f-470c-adc1-6a74502bf15e" />
+
+
+Understand the target behavior
+
+<img width="1540" height="1038" alt="Bildschirmfoto 2026-11-30 um 13 24 34" src="https://github.com/user-attachments/assets/e1503c9a-3ab9-49ca-b799-1542b05cf5b1" />
+
+
+Unauthorized Author
+<img width="2838" height="1528" alt="Bildschirmfoto 2026-11-30 um 14 24 29" src="https://github.com/user-attachments/assets/ee22628d-d56e-476e-818d-4ea3cecb6e86" />
+
+
 
