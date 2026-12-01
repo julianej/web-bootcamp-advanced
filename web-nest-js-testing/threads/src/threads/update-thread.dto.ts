@@ -1,5 +1,5 @@
-// import { PartialType, PickType } from '@nestjs/mapped-types';
-// import { CreateThreadDto } from './create-thread.dto.js';
+import { PartialType, PickType } from '@nestjs/mapped-types';
+import { CreateThreadDto } from './create-thread.dto.js';
 
 // Helper What it does: OmitType removes author
 // PartialType:	Makes title and body optional
@@ -16,14 +16,22 @@
 
 import { IsOptional, IsString, MinLength } from 'class-validator';
 
-export class UpdateThreadDto {
-  @IsOptional()
-  @IsString()
-  @MinLength(1)
-  title?: string;
+// OLD TEST Case: Previously, you defined the properties manually:
+// export class UpdateThreadDto {
+//   @IsOptional()
+//   @IsString()
+//   @MinLength(1)
+//   title?: string;
 
-  @IsOptional()
-  @IsString()
-  @MinLength(1)
-  body?: string;
-}
+//   @IsOptional()
+//   @IsString()
+//   @MinLength(1)
+//   body?: string;
+// }
+
+// NEW TEST rules live in the DTOs, 
+// and UpdateThreadDto stays derived from CreateThreadDto
+export class UpdateThreadDto extends PartialType(
+  CreateThreadDto,
+  { skipNullProperties: false },
+) {}

@@ -37,7 +37,9 @@ import { ValidationPipe } from '@nestjs/common';
         type: 'better-sqlite3',
         // Requires DATABASE_PATH
         database: configService.getOrThrow<string>('DATABASE_PATH'),
-          synchronize: false,
+          // synchronize: false,
+          // For your E2E tests, you need schema synchronization enabled.
+           synchronize: true,
         autoLoadEntities: true,
       }),
     }),

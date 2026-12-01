@@ -8,6 +8,8 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "test:e2e": "vitest run --config vitest.config.e2e.ts",
     "test:watch": "vitest",
     "check": "tsc --noEmit",
     "build": "nest build",
@@ -42,6 +44,9 @@
     "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "supertest": "^7.3.2",
     "typescript": "^6.0.2",
     "vitest": "^5.1.2"
   }

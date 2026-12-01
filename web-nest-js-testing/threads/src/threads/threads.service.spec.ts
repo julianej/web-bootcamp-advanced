@@ -1,3 +1,8 @@
+
+// threads.service.spec.ts 
+// is intended for unit tests of ThreadsService, not HTTP integration tests.
+
+
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -16,6 +21,7 @@ import { CommentsService } from '../comments/comments.service.js';
 // MOCK REPOSITORY
 // The mocks are reset before every test, 
 // and satisfies checks each mock object against the type it replaces
+
 const mockThreadsRepository = {
   findOne: vi.fn().mockResolvedValue(null),
   find: vi.fn(),

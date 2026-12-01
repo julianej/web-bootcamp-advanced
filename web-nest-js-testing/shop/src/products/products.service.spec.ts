@@ -9,12 +9,18 @@ import { ProductsService } from "./products.service.js";
 import { Product } from "./product.entity.js";
 import { UsersService } from "../users/users.service.js";
 
+
+// Create src/products/products.service.spec.ts with the sandbox for ProductsService, 
+// including vi.resetAllMocks(), and the two tests “returns the product with the given ID” 
+// and “throws a NotFoundException for an unknown ID”. Run them.
+
 // run the Test:
 // npx vitest run src/products/products.service.spec.ts
 
 // Or, if your package.json has the appropriate test script:
 // npm test -- src/products/products.service.spec.ts
 
+// ---- SANDBOX ---- //
 describe("ProductsService", () => {
   let service: ProductsService;
 
