@@ -33,7 +33,10 @@ The project is part of Recap Project 3 of the Web Development Bootcamp and focus
 <img width="1558" height="920" alt="Bildschirmfoto 2026-12-01 um 18 44 20" src="https://github.com/user-attachments/assets/c21f7af7-f40e-45c0-b614-439adb34637d" />
 
 ```bash
+mkdir retro-bid
+npx @nestjs/cli new retro-bid --directory . --skip-git
 mkdir -p data
+mkdir 
 touch .env .gitignore
 npm install @nestjs/config @nestjs/typeorm typeorm better-sqlite3
 ```
