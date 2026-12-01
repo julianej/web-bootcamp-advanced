@@ -150,17 +150,37 @@ Tests should cover authentication, authorization, auction ownership, bid validat
 ## Project Structure
 
 ```text
-src/
-├── auth/
-├── users/
-├── auctions/
-├── bids/
-├── config/
-├── app.module.ts
-└── main.ts
-
-test/
-data/
+retro-bid/
+├── src/
+│   ├── app.module.ts
+│   ├── main.ts
+│   ├── config/
+│   ├── auth/
+│   │   ├── auth.module.ts
+│   │   ├── auth.controller.ts
+│   │   ├── auth.service.ts
+│   │   └── jwt.strategy.ts
+│   ├── users/
+│   │   ├── user.entity.ts
+│   │   └── users.service.ts
+│   ├── auctions/
+│   │   ├── auction.entity.ts
+│   │   ├── auctions.module.ts
+│   │   ├── auctions.controller.ts
+│   │   ├── auctions.service.ts
+│   │   └── dto/
+│   └── bids/
+│       ├── bid.entity.ts
+│       ├── bids.module.ts
+│       ├── bids.controller.ts
+│       ├── bids.service.ts
+│       └── dto/
+├── test/
+├── data/
+├── .env
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
 The application follows NestJS's modular architecture. Controllers handle HTTP requests, services enforce business rules, and TypeORM manages database persistence.
