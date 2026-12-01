@@ -34,6 +34,7 @@ The project is part of Recap Project 3 of the Web Development Bootcamp and focus
 
 ```bash
 mkdir retro-bid
+mkdir -p src/{config,auth,users,auctions/dto,bids/dto} test data
 npx @nestjs/cli new retro-bid --directory . --skip-git
 mkdir -p data
 mkdir 
