@@ -15,12 +15,13 @@ import { Repository } from 'typeorm';
 // IMPORT ALL *
 import * as argon2 from 'argon2';
 
-import { User } from './user.entity.js';
+import { User } from '../users/user.entity.js';
 import { RegisterDto } from './register.dto.js';
 
 // JASON WEB TOKEN
 // npm install @nestjs/jwt @nestjs/config
 import { JwtService } from '@nestjs/jwt';
+import type { JwtPayload } from './jwt-payload.type.js';
 import { LoginDto } from './auth.login.dto.js';
 
 @Injectable()
@@ -30,6 +31,8 @@ export class AuthService {
     private readonly usersRepository: Repository<User>,
     private readonly jwtService: JwtService,
   ) {}
+
+  
 
   async register(dto: RegisterDto): Promise<User> {
     const existingUser = await this.usersRepository.findOneBy({
@@ -61,12 +64,10 @@ export class AuthService {
 async login(
   dto: LoginDto,
 ): Promise<{ accessToken: string }> {
-  // Find user by username
   const user = await this.usersRepository.findOneBy({
     username: dto.username,
   });
 
-  // Verify user and password
   if (
     !user ||
     !(await argon2.verify(user.passwordHash, dto.password))
@@ -76,16 +77,14 @@ async login(
     );
   }
 
-  // Generate JWT
-  const accessToken = await this.jwtService.signAsync(
-        {
-        username: user.username,
-        },
-        {
-        subject: user.id,
-        },
-    );
+  // JWT payload
+  const payload: JwtPayload = {
+    sub: user.id,
+    username: user.username,
+    role: user.role,
+  };
 
-    return { accessToken };
-    }
-}
+  const accessToken = await this.jwtService.signAsync(payload);
+
+  return { accessToken };
+}};

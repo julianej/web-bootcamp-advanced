@@ -1,20 +1,21 @@
-
-// npm install argon2
-// nest g module users
-
-// For this challenge, you're implementing 
-// user registration with Argon2id password hashing in your NestJS project.
-
 import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
 } from 'typeorm';
 
+export type Role = 'member' | 'moderator';
+
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
+
+  @Column({
+    type: 'text',
+    default: 'member',
+  })
+  role: Role;
 
   @Column({
     unique: true,

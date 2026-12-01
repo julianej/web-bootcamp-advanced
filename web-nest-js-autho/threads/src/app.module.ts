@@ -13,7 +13,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_PIPE } from '@nestjs/core';
 
 import { ValidationPipe } from '@nestjs/common';
-import { UsersModule } from './users/users.module.js';
+import { UsersModule } from './users/user.module.js';
 
 // Make sure the data directory exists in your project root.
 // mkdir -p data

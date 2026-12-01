@@ -18,11 +18,11 @@ import { plainToInstance } from 'class-transformer';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './register.dto.js';
 import { LoginDto } from './auth.login.dto.js';
-import { UserResponseDto } from './user-response.dto.js';
+import { UserResponseDto } from '../users/user-response.dto.js';
 import { Public } from './auth.public.decorator.js';
 
-import { CurrentUser } from './user-current.decorator.dto.js';
-import type { RequestUser } from './user-request.interface.js';
+import { CurrentUser } from '../users/user-current.decorator.dto.js';
+import type { RequestUser } from '../users/user-request.interface.js';
 
 @Controller('auth')
 export class AuthController {

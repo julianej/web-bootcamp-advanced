@@ -15,7 +15,7 @@ import { CreateCommentDto } from './create-comment.dto.js';
 import { plainToInstance } from 'class-transformer';
 import { CommentResponseDto } from './comment-response.dto.js';
 
-import { CurrentUser } from '../auth/user-current.decorator.dto.js';
+import { CurrentUser } from '../users/user-current.decorator.dto.js';
 import type { AuthUser } from '../auth/auth.types.js';
 
 // @Controller('comments')

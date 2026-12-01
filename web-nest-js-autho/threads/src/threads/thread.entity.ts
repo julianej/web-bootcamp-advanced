@@ -29,6 +29,9 @@ export class Thread {
 
   // Fix: Explicitly declare the column type
   // This explicitly tells TypeORM to create a SQLite TEXT column.
+  // Your Thread entity needs a column to store the moderation note.
+  // nullable: true allows threads to exist without a moderation note.
+  
   @Column({
     type: 'text',
     nullable: true,

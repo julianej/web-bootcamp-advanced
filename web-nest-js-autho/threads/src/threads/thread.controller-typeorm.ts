@@ -7,6 +7,7 @@ import {
   Post,
   Delete,
   Body,
+  Put,
   Patch,
   Param,
   Query,
@@ -14,6 +15,10 @@ import {
   HttpStatus,
   HttpCode,
 } from '@nestjs/common';
+
+
+import { Roles } from '../auth/auth.roles.decorators.js';
+import { ModerationNoteDto } from './thread.moderation.dto.js';
 
 // DTOs
 import { CreateCommentDto } from '../comments/create-comment.dto.js';
@@ -30,7 +35,7 @@ import { ThreadsService } from './thread.service-typeorm.js';
 import { plainToInstance } from 'class-transformer';
 
 // USER
-import { CurrentUser } from '../auth/user-current.decorator.dto.js';
+import { CurrentUser } from '../users/user-current.decorator.dto.js';
 import type { AuthUser } from '../auth/auth.types.js';
 
 // PUBLIC
@@ -88,7 +93,20 @@ async findAll(
     return this.threadsService.findAllAuthors();
 }
 
-
+// PUT /threads/:id/moderation-note
+// handler
+@Roles(['moderator'])
+@Put(':id/moderation-note')
+@HttpCode(HttpStatus.NO_CONTENT)
+async setModerationNote(
+  @Param('id') id: string,
+  @Body() dto: ModerationNoteDto,
+): Promise<void> {
+  await this.threadsService.setModerationNote(
+    id,
+    dto.note,
+  );
+}
 
 // ------- OLD: payload type: ------- //
 // @Get(':id')
@@ -219,16 +237,23 @@ async update(
 }
 
 
-  // @Delete(':id')
-  // remove(@Param('id') id: string): Promise<void> {
-  //   return this.threadsService.remove(id);
-  // }
+// @Delete(':id')
+// remove(@Param('id') id: string): Promise<void> {
+//   return this.threadsService.remove(id);
+// }
+
+// ORDER iS IMPORTANT
+//   async remove(
+//   user: AuthUser,
+//   id: string,
+// ): Promise<void>
+
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async remove(
     @Param('id', ParseUUIDPipe) id: string,
     @CurrentUser() user: AuthUser,
   ): Promise<void> {
-    await this.threadsService.remove(id, user);
+    await this.threadsService.remove(user, id);
   }
 }

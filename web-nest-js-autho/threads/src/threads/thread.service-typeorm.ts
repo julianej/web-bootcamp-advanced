@@ -135,6 +135,18 @@ private async findOneOrThrow(id: string): Promise<Thread> {
   return thread;
 }
 
+// PUT /threads/:id/moderation-note
+async setModerationNote(
+  id: string,
+  note: string,
+): Promise<void> {
+  const thread = await this.findOneOrThrow(id);
+
+  thread.moderationNote = note;
+
+  await this.threads.save(thread);
+}
+
 private async findOwnedThread(
   id: string,
   user: AuthUser,
@@ -249,17 +261,29 @@ async update(
       threads: Number(author.threads),
     }));
   }
-
 // DELETE /threads/:id
 async remove(
   user: AuthUser,
-  id: string
+  id: string,
 ): Promise<void> {
-  const result = await this.threads.delete(id, user);
+  const thread = await this.threads.findOne({
+    where: { id },
+  });
 
-  if (result.affected === 0) {
-    throw new NotFoundException(`Thread with ID ${id} not found`);
+  if (!thread) {
+    throw new NotFoundException(
+      `Thread with ID ${id} not found`,
+    );
   }
+
+  if (
+    thread.author !== user.username &&
+    user.role !== 'moderator'
+  ) {
+    throw new ForbiddenException();
+  }
+
+  await this.threads.delete(id);
 
   await this.commentsService.deleteByThread(id);
 }

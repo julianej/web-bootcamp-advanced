@@ -9,6 +9,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import type { AuthUser } from '../auth/auth.types.js';
 
+// MODERATION NOTE
+import { ForbiddenException } from '@nestjs/common';
 
 @Injectable()
 export class CommentsService {
@@ -27,18 +29,17 @@ export class CommentsService {
     });
   }
 
-  // findById(id: string): Comment {
-  // const comment = this.commentsRepository.findById(id);
-  async findById(id: string): Promise<Comment> {
-    const comment = await this.commentsRepository.findOneBy({ id });
+// findById(id: string): Comment {
+// const comment = this.commentsRepository.findById(id);
+async findById(id: string): Promise<Comment> {
+  const comment = await this.commentsRepository.findOneBy({ id });
 
-    if (!comment) {
-      throw new NotFoundException(`Comment with ID ${id} not found`)
-      ;
-    }
-
-    return comment;
+  if (!comment) {
+    throw new NotFoundException('Comment not found');
   }
+
+  return comment;
+}
 
 
 // GET comments belonging to a thread
@@ -92,13 +93,27 @@ async findByThread(threadId: string): Promise<Comment[]> {
   }
 
 async remove(
-  id: string, 
-  user: AuthUser,):
-  Promise<Comment> {
-  const comment = await this.commentsRepository.findOneBy({ id, user });
+  id: string,
+  user: AuthUser, 
+  // MODERATOR
+  // Da Moderatoren ebenfalls Kommentare löschen dürfen sollen, 
+  // muss die Methode den eingeloggten User entgegennehmen und anschließend die Berechtigung prüfen.
+): Promise<Comment> {
+
+  // Your Comment entity doesn't have a user property.
+  const comment = await this.commentsRepository.findOneBy({ id });
 
   if (!comment) {
     throw new NotFoundException('Comment not found');
+  }
+
+  if (
+    // Comment owner deletes own comment
+    comment.author !== user.username &&
+    // Moderator deletes another user's comment
+    user.role !== 'moderator'
+  ) {
+    throw new ForbiddenException();
   }
 
   comment.deletedAt = new Date();

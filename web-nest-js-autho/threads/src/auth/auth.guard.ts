@@ -11,6 +11,10 @@ import { JwtService } from '@nestjs/jwt';
 import type { AuthenticatedRequest } from './auth.types.js';
 import { IS_PUBLIC_KEY } from './auth.public.decorator.js';
 
+import type {
+  JwtPayload,
+} from './jwt-payload.type.js';
+
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -43,14 +47,12 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      const payload = await this.jwtService.verifyAsync<{
-        sub: string;
-        username: string;
-      }>(token);
+      const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
 
       request.user = {
-        id: payload.sub,
-        username: payload.username,
+          id: payload.sub,
+          username: payload.username,
+          role: payload.role,
       };
 
       return true;
