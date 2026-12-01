@@ -8,6 +8,8 @@ import { Reflector } from '@nestjs/core';
 import type { Role } from '../users/user.entity.js';
 import type { AuthUser } from './auth.types.js';
 
+
+// ROLE DECORATOR DEFINITION
 export const Roles = Reflector.createDecorator<Role[]>();
 
 @Injectable()

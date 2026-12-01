@@ -23,14 +23,15 @@ import { CommentsService } from '../comments/comments.service.js';
 // and satisfies checks each mock object against the type it replaces
 
 const mockThreadsRepository = {
-  findOne: vi.fn().mockResolvedValue(null),
+  findOne: vi.fn(),
+  findOneBy: vi.fn(),
   find: vi.fn(),
   create: vi.fn(),
   save: vi.fn(),
   delete: vi.fn(),
 } satisfies Pick<
   Repository<Thread>,
-  'findOne' | 'find' | 'create' | 'save' | 'delete' 
+  'findOne' | 'findOneBy' | 'find' | 'create' | 'save' | 'delete'
 >;
 
 // Repository<Thread> is the original dependency type.
@@ -47,15 +48,10 @@ const mockCommentsService = {
 describe('ThreadsService', () => {
   let service: ThreadsService;
 
-  // SETUP BEFORE EACH TEST
   beforeEach(async () => {
-    // The mocks are reset before every test, 
-    // and satisfies checks each mock object against the type it replaces
     vi.resetAllMocks();
 
     const module: TestingModule =
-    // The tests create ThreadsService with Test.createTestingModule() 
-    // and replace its repository and CommentsService with mocks
       await Test.createTestingModule({
         providers: [
           ThreadsService,
@@ -73,24 +69,33 @@ describe('ThreadsService', () => {
     service = module.get<ThreadsService>(ThreadsService);
   });
 
-  
-
   // TEST 1: UNKNOWN THREAD
   it('throws NotFoundException for an unknown thread ID', async () => {
     mockThreadsRepository.findOne.mockResolvedValue(null);
 
     await expect(
       service.findOne('unknown-id'),
-    ).rejects.toThrow(NotFoundException); // return null;
+    ).rejects.toThrow(NotFoundException);
+
+    expect(mockThreadsRepository.findOne).toHaveBeenCalledWith({
+      where: { id: 'unknown-id' },
+      relations: { comments: true },
+    });
   });
-  
+
+  // TEST 2: EXISTING THREAD
+  it('returns a thread when the ID exists', async () => {
+    const mockThread = {
+      id: '123',
+      title: 'Test thread',
+      body: 'Test body',
+      comments: [],
+    };
+
+    mockThreadsRepository.findOne.mockResolvedValue(mockThread);
+
+    await expect(
+      service.findOne('123'),
+    ).resolves.toEqual(mockThread);
+  });
 });
-
-// TEMPORARY TYPE ERROR — ADD THIS LINE HERE:
-// const testValue: string = 123;
-// console.log(testValue);
-
-
-// Done when: npm run check > tsc --noEmit
-// npm test > then let findById() 
-// return null for an unknown ID instead of throwing: at least one test turns red. Undo the change.

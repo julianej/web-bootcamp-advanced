@@ -93,19 +93,30 @@ async findAll(
     return this.threadsService.findAllAuthors();
 }
 
+// GET /threads/:id/moderation-note
+// handler
+
+@Get(':id/moderation-note')
+@Roles(['moderator'])
+async getModerationNote(
+  @Param('id', ParseUUIDPipe) id: string,
+): Promise<{ note: string | null }> {
+  const note = await this.threadsService.getModerationNote(id);
+
+  return { note };
+}
+
 // PUT /threads/:id/moderation-note
 // handler
-@Roles(['moderator'])
+
 @Put(':id/moderation-note')
+@Roles(['moderator', 'member'])
 @HttpCode(HttpStatus.NO_CONTENT)
-async setModerationNote(
-  @Param('id') id: string,
+async updateModerationNote(
+  @Param('id', ParseUUIDPipe) id: string,
   @Body() dto: ModerationNoteDto,
 ): Promise<void> {
-  await this.threadsService.setModerationNote(
-    id,
-    dto.note,
-  );
+  await this.threadsService.setModerationNote(id, dto.note);
 }
 
 // ------- OLD: payload type: ------- //

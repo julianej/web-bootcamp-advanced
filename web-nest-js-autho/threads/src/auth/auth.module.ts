@@ -27,9 +27,11 @@ import { AuthGuard } from './auth.guard.js';
   ],
   controllers: [AuthController],
   providers: [
-    AuthService,
-    AuthGuard,
-    // Register AuthGuard globally
+     AuthService,
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    },
     {
       provide: APP_GUARD,
       useClass: RolesGuard,

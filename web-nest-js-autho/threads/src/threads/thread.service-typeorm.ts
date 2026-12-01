@@ -135,6 +135,18 @@ private async findOneOrThrow(id: string): Promise<Thread> {
   return thread;
 }
 
+
+// GET /threads/:id/moderation-note
+async getModerationNote(id: string): Promise<string | null> {
+  const thread = await this.threads.findOneBy({ id });
+
+  if (!thread) {
+    throw new NotFoundException('Thread not found');
+  }
+
+  return thread.moderationNote;
+}
+
 // PUT /threads/:id/moderation-note
 async setModerationNote(
   id: string,

@@ -23,6 +23,7 @@ import { Public } from './auth.public.decorator.js';
 
 import { CurrentUser } from '../users/user-current.decorator.dto.js';
 import type { RequestUser } from '../users/user-request.interface.js';
+import type { AuthenticatedRequest } from './auth.types.js';
 
 @Controller('auth')
 export class AuthController {

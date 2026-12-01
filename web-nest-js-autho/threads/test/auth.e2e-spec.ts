@@ -1,4 +1,6 @@
 
+// AUTHORIZATION SCENARIOS
+
 import { Test } from '@nestjs/testing';
 
 // import {
@@ -26,7 +28,7 @@ import { AppModule } from '../src/app.module.js';
 
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from '../src/auth/user.entity.js';
+import { User } from '../src/users/user.entity.js';
 import { signUp } from './signup.js';
 
 // npm install argon2
@@ -219,5 +221,80 @@ describe('Auth registration (e2e)', () => {
       .expect(401);
   });
 
+  // MODERATOR CAN DELETE ANOTHER USER'S THREAD
+  it('allows a moderator to delete another user\'s thread', async () => {
+    const ownerToken = await signUp(app, 'thread-owner');
+    const moderatorToken = await signUp(
+      app,
+      'thread-moderator',
+      'moderator',
+    );
+
+    // Create thread as regular member
+    const thread = await request(app.getHttpServer())
+      .post('/threads')
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({
+        title: 'Thread by another user',
+        body: 'This thread belongs to someone else',
+      })
+      .expect(201);
+
+    // Delete thread as moderator
+    await request(app.getHttpServer())
+      .delete(`/threads/${thread.body.id}`)
+      .set('Authorization', `Bearer ${moderatorToken}`)
+      .expect(204);
+  });
+
+  // MODERATION NOTE AUTHORIZATION
+  it('allows moderators to manage moderation notes but forbids members', async () => {
+    const ownerToken = await signUp(app, 'note-owner');
+
+    const moderatorToken = await signUp(
+      app,
+      'note-moderator',
+      'moderator',
+    );
+
+    const memberToken = await signUp(app, 'note-member');
+
+    // Create an existing thread
+    const thread = await request(app.getHttpServer())
+      .post('/threads')
+      .set('Authorization', `Bearer ${ownerToken}`)
+      .send({
+        title: 'Thread for moderation',
+        body: 'Content to review',
+      })
+      .expect(201);
+
+    const threadId = thread.body.id;
+
+    // Moderator sets moderation note
+    await request(app.getHttpServer())
+      .put(`/threads/${threadId}/moderation-note`)
+      .set('Authorization', `Bearer ${moderatorToken}`)
+      .send({
+        note: 'Reviewed by moderator',
+      })
+      .expect(204);
+
+    // Moderator reads moderation note
+    const response = await request(app.getHttpServer())
+      .get(`/threads/${threadId}/moderation-note`)
+      .set('Authorization', `Bearer ${moderatorToken}`)
+      .expect(200);
+
+    expect(response.body).toEqual({
+      note: 'Reviewed by moderator',
+    });
+
+    // Regular member cannot access moderation note
+    await request(app.getHttpServer())
+      .get(`/threads/${threadId}/moderation-note`)
+      .set('Authorization', `Bearer ${memberToken}`)
+      .expect(403);
+  });
 });
 

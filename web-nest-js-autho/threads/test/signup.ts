@@ -10,6 +10,7 @@ export async function signUp(
   username = 'ada',
   role: Role = 'member',
 ): Promise<string> {
+  
   const password = 'correct horse battery staple';
 
   await request(app.getHttpServer())
