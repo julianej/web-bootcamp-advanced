@@ -32,6 +32,12 @@ The project is part of Recap Project 3 of the Web Development Bootcamp and focus
 
 <img width="1558" height="920" alt="Bildschirmfoto 2026-12-01 um 18 44 20" src="https://github.com/user-attachments/assets/c21f7af7-f40e-45c0-b614-439adb34637d" />
 
+```bash
+mkdir -p data
+touch .env .gitignore
+DATABASE_PATH=data/demo.sqlite
+DATABASE_PATH=data/retrobid.sqlite
+```
 
 ### Prerequisites
 
