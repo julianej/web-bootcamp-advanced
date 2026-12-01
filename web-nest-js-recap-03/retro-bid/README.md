@@ -35,8 +35,7 @@ The project is part of Recap Project 3 of the Web Development Bootcamp and focus
 ```bash
 mkdir -p data
 touch .env .gitignore
-DATABASE_PATH=data/demo.sqlite
-DATABASE_PATH=data/retrobid.sqlite
+npm install @nestjs/config @nestjs/typeorm typeorm better-sqlite3
 ```
 
 ### Prerequisites
