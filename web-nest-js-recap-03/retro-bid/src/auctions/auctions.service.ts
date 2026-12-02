@@ -38,6 +38,8 @@ export class AuctionsService {
 
     const createdAt = new Date();
 
+    // If endsAt is provided, use it; 
+    // otherwise, set it to 3 days from now.
     const endsAt = dto.endsAt
       ? new Date(dto.endsAt)
       : new Date(
@@ -126,3 +128,35 @@ async findAll(): Promise<AuctionResponseDto[]> {
     };
   }
 }
+
+
+// Test A — Without token
+// curl -i -X POST http://localhost:3000/auctions \
+// -H "Content-Type: application/json" \
+// -d '{
+//   "title": "Vintage Camera",
+//   "description": "Classic camera",
+//   "startingPriceInCents": 15000
+// }'
+
+
+// Test B — With token and seller field
+// curl -i -X POST http://localhost:3000/auctions \
+// -H "Content-Type: application/json" \
+// -H "Authorization: Bearer $TOKEN" \
+// -d '{
+//   "title": "Vintage Camera",
+//   "description": "Classic camera",
+//   "startingPriceInCents": 15000,
+//   "seller": "someone-else"
+// }'
+
+// Test C — With token and no seller field
+// curl -i -X POST http://localhost:3000/auctions \
+// -H "Content-Type: application/json" \
+// -H "Authorization: Bearer $TOKEN" \
+// -d '{
+//   "title": "Vintage Camera",
+//   "description": "Classic camera",
+//   "startingPriceInCents": 15000
+// }'

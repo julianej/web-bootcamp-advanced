@@ -23,6 +23,7 @@ interface AuthenticatedRequest extends Request {
   };
 }
 
+
 @Controller('auctions')
 export class AuctionsController {
   constructor(
@@ -31,6 +32,7 @@ export class AuctionsController {
 
   // POST /auctions
   @Post()
+  // @UseGuards(AuthGuard('jwt')) rejects unauthenticated requests.
   @UseGuards(AuthGuard('jwt'))
   create(
     @Body() dto: CreateAuctionDto,

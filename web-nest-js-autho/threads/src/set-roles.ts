@@ -5,14 +5,12 @@ import { UsersService } from './users/user.service.js';
 import type { Role } from './users/user.entity.js';
 
 
-// OPTIONAL ROLE
-import { getRepositoryToken } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { User } from '../src/users/user.entity.js';
-
 // TEST ROLES
 // npm run build
 // node dist/set-role.js YOUR_USERNAME moderator
+
+// UPDATE: Updated role for "note-moderator" to "moderator".
+// node dist/set-role.js note-moderator moderator
 
 
 // curl -X POST http://localhost:3002/auth/login \
