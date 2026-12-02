@@ -4,6 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { AuthModule } from './auth/auth.module.js';
 
+import { AuctionsModule } from './auctions/auctions.module.js';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -12,7 +14,7 @@ import { AuthModule } from './auth/auth.module.js';
 
     // TypeOrmModule.forRootAsync() is a NestJS method 
     // that configures your database connection dynamically using dependency injection.
-    
+
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -25,6 +27,7 @@ import { AuthModule } from './auth/auth.module.js';
     }),
 
     AuthModule,
+    AuctionsModule,
   ],
 })
 export class AppModule {}
