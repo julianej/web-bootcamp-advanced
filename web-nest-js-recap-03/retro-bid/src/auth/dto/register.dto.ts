@@ -5,6 +5,7 @@ import {
   MinLength,
 } from 'class-validator';
 
+
 export class RegisterDto {
   @IsString()
   @IsNotEmpty()
