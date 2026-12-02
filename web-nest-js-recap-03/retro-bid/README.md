@@ -63,6 +63,7 @@ npm install @nestjs/config @nestjs/typeorm typeorm better-sqlite3
 npm install @nestjs/jwt
 npm install -D @types/jsonwebtoken
 npm install class-validator class-transformer
+npm install @nestjs/typeorm typeorm better-sqlite3
 ```
 
 ### Prerequisites
