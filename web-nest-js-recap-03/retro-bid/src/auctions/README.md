@@ -71,3 +71,9 @@ Example response:
 
 - [ ] Requests without a JWT return `401 Unauthorized`.
 - [ ] Requests with an invalid JWT return
+- [ ] Requests without a JWT return 401 Unauthorized.
+- [ ] Requests containing a seller field return 400 Bad Request.
+- [ ] The response includes the auction ID, creation date, expiration date, and seller username.
+- [ ] Requests without a JWT return 401 Unauthorized.
+- [ ] The seller is automatically assigned from the JWT.
+- [ ] Authenticated users can create auctions with 201 Created.
