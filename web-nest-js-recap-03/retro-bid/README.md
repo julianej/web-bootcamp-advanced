@@ -1,225 +1,132 @@
-# RetroBid
+<p align="center">
+  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+</p>
 
-**A REST API for auctioning vintage and used technology.**
+[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
+[circleci-url]: https://circleci.com/gh/nestjs/nest
 
-RetroBid is a backend application inspired by platforms like eBay and Rebuy. It allows users to list retro technology for auction, place competing bids, and determine auction winners once the bidding period ends.
+  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
+    <p align="center">
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
+<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
+<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
+<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
+<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
+  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
+    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
+  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+</p>
+  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
+  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-The project is part of Recap Project 3 of the Web Development Bootcamp and focuses on building a NestJS API with TypeORM, authentication, validation, business logic, and automated testing.
+## Description
 
-## Features
+[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
-- **User authentication:** Register and log in using JWT authentication.
-- **Auctions:** Create, retrieve, update, and manage auctions.
-- **Bidding:** Place bids on active auctions.
-- **Business rules:** Validate starting prices, competing bids, auction deadlines, and ownership.
-- **Auction status:** Derive whether an auction is open or closed from its end date.
-- **Current price:** Calculate the current price from the highest valid bid.
-- **Winner determination:** Identify the highest bidder after an auction closes.
-- **Authorization:** Protect routes and enforce ownership restrictions.
-
-## Tech Stack
-
-- **Runtime:** Node.js
-- **Framework:** NestJS
-- **Language:** TypeScript
-- **ORM:** TypeORM
-- **Database:** SQLite
-- **Authentication:** JWT
-- **Validation:** class-validator, class-transformer
-- **Testing:** Vitest
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js
-- npm
-- NestJS CLI (optional)
-
-### Installation
-
-Clone the repository:
+## Project setup
 
 ```bash
-git clone <repository-url>
-cd retrobid
+$ npm install
 ```
 
-Install dependencies:
+## Compile and run the project
 
 ```bash
-npm install
+# development
+$ npm run start
+
+# watch mode
+$ npm run start:dev
+
+# production mode
+$ npm run start:prod
 ```
 
-### Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-PORT=3000
-JWT_SECRET=your-secret-key
-DATABASE_PATH=data/retrobid.sqlite
-```
-
-Never commit your `.env` file or local database files to Git.
-
-### Run the Application
-
-Development mode:
+## Run tests
 
 ```bash
-npm run start:dev
+# unit tests
+$ npm run test
+
+# e2e tests
+$ npm run test:e2e
+
+# test coverage
+$ npm run test:cov
 ```
 
-Production build:
+## Deployment
+
+When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+
+If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
 
 ```bash
-npm run build
-npm run start:prod
+$ npm install -g @nestjs/mau
+$ mau deploy
 ```
 
-The API will be available at:
+With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
 
-```text
-http://localhost:3000
-```
+## Observability
 
-## API Overview
+In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
 
-The API is organized around users, auctions, and bids.
+[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
 
-| Resource | Description |
-|---|---|
-| `/auth` | Registration and login |
-| `/users` | User-related operations |
-| `/auctions` | Create, retrieve, and manage auctions |
-| `/auctions/:id/bids` | Retrieve and place bids |
+- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
+- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
+- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
+- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
+- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
+- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
+- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
+- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
 
-Protected endpoints require a valid JWT access token.
-
-Include the token in the request header:
-
-```http
-Authorization: Bearer <access-token>
-```
-
-## Business Rules
-
-RetroBid enforces its auction rules on the server.
-
-### Auctions
-
-- Every auction belongs to a seller.
-- Every auction has a starting price and an end date.
-- An auction is open while its end date is in the future.
-- An auction is closed once its end date has passed.
-
-### Bids
-
-- A bid must meet or exceed the auction's starting price.
-- Every subsequent bid must be higher than the current highest bid.
-- Bids are only accepted while an auction is open.
-- Sellers cannot place bids on their own auctions.
-- The current price is derived from the highest valid bid.
-- The winner is determined by the highest valid bid after the auction closes.
-
-Clients cannot directly submit or overwrite derived values such as the current price, auction status, or winner.
-
-## Testing
-
-Run the test suite:
+To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
 
 ```bash
-npm test
+$ npx @nestjs/observe link
 ```
 
-Run tests in watch mode:
+It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+
+Or do it by hand:
 
 ```bash
-npm run test:watch
+$ npm install @nestjs/observe
 ```
 
-Run end-to-end tests:
+Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
 
-```bash
-npm run test:e2e
-```
+The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
 
-Tests should cover authentication, authorization, auction ownership, bid validation, auction deadlines, and derived auction values.
+## Resources
 
-## Project Structure
+Check out a few resources that may come in handy when working with NestJS:
 
-```text
-retro-bid/
-├── src/
-│   ├── app.module.ts
-│   ├── main.ts
-│   ├── config/
-│   ├── auth/
-│   │   ├── auth.module.ts
-│   │   ├── auth.controller.ts
-│   │   ├── auth.service.ts
-│   │   └── jwt.strategy.ts
-│   ├── users/
-│   │   ├── user.entity.ts
-│   │   └── users.service.ts
-│   ├── auctions/
-│   │   ├── auction.entity.ts
-│   │   ├── auctions.module.ts
-│   │   ├── auctions.controller.ts
-│   │   ├── auctions.service.ts
-│   │   └── dto/
-│   └── bids/
-│       ├── bid.entity.ts
-│       ├── bids.module.ts
-│       ├── bids.controller.ts
-│       ├── bids.service.ts
-│       └── dto/
-├── test/
-├── data/
-├── .env
-├── .env.example
-├── .gitignore
-└── README.md
-```
+- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
+- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
+- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
+- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
+- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
+- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
+- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
+- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
+- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
 
-The application follows NestJS's modular architecture. Controllers handle HTTP requests, services enforce business rules, and TypeORM manages database persistence.
+## Support
 
-## Design Decisions
+Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
 
-The main architectural principle is to keep business logic on the server.
+## Stay in touch
 
-- **Service-layer validation:** Domain rules are enforced in services rather than controllers.
-- **Derived values:** Auction status, current price, and winner are calculated from persisted data.
-- **Ownership:** Authenticated users can only perform permitted actions on resources they own.
-- **Data integrity:** Database operations should protect against invalid or conflicting bids.
-- **Separation of concerns:** Authentication, users, auctions, and bidding are organized into dedicated modules.
+- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
+- Website - [https://nestjs.com](https://nestjs.com/)
+- Twitter - [@nestframework](https://twitter.com/nestframework)
 
-## Scope
+## License
 
-RetroBid focuses on the auction API.
-
-The following features are intentionally excluded from this MVP:
-
-- Frontend application
-- Payment processing
-- Shipping and logistics
-- Physical hardware inspection workflows
-
-## Learning Objectives
-
-This project explores:
-
-- Building a NestJS application from scratch.
-- Integrating TypeORM and database configuration.
-- Implementing global request validation.
-- Enforcing domain-specific business rules.
-- Implementing JWT authentication and authorization.
-- Testing critical application behavior.
-- Documenting technical and architectural decisions.
-
----
-
-**Project:** Recap Project 3 – RetroBid  
-**Type:** Backend REST API  
-**Status:** In Development
+Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
