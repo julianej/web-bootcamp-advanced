@@ -7,3 +7,6 @@
 
 
 <img width="2838" height="1534" alt="Bildschirmfoto 2026-12-02 um 16 48 16" src="https://github.com/user-attachments/assets/dc84cd52-8e9e-4262-8785-7e1af3980bb6" />
+
+
+<img width="3306" height="1818" alt="Bildschirmfoto 2026-12-02 um 16 53 22" src="https://github.com/user-attachments/assets/89f66aa3-e25d-41e7-8674-3ed18ecb376f" />
