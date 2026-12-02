@@ -60,6 +60,8 @@ touch .env .gitignore
 
 npx @nestjs/cli new retro-bid --directory . --skip-git
 npm install @nestjs/config @nestjs/typeorm typeorm better-sqlite3
+npm install @nestjs/jwt
+npm install -D @types/jsonwebtoken
 ```
 
 ### Prerequisites
