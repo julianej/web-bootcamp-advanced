@@ -25,7 +25,7 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
-<<<<<<< HEAD
+
 ## Project setup
 =======
 - **User authentication:** Register and log in using JWT authentication.
@@ -60,6 +60,9 @@ touch .env .gitignore
 
 npx @nestjs/cli new retro-bid --directory . --skip-git
 npm install @nestjs/config @nestjs/typeorm typeorm better-sqlite3
+npm install @nestjs/jwt
+npm install -D @types/jsonwebtoken
+npm install class-validator class-transformer
 ```
 
 ### Prerequisites
@@ -69,9 +72,6 @@ npm install @nestjs/config @nestjs/typeorm typeorm better-sqlite3
 - NestJS CLI (optional)
 
 ### Installation
-
-Clone the repository:
->>>>>>> 1d6751fb5962a3c4346723a9807ce9a333fc31a6
 
 ```bash
 $ npm install
@@ -175,9 +175,6 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 
 ## License
 
-<<<<<<< HEAD
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
-=======
 RetroBid focuses on the auction API.
 
 The following features are intentionally excluded from this MVP:
@@ -204,4 +201,4 @@ This project explores:
 **Project:** Recap Project 3 – RetroBid  
 **Type:** Backend REST API  
 **Status:** In Development
->>>>>>> 1d6751fb5962a3c4346723a9807ce9a333fc31a6
+
