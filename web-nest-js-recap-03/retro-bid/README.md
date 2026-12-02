@@ -25,7 +25,53 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+<<<<<<< HEAD
 ## Project setup
+=======
+- **User authentication:** Register and log in using JWT authentication.
+- **Auctions:** Create, retrieve, update, and manage auctions.
+- **Bidding:** Place bids on active auctions.
+- **Business rules:** Validate starting prices, competing bids, auction deadlines, and ownership.
+- **Auction status:** Derive whether an auction is open or closed from its end date.
+- **Current price:** Calculate the current price from the highest valid bid.
+- **Winner determination:** Identify the highest bidder after an auction closes.
+- **Authorization:** Protect routes and enforce ownership restrictions.
+
+## Tech Stack
+
+- **Runtime:** Node.js
+- **Framework:** NestJS
+- **Language:** TypeScript
+- **ORM:** TypeORM
+- **Database:** SQLite
+- **Authentication:** JWT
+- **Validation:** class-validator, class-transformer
+- **Testing:** Vitest
+
+## Getting Started
+
+<img width="1558" height="920" alt="Bildschirmfoto 2026-12-01 um 18 44 20" src="https://github.com/user-attachments/assets/c21f7af7-f40e-45c0-b614-439adb34637d" />
+
+```bash
+mkdir retro-bid
+mkdir -p src/{config,auth,users,auctions/dto,bids/dto} test data
+mkdir -p data
+touch .env .gitignore
+
+npx @nestjs/cli new retro-bid --directory . --skip-git
+npm install @nestjs/config @nestjs/typeorm typeorm better-sqlite3
+```
+
+### Prerequisites
+
+- Node.js
+- npm
+- NestJS CLI (optional)
+
+### Installation
+
+Clone the repository:
+>>>>>>> 1d6751fb5962a3c4346723a9807ce9a333fc31a6
 
 ```bash
 $ npm install
@@ -129,4 +175,33 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 
 ## License
 
+<<<<<<< HEAD
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+=======
+RetroBid focuses on the auction API.
+
+The following features are intentionally excluded from this MVP:
+
+- Frontend application
+- Payment processing
+- Shipping and logistics
+- Physical hardware inspection workflows
+
+## Learning Objectives
+
+This project explores:
+
+- Building a NestJS application from scratch.
+- Integrating TypeORM and database configuration.
+- Implementing global request validation.
+- Enforcing domain-specific business rules.
+- Implementing JWT authentication and authorization.
+- Testing critical application behavior.
+- Documenting technical and architectural decisions.
+
+---
+
+**Project:** Recap Project 3 – RetroBid  
+**Type:** Backend REST API  
+**Status:** In Development
+>>>>>>> 1d6751fb5962a3c4346723a9807ce9a333fc31a6
