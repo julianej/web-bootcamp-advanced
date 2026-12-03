@@ -131,6 +131,7 @@ Every auction response includes a `status` field that is calculated automaticall
 Retrieve and filter auctions based on their status and current price.
 
 **Endpoint:** `GET /auctions`
+http://localhost:3000/auctions
 
 | Request | Behaviour |
 |---|---|
