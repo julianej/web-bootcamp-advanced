@@ -29,8 +29,11 @@ The following scenario verifies the bidding rules and expected HTTP status codes
 | eve | Bids 6000 cents | `201` | Higher than current bid |
 | ada | Places any bid on own auction | `403` | Bidding on own auction is forbidden |
 
-### Final Auction Response
 
+<img width="2848" height="1548" alt="Bildschirmfoto 2026-12-03 um 13 41 56" src="https://github.com/user-attachments/assets/644549b0-1b2b-42e4-a10b-83789ce86639" />
+
+
+### Final Auction Response
 After all successful bids, `GET /auctions/:id` should return:
 
 ```json
