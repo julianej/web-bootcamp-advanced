@@ -29,14 +29,6 @@ The following scenario verifies the bidding rules and expected HTTP status codes
 | eve | Bids 6000 cents | `201` | Higher than current bid |
 | ada | Places any bid on own auction | `403` | Bidding on own auction is forbidden |
 
-<<<<<<< HEAD
-
-### bob | Bids 4000 cents | `409` | Below starting price |
-```text
-if 404 NOT FOUND than check your app.module and import: BidsModule
-```
-=======
->>>>>>> 67e4f5f2e86737157d30eb976e1d60cedbec7351
 
 ### bob | Bids 4000 cents | `409` | Below starting price |
 ```text

@@ -8,6 +8,7 @@ export class AuctionResponseDto {
   createdAt: Date;
   endsAt: Date;
   seller: string;
+  status: 'open' | 'closed';
 }
 
 

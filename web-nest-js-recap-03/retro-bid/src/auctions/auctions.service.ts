@@ -67,6 +67,7 @@ export class AuctionsService {
       );
     }
 
+
     // 4. Create auction.
     const auction = this.auctionsRepository.create({
       title: dto.title,
@@ -121,34 +122,41 @@ export class AuctionsService {
     return this.toResponseDto(auction);
   }
 
-  // ENTITY -> RESPONSE DTO
-  private async toResponseDto(
-    auction: Auction,
-  ): Promise<AuctionResponseDto> {
-    const highestBid = await this.bidRepository.findOne({
-      where: { auctionId: auction.id },
-      order: {
-        amountInCents: 'DESC',
-      },
-    });
 
-    const bidCount = await this.bidRepository.count({
-      where: { auctionId: auction.id },
-    });
+ // ENTITY -> RESPONSE DTO
+private async toResponseDto(
+  auction: Auction,
+): Promise<AuctionResponseDto> {
+  const highestBid = await this.bidRepository.findOne({
+    where: { auctionId: auction.id },
+    order: {
+      amountInCents: 'DESC',
+    },
+  });
 
-    return {
-      id: auction.id,
-      title: auction.title,
-      description: auction.description,
-      startingPriceInCents:
-        auction.startingPriceInCents,
-      currentPriceInCents:
-        highestBid?.amountInCents ??
-        auction.startingPriceInCents,
-      bidCount,
-      createdAt: auction.createdAt,
-      endsAt: auction.endsAt,
-      seller: auction.seller.username,
-    };
-  }
-}
+  const bidCount = await this.bidRepository.count({
+    where: { auctionId: auction.id },
+  });
+
+  // Calculate auction status dynamically.
+  const status =
+    new Date() < new Date(auction.endsAt)
+      ? 'open'
+      : 'closed';
+
+  return {
+    id: auction.id,
+    title: auction.title,
+    description: auction.description,
+    startingPriceInCents:
+      auction.startingPriceInCents,
+    currentPriceInCents:
+      highestBid?.amountInCents ??
+      auction.startingPriceInCents,
+    bidCount,
+    createdAt: auction.createdAt,
+    endsAt: auction.endsAt,
+    status,
+    seller: auction.seller.username,
+  };
+}};

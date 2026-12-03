@@ -96,9 +96,35 @@ The API validates auction data before creation:
 
 **Note:** Prices are stored and returned in cents to avoid floating-point precision issues.
 
+
+### Auction Status
+```text
+Every auction response includes a `status` field that is calculated automatically based on its `endsAt` timestamp.
+
+1. Update auction-response.dto.ts
+2. Update toResponseDto() in auctions.service.ts
+3. Test GET /auctions
+
+| Status | Condition |
+|---|---|
+| `open` | Current time is before `endsAt` |
+| `closed` | Current time is equal to or after `endsAt` |
+
+**Example response:**
+
+```json
+{
+  "id": "auction-uuid",
+  "title": "Vintage Game Boy",
+  "status": "open",
+  "endsAt": "2026-12-06T10:00:00.000Z"
+}
+```
+
+
+
 ### 3. Browse Auctions
 ```text
-
 
 Retrieve and filter auctions based on their status and current price.
 
