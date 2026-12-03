@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   NotFoundException,
@@ -9,6 +10,7 @@ import { Repository } from 'typeorm';
 
 import { Auction } from './auction.entity.js';
 import { User } from '../users/user.entity.js';
+import { Bid } from '../bids/bid.entity.js';
 
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { AuctionResponseDto } from './dto/auction-response.dto.js';
@@ -21,6 +23,9 @@ export class AuctionsService {
 
     @InjectRepository(User)
     private readonly usersRepository: Repository<User>,
+
+    @InjectRepository(Bid)
+    private readonly bidRepository: Repository<Bid>,
   ) {}
 
   // CREATE
@@ -28,7 +33,6 @@ export class AuctionsService {
     dto: CreateAuctionDto,
     userId: string,
   ): Promise<AuctionResponseDto> {
-
     const seller = await this.usersRepository.findOneBy({
       id: userId,
     });
@@ -39,8 +43,6 @@ export class AuctionsService {
 
     const createdAt = new Date();
 
-    // If endsAt is provided, use it; 
-    // otherwise, set it to 3 days from now.
     const endsAt = dto.endsAt
       ? new Date(dto.endsAt)
       : new Date(
@@ -68,102 +70,70 @@ export class AuctionsService {
     return this.toResponseDto(savedAuction);
   }
 
-// Your TypeORM version expects object-based relations instead of arrays.
+  // READ ALL
+  async findAll(): Promise<AuctionResponseDto[]> {
+    const auctions = await this.auctionsRepository.find({
+      relations: {
+        seller: true,
+      },
+      order: {
+        createdAt: 'DESC',
+      },
+    });
 
-//   async findAll(): Promise<AuctionResponseDto[]> {
-//     const auctions = await this.auctionsRepository.find({
-//       relations: ['seller'],
-//       order: {
-//         createdAt: 'DESC',
-//       },
-//     });
-
-//     return auctions.map((auction) =>
-//       this.toResponseDto(auction),
-//     );
-//   }
-
-async findAll(): Promise<AuctionResponseDto[]> {
-  const auctions = await this.auctionsRepository.find({
-    relations: {seller: true,},
-    order: {
-      createdAt: 'DESC',
-    },
-  });
-
-  return auctions.map((auction) =>
-    this.toResponseDto(auction),
-  );
-}
+    return Promise.all(
+      auctions.map((auction) =>
+        this.toResponseDto(auction),
+      ),
+    );
+  }
 
   // READ ONE
   async findOne(
     id: string,
-    ): Promise<AuctionResponseDto> {
+  ): Promise<AuctionResponseDto> {
     const auction = await this.auctionsRepository.findOne({
-     where: { id },
-        relations: {
+      where: { id },
+      relations: {
         seller: true,
-        },
+      },
     });
 
     if (!auction) {
-        throw new NotFoundException('Auction not found');
+      throw new NotFoundException('Auction not found');
     }
 
     return this.toResponseDto(auction);
-    }
+  }
 
   // ENTITY -> RESPONSE DTO
-  // Map entity to response DTO 
-  private toResponseDto(
-    
-  // ENTITY: database representation
+  private async toResponseDto(
     auction: Auction,
-  ): 
-  AuctionResponseDto 
-  // // RESPONSE DTO: API representation
-{
+  ): Promise<AuctionResponseDto> {
+    const highestBid = await this.bidRepository.findOne({
+      where: { auctionId: auction.id },
+      order: {
+        amountInCents: 'DESC',
+      },
+    });
+
+    const bidCount = await this.bidRepository.count({
+      where: { auctionId: auction.id },
+    });
+
     return {
       id: auction.id,
       title: auction.title,
       description: auction.description,
-      startingPriceInCents: auction.startingPriceInCents,
+      startingPriceInCents:
+        auction.startingPriceInCents,
+      currentPriceInCents:
+        highestBid?.amountInCents ??
+        auction.startingPriceInCents,
+      bidCount,
       createdAt: auction.createdAt,
       endsAt: auction.endsAt,
       seller: auction.seller.username,
     };
   }
 }
-
-
-// Test A — Without token
-// curl -i -X POST http://localhost:3000/auctions \
-// -H "Content-Type: application/json" \
-// -d '{
-//   "title": "Vintage Camera",
-//   "description": "Classic camera",
-//   "startingPriceInCents": 15000
-// }'
-
-
-// Test B — With token and seller field
-// curl -i -X POST http://localhost:3000/auctions \
-// -H "Content-Type: application/json" \
-// -H "Authorization: Bearer $TOKEN" \
-// -d '{
-//   "title": "Vintage Camera",
-//   "description": "Classic camera",
-//   "startingPriceInCents": 15000,
-//   "seller": "someone-else"
-// }'
-
-// Test C — With token and no seller field
-// curl -i -X POST http://localhost:3000/auctions \
-// -H "Content-Type: application/json" \
-// -H "Authorization: Bearer $TOKEN" \
-// -d '{
-//   "title": "Vintage Camera",
-//   "description": "Classic camera",
-//   "startingPriceInCents": 15000
-// }'

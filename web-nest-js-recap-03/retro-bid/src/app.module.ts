@@ -5,6 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module.js';
 
 import { AuctionsModule } from './auctions/auctions.module.js';
+import { BidsService } from './bids/bids.service.js';
+import { BidsModule } from './bids/bids.module.js';
 
 @Module({
   imports: [
@@ -28,6 +30,7 @@ import { AuctionsModule } from './auctions/auctions.module.js';
 
     AuthModule,
     AuctionsModule,
+    BidsModule,
   ],
 })
 export class AppModule {}

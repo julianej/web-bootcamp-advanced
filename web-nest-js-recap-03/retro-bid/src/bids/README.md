@@ -1,0 +1,49 @@
+### Bids Module
+
+The Bids module handles auction bidding, including bid validation, business rules, and bid retrieval.
+
+**File structure**
+
+```text
+src/
+└── bids/
+    ├── bids.module.ts
+    ├── bids.controller.ts
+    ├── bids.service.ts
+    ├── bid.entity.ts
+    └── dto/
+        ├── create-bid.dto.ts
+        └── bid-response.dto
+```
+
+## 7. Acceptance Test
+
+The following scenario verifies the bidding rules and expected HTTP status codes.
+
+| User | Bid / Action | Expected Status | Reason |
+|---|---|---|---|
+| ada | Creates auction at 5000 cents | `201` | Auction created |
+| bob | Bids 4000 cents | `409` | Below starting price |
+| bob | Bids 5000 cents | `201` | First valid bid |
+| eve | Bids 5000 cents | `409` | Not strictly higher than current bid |
+| eve | Bids 6000 cents | `201` | Higher than current bid |
+| ada | Places any bid on own auction | `403` | Bidding on own auction is forbidden |
+
+### Final Auction Response
+
+After all successful bids, `GET /auctions/:id` should return:
+
+```json
+{
+  "currentPriceInCents": 6000,
+  "bidCount": 2
+}
+```
+
+### Additional Checks
+
+- `GET /auctions/:id/bids` returns all bids, ordered by amount (highest first).
+- Bids on ended auctions return `409 Conflict`.
+- Bids on unknown auctions return `404 Not Found`.
+- Every successful bid response (`201 Created`) includes the bidder's username.
+- All bidding business rules are implemented in `BidsService`, not in the controller.

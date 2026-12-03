@@ -39,6 +39,8 @@ export class AuctionsController {
     @Body() dto: CreateAuctionDto,
     @Req() req: AuthenticatedRequest,
   ): Promise<AuctionResponseDto> {
+    // Your API responses should be built from Response DTOs, 
+    // not directly from TypeORM entities.
     return this.auctionsService.create(
       dto,
       req.user.sub,
