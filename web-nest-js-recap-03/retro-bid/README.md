@@ -67,7 +67,7 @@ npm install @nestjs/typeorm typeorm better-sqlite3
 npm install @nestjs/passport passport
 ```
 
-<img width="1600" height="1190" alt="Bildschirmfoto 2026-12-03 um 12 13 23" src="https://github.com/user-attachments/assets/aa07c96f-9bb8-4c93-9d3b-cab847e62866" />
+<img width="1648" height="1074" alt="Bildschirmfoto 2026-12-03 um 12 26 19" src="https://github.com/user-attachments/assets/8e49e8a4-c349-43ea-92c7-9aee004adc2e" />
 
 
 ### Prerequisites
