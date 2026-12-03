@@ -165,6 +165,25 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+## update the Database
+```bash
+$ retro-bid.sqlite
+$ sqlite3 data/retro-bid.sqlite
+sqlite>
+.tables
+
+auctions
+bids
+users
+
+SELECT id, title, endsAt
+FROM auctions;
+
+UPDATE auctions
+SET endsAt = datetime('now', '-1 day')
+WHERE id = '34f9e246-39c8-4b19-8c70-4e09a0d01e8b';
+```
+
 ## Run tests
 
 ```bash
