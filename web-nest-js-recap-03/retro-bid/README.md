@@ -27,7 +27,7 @@
 
 
 ## Project setup
-=======
+
 - **User authentication:** Register and log in using JWT authentication.
 - **Auctions:** Create, retrieve, update, and manage auctions.
 - **Bidding:** Place bids on active auctions.
@@ -66,6 +66,9 @@ npm install class-validator class-transformer
 npm install @nestjs/typeorm typeorm better-sqlite3
 npm install @nestjs/passport passport
 ```
+
+<img width="1648" height="1074" alt="Bildschirmfoto 2026-12-03 um 12 26 19" src="https://github.com/user-attachments/assets/8e49e8a4-c349-43ea-92c7-9aee004adc2e" />
+
 
 ### Prerequisites
 

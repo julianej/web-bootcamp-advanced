@@ -26,6 +26,10 @@ Example response:
 ]
 ```
 
+
+<img width="2840" height="1528" alt="Bildschirmfoto 2026-12-03 um 11 59 04" src="https://github.com/user-attachments/assets/ec0108d3-6769-4e45-9707-c4ff36edf938" />
+
+
 ### Test B — Get one auction (without token)
 
 Replace `YOUR_AUCTION_ID` with an existing auction UUID.
@@ -49,6 +53,8 @@ Example response:
   "seller": "ada"
 }
 ```
+
+
 
 ### Test C — Get an unknown auction ID
 
