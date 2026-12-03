@@ -159,3 +159,6 @@ Retrieve and filter auctions based on their status and current price.
   "endsAt": "2026-12-06T10:00:00.000Z"
 }
 ```
+
+<img width="2808" height="1530" alt="Bildschirmfoto 2026-12-03 um 16 46 06" src="https://github.com/user-attachments/assets/e9eed8db-a415-4c49-97c8-766bb86d718c" />
+
