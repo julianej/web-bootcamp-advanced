@@ -106,3 +106,13 @@ GET /auctions?maxPriceInCents=5000	Auctions with current price ≤ 5000
 GET /auctions?status=open&maxPriceInCents=5000	Open auctions within the price limit
 GET /auctions?status=invalid	400 Bad Request
 ```
+
+```json
+{
+  "id": "auction-uuid",
+  "title": "Vintage Game Boy",
+  "status": "open",
+  "currentPriceInCents": 3000,
+  "endsAt": "2026-12-06T10:00:00.000Z"
+}
+```
