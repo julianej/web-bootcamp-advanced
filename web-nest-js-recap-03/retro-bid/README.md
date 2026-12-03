@@ -38,14 +38,26 @@
 - **Authorization:** Protect routes and enforce ownership restrictions.
 
 ```bash
-API Routes
-Method	Path	Token required
-POST	/auth/register	No
-POST	/auth/login	No
-POST	/auctions	Yes
-GET	/auctions	No
-GET	/auctions/:id	No
-POST	/auctions/:id/bids	Yes
+### Authentication
+
+| Method | Endpoint | Token Required | Description |
+|---|---|---|---|
+| POST | `/auth/register` | No | Register a new user |
+| POST | `/auth/login` | No | Log in and receive a JWT |
+
+### Auctions
+
+| Method | Endpoint | Token Required | Description |
+|---|---|---|---|
+| GET | `/auctions` | No | Get all auctions |
+| GET | `/auctions/:id` | No | Get auction details |
+| POST | `/auctions` | Yes | Create a new auction |
+
+### Bids
+
+| Method | Endpoint | Token Required | Description |
+|---|---|---|---|
+| POST | `/auctions/:id/bids` | Yes | Place a bid |
 ```
 
 ## Tech Stack
