@@ -76,4 +76,4 @@ Example response:
 - [ ] The response includes the auction ID, creation date, expiration date, and seller username.
 - [ ] Requests without a JWT return 401 Unauthorized.
 - [ ] The seller is automatically assigned from the JWT.
-- [ ] Authenticated users can create auctions with 201 Created.
+- [ ] If endsAt is omitted, the auction expires three days after creation.

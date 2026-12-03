@@ -1,18 +1,19 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
+import { PassportModule } from '@nestjs/passport';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 
 import { AuthService } from './auth.service.js';
 import { AuthController } from './auth.controller.js';
-import { UsersModule } from '../users/user.module.js';
-
-// Register the guard globally
-import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './auth.guard.js';
+import { JwtStrategy } from './jwt.strategy.js';
+import { UsersModule } from '../users/user.module.js';
 
 @Module({
   imports: [
     UsersModule,
+    PassportModule,
 
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -25,10 +26,12 @@ import { AuthGuard } from './auth.guard.js';
       }),
     }),
   ],
- controllers: [AuthController],
 
- providers: [
+  controllers: [AuthController],
+
+  providers: [
     AuthService,
+    JwtStrategy,
     {
       provide: APP_GUARD,
       useClass: AuthGuard,

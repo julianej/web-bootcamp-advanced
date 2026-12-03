@@ -15,6 +15,7 @@ import type { Request } from 'express';
 import { AuctionsService } from './auctions.service.js';
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { AuctionResponseDto } from './dto/auction-response.dto.js';
+import { Public } from '../auth/auth.public.decorator.js';
 
 interface AuthenticatedRequest extends Request {
   user: {
@@ -44,17 +45,21 @@ export class AuctionsController {
     );
   }
 
+  
+
   // GET /auctions
   @Get()
+    @Public()
   findAll(): Promise<AuctionResponseDto[]> {
     return this.auctionsService.findAll();
   }
 
   // GET /auctions/:id
   @Get(':id')
-  findOne(
-    @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<AuctionResponseDto> {
-    return this.auctionsService.findOne(id);
-  }
+    @Public()
+    findOne(
+      @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<AuctionResponseDto> {
+      return this.auctionsService.findOne(id);
+    }
 }

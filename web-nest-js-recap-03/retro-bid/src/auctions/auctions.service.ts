@@ -28,6 +28,7 @@ export class AuctionsService {
     dto: CreateAuctionDto,
     userId: string,
   ): Promise<AuctionResponseDto> {
+
     const seller = await this.usersRepository.findOneBy({
       id: userId,
     });
@@ -114,9 +115,15 @@ async findAll(): Promise<AuctionResponseDto[]> {
     }
 
   // ENTITY -> RESPONSE DTO
+  // Map entity to response DTO 
   private toResponseDto(
+    
+  // ENTITY: database representation
     auction: Auction,
-  ): AuctionResponseDto {
+  ): 
+  AuctionResponseDto 
+  // // RESPONSE DTO: API representation
+{
     return {
       id: auction.id,
       title: auction.title,
