@@ -30,6 +30,11 @@ The following scenario verifies the bidding rules and expected HTTP status codes
 | ada | Places any bid on own auction | `403` | Bidding on own auction is forbidden |
 
 
+### bob | Bids 4000 cents | `409` | Below starting price |
+```text
+if 404 NOT FOUND than check your app.module and import: BidsModule
+```
+
 <img width="2848" height="1548" alt="Bildschirmfoto 2026-12-03 um 13 41 56" src="https://github.com/user-attachments/assets/644549b0-1b2b-42e4-a10b-83789ce86639" />
 
 
