@@ -63,6 +63,11 @@ After all successful bids, `GET /auctions/:id` should return:
 }
 ```
 
+<img width="2844" height="1526" alt="Bildschirmfoto 2026-12-03 um 15 21 10" src="https://github.com/user-attachments/assets/386e0efe-8d6c-4c45-8051-19ee8d090d45" />
+<img width="2818" height="1520" alt="Bildschirmfoto 2026-12-03 um 15 21 29" src="https://github.com/user-attachments/assets/63daa846-08e5-48e3-b480-26c7a173157e" />
+
+
+
 ### Additional Checks
 
 - `GET /auctions/:id/bids` returns all bids, ordered by amount (highest first).
