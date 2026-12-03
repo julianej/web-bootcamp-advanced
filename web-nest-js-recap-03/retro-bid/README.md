@@ -25,9 +25,11 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+<img width="1600" height="1190" alt="Bildschirmfoto 2026-12-03 um 12 13 23" src="https://github.com/user-attachments/assets/aa07c96f-9bb8-4c93-9d3b-cab847e62866" />
+
 
 ## Project setup
-=======
+
 - **User authentication:** Register and log in using JWT authentication.
 - **Auctions:** Create, retrieve, update, and manage auctions.
 - **Bidding:** Place bids on active auctions.
