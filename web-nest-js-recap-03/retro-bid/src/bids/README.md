@@ -49,6 +49,7 @@ if bid with 4000 goes through and 5000 seller NOT FOUND, than check your service
 ```
 
 <img width="2828" height="1520" alt="Bildschirmfoto 2026-12-03 um 15 00 42" src="https://github.com/user-attachments/assets/4261a0c3-52ad-4146-9e46-86aa37777620" />
+<img width="2844" height="1546" alt="Bildschirmfoto 2026-12-03 um 15 12 11" src="https://github.com/user-attachments/assets/a9d28a21-7267-4a73-9246-29bc16f06aff" />
 
 
 
