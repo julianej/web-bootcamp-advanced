@@ -37,6 +37,29 @@
 - **Winner determination:** Identify the highest bidder after an auction closes.
 - **Authorization:** Protect routes and enforce ownership restrictions.
 
+```bash
+### Authentication
+
+| Method | Endpoint | Token Required | Description |
+|---|---|---|---|
+| POST | `/auth/register` | No | Register a new user |
+| POST | `/auth/login` | No | Log in and receive a JWT |
+
+### Auctions
+
+| Method | Endpoint | Token Required | Description |
+|---|---|---|---|
+| GET | `/auctions` | No | Get all auctions |
+| GET | `/auctions/:id` | No | Get auction details |
+| POST | `/auctions` | Yes | Create a new auction |
+
+### Bids
+
+| Method | Endpoint | Token Required | Description |
+|---|---|---|---|
+| POST | `/auctions/:id/bids` | Yes | Place a bid |
+```
+
 ## Tech Stack
 
 - **Runtime:** Node.js
@@ -82,8 +105,55 @@ npm install @nestjs/passport passport
 $ npm install
 ```
 
-## Compile and run the project
+## Folder Setup 
 
+```bash
+
+# Create folders
+mkdir -p src/auth/{dto,strategies}
+mkdir -p src/users
+mkdir -p src/auctions/dto
+mkdir -p src/bids/dto
+mkdir -p data
+
+# Auth files
+touch src/auth/auth.module.ts
+touch src/auth/auth.controller.ts
+touch src/auth/auth.service.ts
+touch src/auth/strategies/jwt.strategy.ts
+touch src/auth/dto/login.dto.ts
+touch src/auth/dto/register.dto.ts
+
+# User files
+touch src/users/users.module.ts
+touch src/users/users.controller.ts
+touch src/users/users.service.ts
+touch src/users/user.entity.ts
+
+# Auction files
+touch src/auctions/auctions.module.ts
+touch src/auctions/auctions.controller.ts
+touch src/auctions/auctions.service.ts
+touch src/auctions/auction.entity.ts
+touch src/auctions/dto/create-auction.dto.ts
+touch src/auctions/dto/auction-response.dto.ts
+
+# Bid files
+touch src/bids/bids.module.ts
+touch src/bids/bids.controller.ts
+touch src/bids/bids.service.ts
+touch src/bids/bid.entity.ts
+touch src/bids/dto/create-bid.dto.ts
+
+# Environment file
+touch .env
+
+# Verify structure
+tree src
+
+```
+
+## Compile and run the project
 ```bash
 # development
 $ npm run start
