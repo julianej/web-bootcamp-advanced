@@ -39,7 +39,14 @@ if 404 NOT FOUND than check your app.module and import: BidsModule
 
 
 ### bob | Bids 5000 cents | `201` | = starting price |
+```text
+if bid with 4000 goes through and 5000 seller NOT FOUND, than check your service.ts and jwt.strategy
 
+ // 2. Find seller.
+    const seller = await this.usersRepository.findOneBy({
+      id: userId,
+    });
+```
 
 <img width="2828" height="1520" alt="Bildschirmfoto 2026-12-03 um 15 00 42" src="https://github.com/user-attachments/assets/4261a0c3-52ad-4146-9e46-86aa37777620" />
 
