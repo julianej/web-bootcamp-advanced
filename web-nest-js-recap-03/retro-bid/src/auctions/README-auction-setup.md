@@ -1,7 +1,5 @@
 ## Auction Setup
-
-
-### 3. Generate Modules, Controllers and Services
+### 1. Generate Modules, Controllers and Services
 
 # Auctions
 nest generate module auctions
@@ -45,7 +43,7 @@ Content-Type: application/json
 
 The `endsAt` field is optional. If omitted, the auction automatically ends three days after its creation.
 
-### 2. Get All Auctions
+### Get All Auctions
 
 Retrieve all available auctions:
 
@@ -55,7 +53,7 @@ GET /auctions
 
 **Authentication:** Not required.
 
-### 3. Get Auction Details
+### Get Auction Details
 
 Retrieve a specific auction by its ID:
 
@@ -65,7 +63,7 @@ GET /auctions/:id
 
 **Authentication:** Not required.
 
-### 4. Auction Validation
+### Auction Validation
 
 The API validates auction data before creation:
 
@@ -75,7 +73,7 @@ The API validates auction data before creation:
 - If `endsAt` is provided, it must be a future date.
 - If `endsAt` is omitted, the default end date is three days after creation.
 
-### 5. Example Error Responses
+### Example Error Responses
 
 **400 Bad Request** – Invalid auction data or an end date in the past.
 
@@ -83,7 +81,7 @@ The API validates auction data before creation:
 
 **404 Not Found** – Auction does not exist.
 
-### 6. Example Auction Response
+### Example Auction Response
 
 ```json
 {
@@ -97,3 +95,14 @@ The API validates auction data before creation:
 ```
 
 **Note:** Prices are stored and returned in cents to avoid floating-point precision issues.
+
+### 3. Browse Auctions
+```text
+Request	Behaviour
+GET /auctions	Open auctions, ending soonest first
+GET /auctions?status=open	Open auctions, ending soonest first
+GET /auctions?status=closed	Closed auctions, ended most recently first
+GET /auctions?maxPriceInCents=5000	Auctions with current price ≤ 5000
+GET /auctions?status=open&maxPriceInCents=5000	Open auctions within the price limit
+GET /auctions?status=invalid	400 Bad Request
+```
