@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException,
   BadRequestException,
+  UnauthorizedException,
 } from '@nestjs/common';
 
 import { InjectRepository } from '@nestjs/typeorm';
@@ -29,10 +30,20 @@ export class AuctionsService {
   ) {}
 
   // CREATE
+  // CREATE
   async create(
     dto: CreateAuctionDto,
     userId: string,
   ): Promise<AuctionResponseDto> {
+
+    // 1. Validate user ID.
+    if (!userId) {
+      throw new UnauthorizedException(
+        'Authenticated user ID is missing',
+      );
+    }
+
+    // 2. Find seller.
     const seller = await this.usersRepository.findOneBy({
       id: userId,
     });
@@ -41,6 +52,7 @@ export class AuctionsService {
       throw new NotFoundException('Seller not found');
     }
 
+    // 3. Set dates.
     const createdAt = new Date();
 
     const endsAt = dto.endsAt
@@ -55,6 +67,7 @@ export class AuctionsService {
       );
     }
 
+    // 4. Create auction.
     const auction = this.auctionsRepository.create({
       title: dto.title,
       description: dto.description,
@@ -64,9 +77,11 @@ export class AuctionsService {
       seller,
     });
 
+    // 5. Save.
     const savedAuction =
       await this.auctionsRepository.save(auction);
 
+    // 6. Return DTO.
     return this.toResponseDto(savedAuction);
   }
 

@@ -19,7 +19,7 @@ import { Public } from '../auth/auth.public.decorator.js';
 
 interface AuthenticatedRequest extends Request {
   user: {
-    sub: string;
+    id: string;
     username: string;
   };
 }
@@ -43,7 +43,7 @@ export class AuctionsController {
     // not directly from TypeORM entities.
     return this.auctionsService.create(
       dto,
-      req.user.sub,
+      req.user.id,
     );
   }
 

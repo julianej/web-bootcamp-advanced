@@ -29,7 +29,11 @@ The following scenario verifies the bidding rules and expected HTTP status codes
 | eve | Bids 6000 cents | `201` | Higher than current bid |
 | ada | Places any bid on own auction | `403` | Bidding on own auction is forbidden |
 
-### Final Auction Response
+
+### bob | Bids 4000 cents | `409` | Below starting price |
+```text
+if 404 NOT FOUND than check your app.module and import: BidsModule
+```
 
 After all successful bids, `GET /auctions/:id` should return:
 

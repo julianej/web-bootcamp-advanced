@@ -75,16 +75,13 @@ export class BidsService {
     }
 
     const bid = this.bidRepository.create({
-      auctionId,
-      bidderId,
-      amountInCents,
+        auction,
+        bidder,
+        amountInCents,
     });
 
     const savedBid = await this.bidRepository.save(bid);
 
-    const bidCount = await this.bidRepository.count({
-        where: { auctionId: auction.id },
-        });
 
     return {
       id: savedBid.id,
@@ -100,6 +97,7 @@ export class BidsService {
   async findAll(
     auctionId: string,
   ): Promise<BidResponseDto[]> {
+
     const bids = await this.bidRepository.find({
       where: { auctionId },
       relations: { bidder: true },
