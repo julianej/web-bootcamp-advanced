@@ -16,17 +16,7 @@ The project is part of Recap Project 3 of the Web Development Bootcamp and focus
 - **Current price:** Calculate the current price from the highest valid bid.
 - **Winner determination:** Identify the highest bidder after an auction closes.
 - **Authorization:** Protect routes and enforce ownership restrictions.
-
-## Tech Stack
-
-- **Runtime:** Node.js
-- **Framework:** NestJS
-- **Language:** TypeScript
-- **ORM:** TypeORM
-- **Database:** SQLite
-- **Authentication:** JWT
-- **Validation:** class-validator, class-transformer
-- **Testing:** Vitest
+- 
 
 ## Getting Started
 
@@ -125,24 +115,6 @@ RetroBid enforces its auction rules on the server.
 
 Clients cannot directly submit or overwrite derived values such as the current price, auction status, or winner.
 
-## Testing
-
-Run the test suite:
-
-```bash
-npm test
-```
-
-Run tests in watch mode:
-
-```bash
-npm run test:watch
-```
-
-Run end-to-end tests:
-
-```bash
-npm run test:e2e
 ```
 
 Tests should cover authentication, authorization, auction ownership, bid validation, auction deadlines, and derived auction values.
@@ -185,41 +157,3 @@ retro-bid/
 
 The application follows NestJS's modular architecture. Controllers handle HTTP requests, services enforce business rules, and TypeORM manages database persistence.
 
-## Design Decisions
-
-The main architectural principle is to keep business logic on the server.
-
-- **Service-layer validation:** Domain rules are enforced in services rather than controllers.
-- **Derived values:** Auction status, current price, and winner are calculated from persisted data.
-- **Ownership:** Authenticated users can only perform permitted actions on resources they own.
-- **Data integrity:** Database operations should protect against invalid or conflicting bids.
-- **Separation of concerns:** Authentication, users, auctions, and bidding are organized into dedicated modules.
-
-## Scope
-
-RetroBid focuses on the auction API.
-
-The following features are intentionally excluded from this MVP:
-
-- Frontend application
-- Payment processing
-- Shipping and logistics
-- Physical hardware inspection workflows
-
-## Learning Objectives
-
-This project explores:
-
-- Building a NestJS application from scratch.
-- Integrating TypeORM and database configuration.
-- Implementing global request validation.
-- Enforcing domain-specific business rules.
-- Implementing JWT authentication and authorization.
-- Testing critical application behavior.
-- Documenting technical and architectural decisions.
-
----
-
-**Project:** Recap Project 3 – RetroBid  
-**Type:** Backend REST API  
-**Status:** In Development
