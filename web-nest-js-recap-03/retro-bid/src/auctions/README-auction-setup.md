@@ -163,3 +163,6 @@ http://localhost:3000/auctions
 
 <img width="2808" height="1530" alt="Bildschirmfoto 2026-12-03 um 16 46 06" src="https://github.com/user-attachments/assets/e9eed8db-a415-4c49-97c8-766bb86d718c" />
 
+<img width="2848" height="1524" alt="Bildschirmfoto 2026-12-03 um 18 53 34" src="https://github.com/user-attachments/assets/a4de0a97-8383-4a64-8163-aa86147f8d79" />
+
+
