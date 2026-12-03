@@ -167,6 +167,7 @@ $ npm run start:prod
 
 ## update the Database
 ```bash
+$ brew install sqlite
 $ retro-bid.sqlite
 $ sqlite3 data/retro-bid.sqlite
 sqlite>
@@ -182,6 +183,11 @@ FROM auctions;
 UPDATE auctions
 SET endsAt = datetime('now', '-1 day')
 WHERE id = '34f9e246-39c8-4b19-8c70-4e09a0d01e8b';
+
+ab62c66-d656-4aff-a29c-d2a98dd1caf7|Vintage Camera|2026-12-06 14:00:16.676
+10b10bd7-2789-4840-954a-0b140064164c|Open Auction|2027-01-01 12:00:00.000
+34f9e246-39c8-4b19-8c70-4e09a0d01e8b|Open Auction|2027-01-01 12:00:00.000
+sqlite> 
 ```
 
 ## Run tests
