@@ -105,7 +105,7 @@ npm install @nestjs/passport passport
 $ npm install
 ```
 
-## Compile and run the project
+## Folder Setup 
 
 ```bash
 
