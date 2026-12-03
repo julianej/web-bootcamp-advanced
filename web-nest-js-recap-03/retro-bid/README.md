@@ -37,6 +37,17 @@
 - **Winner determination:** Identify the highest bidder after an auction closes.
 - **Authorization:** Protect routes and enforce ownership restrictions.
 
+```bash
+API Routes
+Method	Path	Token required
+POST	/auth/register	No
+POST	/auth/login	No
+POST	/auctions	Yes
+GET	/auctions	No
+GET	/auctions/:id	No
+POST	/auctions/:id/bids	Yes
+```
+
 ## Tech Stack
 
 - **Runtime:** Node.js
