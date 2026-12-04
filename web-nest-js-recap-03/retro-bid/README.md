@@ -47,7 +47,9 @@ All endpoints are available at:
 
 - **Public routes:** Registration, login and retrieving auctions.
 - **Protected routes:** Creating auctions and placing bids.
-- **Business rules:** Only authenticated users can perform protected actions. Auction ownership, bid amounts and auction status are checked by the service layer.
+- **Business rules:** Only authenticated users can perform protected actions.
+- Auction ownership, bid amounts and auction status are checked by the service layer.
+- 
 
 | Method | Endpoint | Token Required | Description |
 |---|---|---|---|
