@@ -45,6 +45,10 @@ All endpoints are available at:
 
 ### Authentication
 
+- **Public routes:** Registration, login and retrieving auctions.
+- **Protected routes:** Creating auctions and placing bids.
+- **Business rules:** Only authenticated users can perform protected actions. Auction ownership, bid amounts and auction status are checked by the service layer.
+
 | Method | Endpoint | Token Required | Description |
 |---|---|---|---|
 | POST | `/auth/register` | No | Register a new user |
@@ -97,11 +101,6 @@ The JWT identifies the authenticated user. The user ID is extracted from the tok
 | `404 Not Found` | Requested resource does not exist |
 | `409 Conflict` | Request conflicts with existing business rules |
 
-### Access Overview
-
-- **Public routes:** Registration, login and retrieving auctions.
-- **Protected routes:** Creating auctions and placing bids.
-- **Business rules:** Only authenticated users can perform protected actions. Auction ownership, bid amounts and auction status are checked by the service layer.
 
 ## Tech Stack
 
