@@ -7,7 +7,7 @@
 
 Update the title, description, or both fields of an existing auction.
 
-´´´ json
+```json
 {
   "id": "3874042d-98df-4d8d-8698-857a23ded873",
   "title": "Open Auction",
@@ -19,7 +19,7 @@ Update the title, description, or both fields of an existing auction.
   "endsAt": "2027-01-01T12:00:00.000Z",
   "status": "open",
   "seller": "bob"
-} ´´´
+} ```
 
 **Authorization:** Required – Bearer Token
 
