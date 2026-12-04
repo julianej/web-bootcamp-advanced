@@ -37,28 +37,71 @@
 - **Winner determination:** Identify the highest bidder after an auction closes.
 - **Authorization:** Protect routes and enforce ownership restrictions.
 
-```bash
+## API Routes
+
+All endpoints are available at:
+
+`http://localhost:3000`
+
 ### Authentication
 
 | Method | Endpoint | Token Required | Description |
 |---|---|---|---|
 | POST | `/auth/register` | No | Register a new user |
-| POST | `/auth/login` | No | Log in and receive a JWT |
+| POST | `/auth/login` | No | Log in and receive a JWT access token |
 
 ### Auctions
 
 | Method | Endpoint | Token Required | Description |
 |---|---|---|---|
-| GET | `/auctions` | No | Get all auctions |
-| GET | `/auctions/:id` | No | Get auction details |
+| GET | `/auctions` | No | Retrieve and filter auctions |
+| GET | `/auctions/:id` | No | Retrieve auction details |
 | POST | `/auctions` | Yes | Create a new auction |
+
+**Auction filtering:**
+
+`GET /auctions` supports the following query parameters:
+
+| Parameter | Example | Description |
+|---|---|---|
+| `status` | `?status=open` | Filter by `open` or `closed` |
+| `maxPriceInCents` | `?maxPriceInCents=5000` | Filter by maximum current price |
+
+Default status: `open`.
 
 ### Bids
 
 | Method | Endpoint | Token Required | Description |
 |---|---|---|---|
-| POST | `/auctions/:id/bids` | Yes | Place a bid |
+| POST | `/auctions/:id/bids` | Yes | Place a bid on an auction |
+
+### Authentication
+
+Protected endpoints require a valid JWT in the Authorization header.
+
+```http
+Authorization: Bearer <access_token>
 ```
+
+The JWT identifies the authenticated user. The user ID is extracted from the token and used by the application to associate auctions and bids with the correct user.
+
+### HTTP Status Codes
+
+| Status Code | Meaning |
+|---|---|
+| `200 OK` | Request successful |
+| `201 Created` | Resource successfully created |
+| `400 Bad Request` | Invalid request or validation error |
+| `401 Unauthorized` | Missing or invalid authentication token |
+| `403 Forbidden` | Authenticated user is not allowed to perform the action |
+| `404 Not Found` | Requested resource does not exist |
+| `409 Conflict` | Request conflicts with existing business rules |
+
+### Access Overview
+
+- **Public routes:** Registration, login and retrieving auctions.
+- **Protected routes:** Creating auctions and placing bids.
+- **Business rules:** Only authenticated users can perform protected actions. Auction ownership, bid amounts and auction status are checked by the service layer.
 
 ## Tech Stack
 
