@@ -51,27 +51,8 @@ All endpoints are available at:
 - Auction ownership, bid amounts and auction status are checked by the service layer.
 - 
 
-| Method | Endpoint | Token Required | Description |
-|---|---|---|---|
-| POST | `/auth/register` | No | Register a new user |
-| POST | `/auth/login` | No | Log in and receive a JWT access token |
+<img width="1536" height="1024" alt="RetroBid API-Übersicht als Infografik" src="https://github.com/user-attachments/assets/cb4c174d-c81f-4381-975c-db1364c6fa9c" />
 
-### Auctions
-
-| Method | Endpoint | Token Required | Description |
-|---|---|---|---|
-| GET | `/auctions` | No | Retrieve and filter auctions |
-| GET | `/auctions/:id` | No | Retrieve auction details |
-| POST | `/auctions` | Yes | Create a new auction |
-
-**Auction filtering:**
-
-`GET /auctions` supports the following query parameters:
-
-| Parameter | Example | Description |
-|---|---|---|
-| `status` | `?status=open` | Filter by `open` or `closed` |
-| `maxPriceInCents` | `?maxPriceInCents=5000` | Filter by maximum current price |
 
 Default status: `open`.
 
