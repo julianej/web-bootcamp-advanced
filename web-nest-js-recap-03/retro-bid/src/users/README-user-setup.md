@@ -142,3 +142,97 @@ The `UsersService` separates database operations from authentication logic.
 - `JwtStrategy` manages JWT verification.
 
 This separation keeps the application modular, reusable and easier to maintain.
+
+# Users Module
+
+## Overview
+
+The Users module manages user records in the RetroBid database.
+
+It uses **NestJS**, **TypeORM** and the `User` entity to create and retrieve users.
+
+The module is primarily used by the `AuthService` during registration and login.
+
+## File Structure
+
+```text
+users/
+├── users.module.ts
+├── users.service.ts
+└── user.entity.ts
+```
+
+
+## Authentication Integration
+
+The Users module works together with the Auth module.
+
+### Registration Flow
+
+```text
+POST /auth/register
+       |
+       v
+  AuthController
+       |
+       v
+   AuthService
+       |
+       ├── findByUsername()
+       |
+       ├── Argon2id password hashing
+       |
+       └── create()
+              |
+              v
+         UsersService
+              |
+              v
+           Database
+```
+
+### Login Flow
+
+```text
+POST /auth/login
+       |
+       v
+  AuthController
+       |
+       v
+   AuthService
+       |
+       v
+  findByUsername()
+       |
+       v
+  Verify password hash
+       |
+       v
+  Generate JWT
+       |
+       v
+  Return access_token
+```
+
+## Key Concepts
+
+| Concept | Meaning |
+|---|---|
+| Entity | Defines the database table structure |
+| Repository | Provides database access methods |
+| `findOneBy()` | Searches for a matching record |
+| `create()` | Creates an entity instance |
+| `save()` | Persists an entity in the database |
+| `Promise<User>` | Asynchronous operation returning a User |
+| `Promise<User \| null>` | Returns a User or null |
+
+## Design Principle
+
+The Users module is responsible for **user data operations**, not authentication.
+
+- `UsersService`: Database operations.
+- `AuthService`: Registration, login and password verification.
+- `JwtStrategy`: JWT verification and user identification.
+
+This separation of responsibilities makes the application modular, reusable and easier to maintain.
