@@ -212,30 +212,6 @@ All prices are stored as integer cents to avoid floating-point precision issues.
 
 
 ### 3. Browse Auctions
-```text
-
-Retrieve and filter auctions based on their status and current price.
-
-**Endpoint:** `GET /auctions`
-http://localhost:3000/auctions
-
-| Request | Behaviour |
-|---|---|
-| `GET /auctions` | Returns open auctions, sorted by soonest ending date first |
-| `GET /auctions?status=open` | Returns open auctions, sorted by soonest ending date first |
-| `GET /auctions?status=closed` | Returns closed auctions, sorted by most recently ended first |
-| `GET /auctions?maxPriceInCents=5000` | Returns auctions with a current price of 5,000 cents or less |
-| `GET /auctions?status=open&maxPriceInCents=5000` | Returns open auctions with a current price of 5,000 cents or less |
-| `GET /auctions?status=invalid` | Returns `400 Bad Request` for an invalid status |
-
-**Notes:**
-- The default status is `open`.
-- Auction status is calculated automatically based on `endsAt`.
-- An auction is `open` before its `endsAt` date and `closed` once that date is reached.
-- The current price is the highest bid, or the starting price if no bids have been placed.
-- Price filtering and sorting are performed at database level.
-- Prices are represented in cents (e.g. `5000` = €50.00).
-```
 
 ```json
 {
