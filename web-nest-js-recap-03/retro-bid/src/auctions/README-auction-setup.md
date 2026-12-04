@@ -162,7 +162,6 @@ The current price is determined by:
 Filtering and sorting are performed directly in the database using TypeORM QueryBuilder rather than filtering the results in JavaScript.
 
 ### Price Format
-
 All prices are stored as integer cents to avoid floating-point precision issues.
 
 | Cents | Euro |
