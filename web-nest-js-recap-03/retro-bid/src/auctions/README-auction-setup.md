@@ -204,7 +204,7 @@ All prices are stored as integer cents to avoid floating-point precision issues.
 ```
 
 **Note:** The response represents an example auction. Actual values depend on the database.
-```
+
 
 <img width="2832" height="1524" alt="Bildschirmfoto 2026-12-03 um 16 05 22" src="https://github.com/user-attachments/assets/93f4ce1b-97ab-4e75-9673-8645d6344939" />
 
