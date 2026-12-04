@@ -1,0 +1,24 @@
+info:
+  name: "Bid User Bob - with Bid = Ada  "
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions/fab62c66-d656-4aff-a29c-d2a98dd1caf7/bids
+  body:
+    type: json
+    data: |-
+      {
+        "amountInCents": 6000
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODAyMzU1MS03NTk1LTRlOTUtYTE2Zi1lOTc5OWM0OGUwNDIiLCJ1c2VybmFtZSI6ImJvYiIsImlhdCI6MTc5NjMwNTU1NywiZXhwIjoxNzk2MzA5MTU3fQ.mSHHz-mjiOmVWEThKovNkSHjM_MvS8YmzkhPANNPnuk
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

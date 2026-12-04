@@ -1,0 +1,27 @@
+info:
+  name: Create Auction with Seller Field - 400
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions
+  body:
+    type: json
+    data: |-
+      {
+          "title": "Vintage Camera",
+          "description": "Classic camera",
+          "startingPriceInCents": 15000,
+          "seller": "someone-else"
+        }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0OWU1MWYyYS0yZjdlLTRlMWQtOGEwMS03ZmQ0ODBjY2EyMGYiLCJ1c2VybmFtZSI6ImFkYSIsImlhdCI6MTc5NjI5MDIxNiwiZXhwIjoxNzk2MjkzODE2fQ.iaKeX8YONBuGVwTqAr0o-ntzzf3FBOQJlkA1BppGfc4
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

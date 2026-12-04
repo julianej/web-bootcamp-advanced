@@ -1,0 +1,17 @@
+
+**/.DS_Store
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database
+data/*.sqlite
+data/*.db
+
+# Dependencies
+node_modules/
+
+# Build output
+dist

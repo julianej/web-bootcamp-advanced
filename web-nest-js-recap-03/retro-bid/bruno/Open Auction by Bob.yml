@@ -1,0 +1,27 @@
+info:
+  name: Open Auction by Bob
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions/
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Open Auction",
+        "description": "Testing open status",
+        "startingPriceInCents": 8000,
+        "endsAt": "2027-01-01T12:00:00.000Z"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODAyMzU1MS03NTk1LTRlOTUtYTE2Zi1lOTc5OWM0OGUwNDIiLCJ1c2VybmFtZSI6ImJvYiIsImlhdCI6MTc5NjMxMzQ4MSwiZXhwIjoxNzk2MzE3MDgxfQ.W8R1ljuY_Xw2xbHQJMieJvxuYTpBpXMQCH03lLGOKwY
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,24 @@
+info:
+  name: Create Auction without Token - 401
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Vintage Camera",
+        "description": "A classic film camera in excellent condition.",
+        "startingPriceInCents": 15000
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

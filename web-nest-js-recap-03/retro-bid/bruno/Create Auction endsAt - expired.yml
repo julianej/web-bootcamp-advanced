@@ -1,0 +1,27 @@
+info:
+  name: Create Auction endsAt - expired
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Vintage Camera",
+        "description": "Classic camera",
+        "startingPriceInCents": 15000,
+        "endsAt": "2026-12-07T09:56:22.718Z",
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0OWU1MWYyYS0yZjdlLTRlMWQtOGEwMS03ZmQ0ODBjY2EyMGYiLCJ1c2VybmFtZSI6ImFkYSIsImlhdCI6MTc5NjI5MjIxNCwiZXhwIjoxNzk2Mjk1ODE0fQ.04aNciFoe_s7dJLwedDeX3mTvusBkVrPuvwtIyhItgk
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

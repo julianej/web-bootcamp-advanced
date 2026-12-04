@@ -1,0 +1,27 @@
+info:
+  name: Get all Auctions - bid Count
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: http://localhost:3000/auctions/
+  body:
+    type: json
+    data: |-
+      {
+        "id": "auction-uuid",
+        "startingPriceInCents": 5000,
+        "currentPriceInCents": 6000,
+        "bidCount": 2
+      }
+  auth:
+    type: bearer
+    token: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

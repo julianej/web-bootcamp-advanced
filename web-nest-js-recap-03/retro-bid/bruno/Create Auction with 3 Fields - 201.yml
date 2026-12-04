@@ -1,0 +1,26 @@
+info:
+  name: Create Auction with 3 Fields - 201
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions
+  body:
+    type: json
+    data: |-
+      {
+          "title": "Vintage Camera",
+          "description": "Classic camera",
+          "startingPriceInCents": 15000
+        }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0OWU1MWYyYS0yZjdlLTRlMWQtOGEwMS03ZmQ0ODBjY2EyMGYiLCJ1c2VybmFtZSI6ImFkYSIsImlhdCI6MTc5NjI5MTAwOCwiZXhwIjoxNzk2Mjk0NjA4fQ.iVLBbNL6CM4l-qTyedJ1zHZzyvYpUk2KSajSHaH2sck
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

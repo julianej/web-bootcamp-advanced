@@ -1,0 +1,23 @@
+info:
+  name: Register ADA 2x - 201 & 409
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3000/auth/register
+  body:
+    type: json
+    data: |-
+      {
+        "username": "ada",
+        "password": "a-secure-password-123"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

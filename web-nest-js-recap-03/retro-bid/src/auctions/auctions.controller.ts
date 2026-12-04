@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -7,6 +8,7 @@ import {
   UseGuards,
   Req,
   ParseUUIDPipe,
+  Query,
 } from '@nestjs/common';
 
 import { AuthGuard } from '@nestjs/passport';
@@ -24,44 +26,50 @@ interface AuthenticatedRequest extends Request {
   };
 }
 
-
 @Controller('auctions')
 export class AuctionsController {
   constructor(
     private readonly auctionsService: AuctionsService,
   ) {}
 
-  // POST /auctions
+  // POST /auctions — authenticated
   @Post()
-  // @UseGuards(AuthGuard('jwt')) rejects unauthenticated requests.
   @UseGuards(AuthGuard('jwt'))
   create(
     @Body() dto: CreateAuctionDto,
     @Req() req: AuthenticatedRequest,
   ): Promise<AuctionResponseDto> {
-    // Your API responses should be built from Response DTOs, 
-    // not directly from TypeORM entities.
     return this.auctionsService.create(
       dto,
       req.user.id,
     );
   }
 
-  
 
-  // GET /auctions
-  @Get()
-    @Public()
-  findAll(): Promise<AuctionResponseDto[]> {
-    return this.auctionsService.findAll();
-  }
+// GET /auctions — public, with optional filters
+@Get()
+@Public()
+findAll(
+  @Query('status') status?: string,
+  // Filetr for auctions with a specific status (e.g., "open", "closed")
+  @Query('maxPriceInCents') maxPriceInCents?: string, 
+  // Filter for auctions with a maximum price in cents
+): Promise<AuctionResponseDto[]> {
+  return this.auctionsService.findAll({
+    status,
+    maxPriceInCents:
+      maxPriceInCents !== undefined
+        ? Number(maxPriceInCents)
+        : undefined,
+  });
+}
 
-  // GET /auctions/:id
+  // GET /auctions/:id — public
   @Get(':id')
-    @Public()
-    findOne(
-      @Param('id', ParseUUIDPipe) id: string,
-    ): Promise<AuctionResponseDto> {
-      return this.auctionsService.findOne(id);
-    }
+  @Public()
+  findOne(
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<AuctionResponseDto> {
+    return this.auctionsService.findOne(id);
+  }
 }

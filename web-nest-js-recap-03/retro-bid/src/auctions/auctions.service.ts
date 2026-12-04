@@ -29,7 +29,7 @@ export class AuctionsService {
     private readonly bidRepository: Repository<Bid>,
   ) {}
 
-  // CREATE
+
   // CREATE
   async create(
     dto: CreateAuctionDto,
@@ -86,23 +86,63 @@ export class AuctionsService {
     return this.toResponseDto(savedAuction);
   }
 
-  // READ ALL
-  async findAll(): Promise<AuctionResponseDto[]> {
-    const auctions = await this.auctionsRepository.find({
-      relations: {
-        seller: true,
-      },
-      order: {
-        createdAt: 'DESC',
-      },
-    });
+// GET findAll
 
-    return Promise.all(
-      auctions.map((auction) =>
-        this.toResponseDto(auction),
-      ),
+// GET findAll
+async findAll(filters: {
+  status?: string;
+  maxPriceInCents?: number;
+}): Promise<AuctionResponseDto[]> {
+
+  const query = this.auctionsRepository
+    .createQueryBuilder('auction')
+    .leftJoinAndSelect('auction.seller', 'seller');
+
+  // Filter by dynamically calculated status.
+  const status = filters.status?.toLowerCase();
+
+  if (status === 'active' || status === 'open') {
+    query.andWhere('auction.endsAt > :now', {
+      now: new Date(),
+    });
+  } else if (status === 'closed') {
+    query.andWhere('auction.endsAt <= :now', {
+      now: new Date(),
+    });
+  }
+
+  // Filter by dynamically calculated current price.
+  if (filters.maxPriceInCents !== undefined) {
+    const highestBidSubquery = query
+      .subQuery()
+      .select('MAX(bid.amountInCents)')
+      .from(Bid, 'bid')
+      .where('bid.auctionId = auction.id')
+      .getQuery();
+
+    query.andWhere(
+      `COALESCE(
+        (${highestBidSubquery}),
+        auction.startingPriceInCents
+      ) <= :maxPrice`,
+      {
+        maxPrice: filters.maxPriceInCents,
+      },
     );
   }
+
+  // Execute database query.
+  const auctions = await query.getMany();
+
+  // Convert entities into response DTOs.
+  return Promise.all(
+    auctions.map((auction) =>
+      this.toResponseDto(auction),
+    ),
+  );
+}
+
+
 
   // READ ONE
   async findOne(

@@ -1,0 +1,26 @@
+info:
+  name: Ada Auction - 5000
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: http://localhost:3000/auctions/
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Vintage Camera",
+        "description": "Classic camera",
+        "startingPriceInCents": 5000
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0YjA3OTBmYi05Y2I0LTQ4YmQtOTUxZS1iZjlkMGM4OTZlYWMiLCJ1c2VybmFtZSI6ImFkYSIsImlhdCI6MTc5NjMwNTYwMCwiZXhwIjoxNzk2MzA5MjAwfQ.REnRnoRn8B8CXQ5xRREGLk1Io0QWgqvPBYLs7xNuyRY
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

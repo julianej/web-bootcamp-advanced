@@ -1,0 +1,21 @@
+info:
+  name: "Get Auction with 3 Fields - ID "
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: http://localhost:3000/auctions/dc25a6ed-1eee-4888-abde-c7543d34f205
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
