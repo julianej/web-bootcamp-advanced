@@ -2,10 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
-interface JwtPayload {
-  sub: string;
-  username: string;
-}
+// interface JwtPayload {
+//   sub: string;
+//   username: string;
+// }
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
@@ -21,19 +21,19 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   // It receives the decoded payload and should return the user information 
   // that will be attached to the request object.
 
-//   async validate(payload: {
-//     sub: string;
-//     username: string;
-//   }) {
-//     return {
-//       id: payload.sub,
-//       username: payload.username,
-//     };
-// }
-  async validate(payload: JwtPayload) {
+  async validate(payload: {
+    sub: string;
+    username: string;
+  }) {
     return {
       id: payload.sub,
       username: payload.username,
-    }
-  }
+    };
+}
+  // async validate(payload: JwtPayload) {
+  //   return {
+  //     id: payload.sub,
+  //     username: payload.username,
+  //   }
+  // }
 }

@@ -4,6 +4,8 @@ import {
   NotFoundException,
   BadRequestException,
   UnauthorizedException,
+  ConflictException,
+
 } from '@nestjs/common';
 
 import { InjectRepository } from '@nestjs/typeorm';
@@ -15,6 +17,8 @@ import { Bid } from '../bids/bid.entity.js';
 
 import { CreateAuctionDto } from './dto/create-auction.dto.js';
 import { AuctionResponseDto } from './dto/auction-response.dto.js';
+import { UpdateAuctionDto } from './dto/update.auction.dto.js';
+import { ForbiddenException } from '@nestjs/common';
 
 @Injectable()
 export class AuctionsService {
@@ -86,7 +90,6 @@ export class AuctionsService {
     return this.toResponseDto(savedAuction);
   }
 
-// GET findAll
 
 // GET findAll
 async findAll(filters: {
@@ -142,7 +145,49 @@ async findAll(filters: {
   );
 }
 
+async update(
+  id: string,
+  userId: string,
+  dto: UpdateAuctionDto,
+): Promise<AuctionResponseDto> {
 
+  const auction = await this.auctionsRepository.findOne({
+    where: { id },
+    // relations: ['seller'],
+    relations: {
+      seller: true,
+    },
+  });
+
+  if (!auction) {
+    throw new NotFoundException('Auction not found');
+  }
+
+  // Ownership check
+  if (auction.seller.id !== userId) {
+    throw new ForbiddenException(
+      'You can only edit your own auctions',
+    );
+  }
+
+  // Auctions with bids cannot be edited
+  const bidCount = await this.bidRepository.count({
+    where: { auction: { id } },
+  });
+
+  if (bidCount > 0) {
+    throw new ConflictException(
+      'Auctions with bids cannot be edited',
+    );
+  }
+
+  Object.assign(auction, dto);
+
+  const updatedAuction =
+    await this.auctionsRepository.save(auction);
+
+  return this.toResponseDto(updatedAuction);
+}
 
   // READ ONE
   async findOne(
@@ -162,6 +207,42 @@ async findAll(filters: {
     return this.toResponseDto(auction);
   }
 
+  async remove(
+  id: string,
+  userId: string,
+): Promise<void> {
+
+  const auction = await this.auctionsRepository.findOne({
+    where: { id },
+    relations: {
+      seller: true,
+    },
+  });
+
+  if (!auction) {
+    throw new NotFoundException('Auction not found');
+  }
+
+  // Ownership check
+  if (auction.seller.id !== userId) {
+    throw new ForbiddenException(
+      'You can only delete your own auctions',
+    );
+  }
+
+  // Auctions with bids cannot be deleted
+  const bidCount = await this.bidRepository.count({
+    where: { auction: { id } },
+  });
+
+  if (bidCount > 0) {
+    throw new ConflictException(
+      'Auctions with bids cannot be edited',
+    );
+  }
+
+  await this.auctionsRepository.remove(auction);
+}
 
  // ENTITY -> RESPONSE DTO
 private async toResponseDto(
@@ -199,4 +280,6 @@ private async toResponseDto(
     status,
     seller: auction.seller.username,
   };
+
+  
 }};

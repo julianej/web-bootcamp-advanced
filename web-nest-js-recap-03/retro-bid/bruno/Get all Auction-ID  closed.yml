@@ -1,5 +1,5 @@
 info:
-  name: Get all Auction:ID  copy copy
+  name: Get all Auction:ID  closed
   type: http
   seq: 21
 
