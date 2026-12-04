@@ -1,0 +1,24 @@
+info:
+  name: Titel and Description - my Own Bob ID - 200
+  type: http
+  seq: 23
+
+http:
+  method: PATCH
+  url: http://localhost:3000/api/auctions/3874042d-98df-4d8d-8698-857a23ded873
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Updated Open Auction"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODAyMzU1MS03NTk1LTRlOTUtYTE2Zi1lOTc5OWM0OGUwNDIiLCJ1c2VybmFtZSI6ImJvYiIsImlhdCI6MTc5NjM5MjEwNSwiZXhwIjoxNzk2Mzk1NzA1fQ.LPb_57FLWOI9CDKZFUg51TWfVgUmRGDOUweOfuW0i2M
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

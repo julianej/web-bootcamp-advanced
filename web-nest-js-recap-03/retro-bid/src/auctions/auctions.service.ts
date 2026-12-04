@@ -164,6 +164,7 @@ async update(
   }
 
   // Ownership check
+  // SOLUTION CHECK: if (auction.seller.username !== username)
   if (auction.seller.id !== userId) {
     throw new ForbiddenException(
       'You can only edit your own auctions',
@@ -244,6 +245,34 @@ async update(
   await this.auctionsRepository.remove(auction);
 }
 
+// private means that the method can only be accessed 
+// from inside the class where it is defined.
+private async getWinner(
+  auction: Auction,
+): Promise<string | null> {
+
+  // 1. Auction has not ended yet.
+  if (auction.endsAt > new Date()) {
+    return null;
+  }
+
+  // 2. Find the highest bid.
+  const highestBid = await this.bidRepository.findOne({
+    where: {
+      auctionId: auction.id,
+    },
+    relations: {
+      bidder: true,
+    },
+    order: {
+      amountInCents: 'DESC',
+    },
+  });
+
+  // 3. Return winner's username, or null if no bids.
+  return highestBid?.bidder.username ?? null;
+}
+
  // ENTITY -> RESPONSE DTO
 private async toResponseDto(
   auction: Auction,
@@ -279,7 +308,8 @@ private async toResponseDto(
     endsAt: auction.endsAt,
     status,
     seller: auction.seller.username,
-  };
 
-  
+    // Add the winner dynamically.
+    winner: await this.getWinner(auction),
+  };
 }};

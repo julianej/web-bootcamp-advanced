@@ -1,0 +1,21 @@
+info:
+  name: Auction from Bob ID - 404 - not found
+  type: http
+  seq: 26
+
+http:
+  method: DELETE
+  url: http://localhost:3000/api/auctions/296a9359-d1d2-455c-8711-2e02985f33af
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODAyMzU1MS03NTk1LTRlOTUtYTE2Zi1lOTc5OWM0OGUwNDIiLCJ1c2VybmFtZSI6ImJvYiIsImlhdCI6MTc5NjM5NjIyMSwiZXhwIjoxNzk2Mzk5ODIxfQ.EH2yzEHDfaP_NI4vPBj7P_qC0arbTorzSuYD1OHbNKo
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
