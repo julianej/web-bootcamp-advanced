@@ -54,13 +54,6 @@ All endpoints are available at:
 <img width="1536" height="1024" alt="RetroBid API-Übersicht als Infografik" src="https://github.com/user-attachments/assets/cb4c174d-c81f-4381-975c-db1364c6fa9c" />
 
 
-Default status: `open`.
-
-### Bids
-
-| Method | Endpoint | Token Required | Description |
-|---|---|---|---|
-| POST | `/auctions/:id/bids` | Yes | Place a bid on an auction |
 
 ### Authentication
 
@@ -71,18 +64,6 @@ Authorization: Bearer <access_token>
 ```
 
 The JWT identifies the authenticated user. The user ID is extracted from the token and used by the application to associate auctions and bids with the correct user.
-
-### HTTP Status Codes
-
-| Status Code | Meaning |
-|---|---|
-| `200 OK` | Request successful |
-| `201 Created` | Resource successfully created |
-| `400 Bad Request` | Invalid request or validation error |
-| `401 Unauthorized` | Missing or invalid authentication token |
-| `403 Forbidden` | Authenticated user is not allowed to perform the action |
-| `404 Not Found` | Requested resource does not exist |
-| `409 Conflict` | Request conflicts with existing business rules |
 
 
 ## Tech Stack
