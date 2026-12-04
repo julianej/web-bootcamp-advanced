@@ -98,7 +98,7 @@ The API validates auction data before creation:
 
 
 ### Auction Status
-```text
+
 ## GET /auctions – Retrieve and Filter Auctions
 
 ### Overview
