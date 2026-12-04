@@ -215,17 +215,6 @@ POST /auth/login
   Return access_token
 ```
 
-## Key Concepts
-
-| Concept | Meaning |
-|---|---|
-| Entity | Defines the database table structure |
-| Repository | Provides database access methods |
-| `findOneBy()` | Searches for a matching record |
-| `create()` | Creates an entity instance |
-| `save()` | Persists an entity in the database |
-| `Promise<User>` | Asynchronous operation returning a User |
-| `Promise<User \| null>` | Returns a User or null |
 
 ## Design Principle
 
