@@ -7,7 +7,7 @@
 
 Update the title, description, or both fields of an existing auction.
 
-´´´ json
+```json
 {
   "id": "3874042d-98df-4d8d-8698-857a23ded873",
   "title": "Open Auction",
@@ -19,7 +19,7 @@ Update the title, description, or both fields of an existing auction.
   "endsAt": "2027-01-01T12:00:00.000Z",
   "status": "open",
   "seller": "bob"
-} ´´´
+} ```
 
 **Authorization:** Required – Bearer Token
 
@@ -62,3 +62,10 @@ Withdraw an existing auction.
 | 4 | Ada tries to update Bob's auction | `403 Forbidden` |
 | 5 | Update request includes `startingPriceInCents` | `400 Bad Request` |
 | 6 | Update
+
+### Bruno Test Case
+<img width="2842" height="1534" alt="Bildschirmfoto 2026-12-04 um 14 37 31" src="https://github.com/user-attachments/assets/cada89eb-0893-4b05-a1ce-a15e03905238" />
+<img width="2842" height="1526" alt="Bildschirmfoto 2026-12-04 um 15 29 37" src="https://github.com/user-attachments/assets/c8e3d30b-618d-44a0-b437-51bb07e36948" />
+<img width="1640" height="908" alt="Bildschirmfoto 2026-12-04 um 15 32 42" src="https://github.com/user-attachments/assets/d473c2f6-95ff-45dc-ab7b-4583740d7d00" />
+
+
