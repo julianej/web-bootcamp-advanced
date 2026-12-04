@@ -209,19 +209,6 @@ All prices are stored as integer cents to avoid floating-point precision issues.
 <img width="2832" height="1524" alt="Bildschirmfoto 2026-12-03 um 16 05 22" src="https://github.com/user-attachments/assets/93f4ce1b-97ab-4e75-9673-8645d6344939" />
 
 
-
-### 3. Browse Auctions
-
-```json
-{
-  "id": "auction-uuid",
-  "title": "Vintage Game Boy",
-  "status": "open",
-  "currentPriceInCents": 3000,
-  "endsAt": "2026-12-06T10:00:00.000Z"
-}
-```
-
 <img width="2848" height="1546" alt="Bildschirmfoto 2026-12-03 um 18 54 49" src="https://github.com/user-attachments/assets/0b264952-59de-43a3-a28d-a69547293a69" />
 
 <img width="2848" height="1524" alt="Bildschirmfoto 2026-12-03 um 18 53 34" src="https://github.com/user-attachments/assets/a4de0a97-8383-4a64-8163-aa86147f8d79" />
