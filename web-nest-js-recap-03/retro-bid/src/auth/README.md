@@ -3,22 +3,8 @@
 ## Authentification Setup
 ### Generate Modules, Controllers and Services
 
-# Create folders
-mkdir -p src/auth/{dto,strategies}
-mkdir -p src/users
-mkdir -p src/auctions/dto
-mkdir -p src/bids/dto
-mkdir -p data
 
-# Authentication
-nest generate module auth
-nest generate controller auth
-nest generate service auth
+<img width="1650" height="1046" alt="Bildschirmfoto 2026-12-04 um 20 06 03" src="https://github.com/user-attachments/assets/2fd5191c-b016-4263-a700-0924706399a6" />
+<img width="1618" height="1306" alt="Bildschirmfoto 2026-12-04 um 20 06 08" src="https://github.com/user-attachments/assets/719134c1-361d-4f62-9d34-cac3fd6a45d5" />
 
-# Auth files
-touch src/auth/auth.module.ts
-touch src/auth/auth.controller.ts
-touch src/auth/auth.service.ts
-touch src/auth/strategies/jwt.strategy.ts
-touch src/auth/dto/login.dto.ts
-touch src/auth/dto/register.dto.ts
+<img width="1606" height="1580" alt="Bildschirmfoto 2026-12-04 um 20 11 02" src="https://github.com/user-attachments/assets/68e4caf2-aeaf-4c89-949d-ecb114780d3e" />

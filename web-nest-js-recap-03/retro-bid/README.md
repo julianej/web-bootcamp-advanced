@@ -37,28 +37,34 @@
 - **Winner determination:** Identify the highest bidder after an auction closes.
 - **Authorization:** Protect routes and enforce ownership restrictions.
 
-```bash
+## API Routes
+
+All endpoints are available at:
+
+`http://localhost:3000`
+
 ### Authentication
 
-| Method | Endpoint | Token Required | Description |
-|---|---|---|---|
-| POST | `/auth/register` | No | Register a new user |
-| POST | `/auth/login` | No | Log in and receive a JWT |
+- **Public routes:** Registration, login and retrieving auctions.
+- **Protected routes:** Creating auctions and placing bids.
+- **Business rules:** Only authenticated users can perform protected actions.
+- Auction ownership, bid amounts and auction status are checked by the service layer.
+- 
 
-### Auctions
+<img width="1536" height="1024" alt="RetroBid API-Übersicht als Infografik" src="https://github.com/user-attachments/assets/cb4c174d-c81f-4381-975c-db1364c6fa9c" />
 
-| Method | Endpoint | Token Required | Description |
-|---|---|---|---|
-| GET | `/auctions` | No | Get all auctions |
-| GET | `/auctions/:id` | No | Get auction details |
-| POST | `/auctions` | Yes | Create a new auction |
 
-### Bids
 
-| Method | Endpoint | Token Required | Description |
-|---|---|---|---|
-| POST | `/auctions/:id/bids` | Yes | Place a bid |
+### Authentication
+
+Protected endpoints require a valid JWT in the Authorization header.
+
+```http
+Authorization: Bearer <access_token>
 ```
+
+The JWT identifies the authenticated user. The user ID is extracted from the token and used by the application to associate auctions and bids with the correct user.
+
 
 ## Tech Stack
 
