@@ -10,7 +10,11 @@ import {
 
 import { User } from '../users/user.entity.js';
 
+
+// ENTITY IS A CLASS that maps to a database table. 
+// It defines the structure of the data and how it is stored in the database.
 @Entity('auctions')
+
 export class Auction {
   @PrimaryGeneratedColumn('uuid')
   id: string;

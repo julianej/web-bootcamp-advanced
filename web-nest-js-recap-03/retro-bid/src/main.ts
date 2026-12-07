@@ -8,14 +8,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   // Global API prefix
+  // Separation: Distinguishes backend API routes from frontend pages.
   app.setGlobalPrefix('api');
 
 // One global ValidationPipe checks every request body 
 // and rejects fields that no DTO declares
-
-// What these packages do:
-// - ValidationPipe: executes the validation automatically for incoming requests.
-// - class-validator: validates DTO properties (@IsString(), @MinLength() etc.).
+// (@IsString(), @MinLength() etc.).
   
   app.useGlobalPipes(
       new ValidationPipe({
