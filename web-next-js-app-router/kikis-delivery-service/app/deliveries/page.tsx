@@ -1,6 +1,6 @@
-
 import { getAllDeliveries } from "@/lib/services/deliveriesService";
 import Link from "next/link";
+
 
 // Create the /deliveries route.
 // Add app/deliveries/page.tsx
@@ -10,6 +10,7 @@ import Link from "next/link";
 
 export default function DeliveriesPage() {
 
+    // 1. Get all deliveries lib/servieces/deliveriesService.ts
   const deliveries = getAllDeliveries();
 
   return (
@@ -23,15 +24,20 @@ export default function DeliveriesPage() {
         </div>
 
         <div className="deliveries-grid">
+            
           {deliveries.map((delivery) => (
             <article className="delivery-list-card" key={delivery.id}>
 
               <div className="delivery-list-header">
                 <h2>Delivery #{delivery.id}</h2>
 
-                <span className="status-badge">
+                {/* <span className="status-badge">
                   {delivery.status}
+                </span> */}
+                <span className={`status status-${delivery.status}`}>
+                     {delivery.status}
                 </span>
+
               </div>
 
               <div className="delivery-list-info">

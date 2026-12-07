@@ -202,7 +202,7 @@ body {
    Delivery status badges
 ---------------------------------- */
 
-.status-badge {
+.status {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -217,30 +217,30 @@ body {
 
 /* Pending */
 
-.status-pending {
-  background: #fff0c2;
-  color: #8a5b00;
+.status-active {
+  background: #f5aed6;
+  color: #d70052;
 }
 
 /* In transit */
 
-.status-in-transit {
+.status-accepted {
   background: #dceaff;
   color: #2456a6;
 }
 
 /* Delivered */
 
-.status-delivered {
+.status-fulfilled {
   background: #d9f3df;
-  color: #58ea82;
+  color: #167731;
 }
 
 /* Cancelled */
 
-.status-cancelled {
-  background: #fce0e0;
-  color: #a52e2e;
+.status-denied {
+  background: #cacaca;
+  color: #444444;
 }
 
 
@@ -283,6 +283,103 @@ body {
 .delivery-actions {
   padding-top: 1rem;
 }
+
+
+
+/* ----------------------------------
+   Error page
+---------------------------------- */
+
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--background);
+}
+
+.error-container {
+  width: 100%;
+  max-width: 520px;
+  padding: 3rem;
+  background: var(--color-pink-light);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: #ffe0e6;
+  color: var(--color-pink-dark);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.error-container h1 {
+  margin: 1rem 0;
+  font-family: var(--font-cherry-bomb), cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.error-description {
+  margin-bottom: 2rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.error-message {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--background);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.error-message strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.error-message p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.error-button {
+  width: 100%;
+}
+
+
+/* ----------------------------------
+/* 404 page 
+---------------------------------- */
+
+.not-found-icon {
+  font-size: 1.5rem;
+}
+
+.not-found-container h1 {
+  font-family: var(--font-cherry-bomb), cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+}
+
+
 
 /* ----------------------------------
    Responsive styles
