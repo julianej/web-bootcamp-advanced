@@ -1,0 +1,63 @@
+
+import { getAllDeliveries } from "@/lib/services/deliveriesService";
+import Link from "next/link";
+
+// Create the /deliveries route.
+// Add app/deliveries/page.tsx
+// that calls getAllDeliveries()
+// and renders every request, showing its pickup, destination, and status.
+// Confirm that visiting /deliveries shows all four requests.
+
+export default function DeliveriesPage() {
+
+  const deliveries = getAllDeliveries();
+
+  return (
+    <main className="deliveries-page">
+      <section className="deliveries-container">
+
+        <div className="deliveries-header">
+          <p className="eyebrow">Kikis Delivery Service</p>
+          <h1>All Deliveries</h1>
+          <p>Keep track of all your delivery requests.</p>
+        </div>
+
+        <div className="deliveries-grid">
+          {deliveries.map((delivery) => (
+            <article className="delivery-list-card" key={delivery.id}>
+
+              <div className="delivery-list-header">
+                <h2>Delivery #{delivery.id}</h2>
+
+                <span className="status-badge">
+                  {delivery.status}
+                </span>
+              </div>
+
+              <div className="delivery-list-info">
+                <p>
+                  <strong>📦 Pickup:</strong>
+                  {delivery.pickup}
+                </p>
+
+                <p>
+                  <strong>🏠 Destination:</strong>
+                  {delivery.destination}
+                </p>
+              </div>
+
+              <Link
+                href={`/deliveries/${delivery.id}`}
+                className="button"
+              >
+                View details →
+              </Link>
+
+            </article>
+          ))}
+        </div>
+
+      </section>
+    </main>
+  );
+}

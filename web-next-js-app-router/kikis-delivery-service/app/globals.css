@@ -1,0 +1,434 @@
+
+@import "tailwindcss";
+
+/* ----------------------------------
+   Global variables
+---------------------------------- */
+
+:root {
+  --background: #fff8ed;
+  --foreground: #292323;
+
+  --color-pink: #e85d75;
+  --color-pink-light: #fff0f3;
+  --color-pink-dark: #cf5878;
+  --color-text-muted: #665b5b;
+  --color-border: #f4d5dc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ----------------------------------
+   Global styles
+---------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ----------------------------------
+   Header
+---------------------------------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--color-pink);
+  color: #ffffff;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-family: var(--font-cherry-bomb), cursive;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 400;
+  text-align: center;
+}
+
+/* ----------------------------------
+   Welcome page
+---------------------------------- */
+
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  min-height: 450px;
+  padding: 3rem;
+  background: var(--color-pink-light);
+  border-radius: 24px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 550px;
+}
+
+.eyebrow {
+  color: #d65b7b;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  margin: 1rem 0;
+  font-family: var(--font-cherry-bomb), cursive;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.hero-description {
+  max-width: 420px;
+  margin-bottom: 2rem;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ----------------------------------
+   Buttons
+---------------------------------- */
+
+.button,
+.back-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: #e87995;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover,
+.back-button:hover {
+  background: var(--color-pink-dark);
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------
+   Delivery detail page
+---------------------------------- */
+
+.delivery-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.delivery-card {
+  background: var(--color-pink-light);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  padding: 3rem;
+}
+
+.delivery-header {
+  position: relative;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e8c8d0;
+}
+
+.delivery-header h1 {
+  margin: 0.5rem 0;
+  font-family: var(--font-cherry-bomb), cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  color: var(--foreground);
+}
+
+.delivery-header .eyebrow {
+  color: #d65b7b;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Status */
+
+.status-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #f4a6b8;
+  color: var(--foreground);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+
+/* ----------------------------------
+   Delivery status badges
+---------------------------------- */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}
+
+/* Pending */
+
+.status-pending {
+  background: #fff0c2;
+  color: #8a5b00;
+}
+
+/* In transit */
+
+.status-in-transit {
+  background: #dceaff;
+  color: #2456a6;
+}
+
+/* Delivered */
+
+.status-delivered {
+  background: #d9f3df;
+  color: #58ea82;
+}
+
+/* Cancelled */
+
+.status-cancelled {
+  background: #fce0e0;
+  color: #a52e2e;
+}
+
+
+/* Delivery information */
+
+.delivery-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--background);
+  border-radius: 16px;
+}
+
+.info-icon {
+  font-size: 1.8rem;
+}
+
+.info-item h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #d65b7b;
+}
+
+.info-item p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Actions */
+
+.delivery-actions {
+  padding-top: 1rem;
+}
+
+/* ----------------------------------
+   Responsive styles
+---------------------------------- */
+
+@media (max-width: 700px) {
+  .home {
+    padding: 2rem 1rem;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    gap: 2rem;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 1.5rem 1rem;
+  }
+
+  .delivery-page {
+    padding: 2rem 1rem;
+  }
+
+  .delivery-card {
+    padding: 1.5rem;
+  }
+
+  .delivery-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ----------------------------------
+   All deliveries page
+---------------------------------- */
+
+.deliveries-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.deliveries-container {
+  width: 100%;
+}
+
+.deliveries-header {
+  margin-bottom: 3rem;
+}
+
+.deliveries-header h1 {
+  margin: 0.5rem 0;
+  font-family: var(--font-cherry-bomb), cursive;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: var(--foreground);
+}
+
+.deliveries-header > p:last-child {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+/* Delivery grid */
+
+.deliveries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Individual delivery card */
+
+.delivery-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--color-pink-light);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.delivery-list-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(41, 35, 35, 0.08);
+}
+
+.delivery-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.delivery-list-header h2 {
+  margin: 0;
+  font-family: var(--font-cherry-bomb), cursive;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+/* Delivery information */
+
+.delivery-list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.delivery-list-info p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.delivery-list-info strong {
+  color: var(--color-foreground);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .deliveries-page {
+    padding: 2rem 1rem;
+  }
+
+  .deliveries-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .delivery-list-card {
+    padding: 1.5rem;
+  }
+}
