@@ -12,6 +12,15 @@ yarn dev
 pnpm dev
 # or
 bun dev
+
+app/
+├── globals.css
+├── layout.tsx
+├── page.tsx
+└── deliveries/
+    ├── page.tsx
+    └── [id]/
+        └── page.tsx
 ```
 
 
