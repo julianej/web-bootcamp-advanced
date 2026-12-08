@@ -56,22 +56,33 @@ app/
 ```
 
 
-## 2. API Route (HTTP / REST API)
+### 2. API Route Handler – HTTP GET
 
-```bash
+A Next.js API Route Handler exposes delivery data through an HTTP endpoint. It uses the `GET` method to retrieve all deliveries and returns the result as JSON.
+
+```ts
 export async function GET() {
   const deliveries = getAllDeliveries();
 
   return NextResponse.json(deliveries);
-}```
+}
+```
+
+**How it works:**
+1. `GET()` handles incoming HTTP GET requests.
+2. `getAllDeliveries()` retrieves all delivery records from the service.
+3. `NextResponse.json()` serializes the data into a JSON response.
+4. The client receives the delivery data via `/api/deliveries`.
+
+**Use case:** Making delivery data accessible through an HTTP API, for example to client-side components or external applications.
+
 
 
 ## 3. Dynamic Route Parameters (URL parameters)
 
+```ts
 export default async function DeliveryPage({ params }: Props) {
-
-```bash
-  const { id } = await params;
+  const { id } = await params;}
 ```
 
 ![Next.js Architecture](./public/next-architecture-route.png)
