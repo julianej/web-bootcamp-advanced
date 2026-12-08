@@ -24,7 +24,7 @@ app/
 <img width="2768" height="1724" alt="Bildschirmfoto 2026-12-07 um 16 26 10" src="https://github.com/user-attachments/assets/72bbeb63-4f43-4f5d-b5dd-9f80f6654ff8" />
 
 
-## Submit Delivery
+## Add a “New Delivery” Form with a Server Function
 ```bash
 kikis-delivery-service/
 ├── app/
@@ -35,6 +35,24 @@ kikis-delivery-service/
 └── public/
     └── kiki-3.png
 ```
+
+## Move the Server Function into Its Own File
+![Next.js Architecture](./public/next-architecture-actions.png)
+
+
+
+## Expose the Deliveries as an API Route
+```bash
+app/
+└── api/
+    └── deliveries/
+        ├── route.ts
+        └── [id]/
+            └── route.ts
+```
+
+![Next.js Architecture](./public/next-architecture-route.png)
+
 
 ## Learn More
 
