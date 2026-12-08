@@ -1,7 +1,9 @@
 import { getAllDeliveries } from "@/lib/services/deliveriesService";
 import Link from "next/link";
+import DeliveryFilter from "./DeliveryFilter";
 
 
+// page.tsx SERVER component 
 // Create the /deliveries route.
 // Add app/deliveries/page.tsx
 // that calls getAllDeliveries()
@@ -23,17 +25,20 @@ export default function DeliveriesPage() {
           <p>Keep track of all your delivery requests.</p>
         </div>
 
+
+       <DeliveryFilter deliveries={deliveries} />
+        {/* // The new client Component DELIVERY FILTER takes care rendering the Cards. 
+
+
+         {/* // 2. Render every request, showing its pickup, destination, and status. 
         <div className="deliveries-grid">
-            
-          {deliveries.map((delivery) => (
+
+          {/* {deliveries.map((delivery) => (
             <article className="delivery-list-card" key={delivery.id}>
 
               <div className="delivery-list-header">
                 <h2>Delivery #{delivery.id}</h2>
 
-                {/* <span className="status-badge">
-                  {delivery.status}
-                </span> */}
                 <span className={`status status-${delivery.status}`}>
                      {delivery.status}
                 </span>
@@ -60,8 +65,8 @@ export default function DeliveriesPage() {
               </Link>
 
             </article>
-          ))}
-        </div>
+          ))} 
+        </div>*/}
 
       </section>
     </main>
