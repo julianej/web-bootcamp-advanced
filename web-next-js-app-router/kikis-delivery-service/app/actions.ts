@@ -1,6 +1,10 @@
 
 "use server";
 
+// Key Next.js concept: A dedicated actions.ts file 
+// centralizes server-side mutations. Your page becomes responsible for rendering,
+//  while your Server Action handles the form submission and business operation.
+
 import { createDelivery } from "@/lib/services/deliveriesService";
 import { revalidatePath } from "next/cache";
 
