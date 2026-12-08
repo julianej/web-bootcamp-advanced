@@ -35,6 +35,8 @@ kikis-delivery-service/
 │       └── new/
 │           ├── page.tsx
 │           └── style.css
+│       └── [id]/
+│           ├── page.tsx
 └── public/
     └── kiki-3.png
 ```
