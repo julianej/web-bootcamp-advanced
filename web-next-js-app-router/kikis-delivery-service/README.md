@@ -1,7 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Page Bases Routing
-
+## 1. Direct data access (in-memory / static data)
 
 First, run the development server:
 
@@ -15,9 +15,10 @@ app/
     ├── page.tsx
     └── [id]/
         └── page.tsx
+├── lib/
+    ├── services
+        └── deliveriesService.tsx
 ```
-
-
 
 <img width="2652" height="1824" alt="Bildschirmfoto 2026-12-07 um 16 26 24" src="https://github.com/user-attachments/assets/09506232-77d1-4939-90ba-89f44b6a4029" />
 <img width="2280" height="1662" alt="Bildschirmfoto 2026-12-07 um 16 20 16" src="https://github.com/user-attachments/assets/7f0c70c2-5811-406c-81db-79b97950f76c" />
@@ -25,6 +26,8 @@ app/
 
 
 ## Add a “New Delivery” Form with a Server Function
+
+
 ```bash
 kikis-delivery-service/
 ├── app/
@@ -37,11 +40,14 @@ kikis-delivery-service/
 ```
 
 ## Move the Server Function into Its Own File
-![Next.js Architecture](./public/next-architecture-actions.png)
+![Next.js Architecture](./public/next-architecture-action.png)
 
 
 
 ## Expose the Deliveries as an API Route
+## 2. API Route (HTTP / REST API)
+## 3. Dynamic Route Parameters (URL parameters)
+
 ```bash
 app/
 └── api/
