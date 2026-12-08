@@ -45,8 +45,6 @@ kikis-delivery-service/
 
 
 ## Expose the Deliveries as an API Route
-## 2. API Route (HTTP / REST API)
-## 3. Dynamic Route Parameters (URL parameters)
 
 ```bash
 app/
@@ -55,6 +53,25 @@ app/
         ├── route.ts
         └── [id]/
             └── route.ts
+```
+
+
+## 2. API Route (HTTP / REST API)
+
+```bash
+export async function GET() {
+  const deliveries = getAllDeliveries();
+
+  return NextResponse.json(deliveries);
+}```
+
+
+## 3. Dynamic Route Parameters (URL parameters)
+
+export default async function DeliveryPage({ params }: Props) {
+
+```bash
+  const { id } = await params;
 ```
 
 ![Next.js Architecture](./public/next-architecture-route.png)
