@@ -379,6 +379,26 @@ body {
   font-weight: 400;
 }
 
+/* ----------------------------------
+/* FILTER page
+---------------------------------- */
+
+.delivery-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.delivery-filter select {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+  cursor: pointer;
+}
+
 
 
 /* ----------------------------------

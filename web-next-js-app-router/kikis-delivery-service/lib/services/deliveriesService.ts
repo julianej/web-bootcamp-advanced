@@ -34,3 +34,20 @@ export function getAllDeliveries(): DeliveryRequest[] {
 export function getDeliveryById(id: string): DeliveryRequest | null {
   return deliveries.find((d) => d.id === id) || null;
 }
+
+
+export function createDelivery(
+  pickup: string,
+  destination: string
+) {
+  const newDelivery = {
+    id: crypto.randomUUID(),
+    pickup,
+    destination,
+    status: "active",
+  };
+
+  deliveries.push(newDelivery);
+
+  return newDelivery;
+}

@@ -1,9 +1,9 @@
 import { getAllDeliveries } from "@/lib/services/deliveriesService";
-import Link from "next/link";
 import DeliveryFilter from "./DeliveryFilter";
 
 
-// page.tsx SERVER component 
+// page.tsx SERVER component etches Data from the server and passes it to the client component DeliveryFilter
+
 // Create the /deliveries route.
 // Add app/deliveries/page.tsx
 // that calls getAllDeliveries()

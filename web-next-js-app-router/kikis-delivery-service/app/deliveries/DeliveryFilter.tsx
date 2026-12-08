@@ -10,6 +10,9 @@ type DeliveryFilterProps = {
   deliveries: DeliveryRequest[];
 };
 
+
+// isolate interactivity in the client component.
+
 export default function DeliveryFilter({
   deliveries,
 }: DeliveryFilterProps) {
