@@ -1,5 +1,8 @@
-import { Cherry_Bomb_One } from "next/font/google";
+import { Cherry_Bomb_One, Geist, Inter } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const cherryBomb = Cherry_Bomb_One({
   weight: "400",
@@ -12,7 +15,7 @@ export default function RootLayout(
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cherryBomb.variable}>
+    <html lang="en" className={cn("font-sans", inter.variable, cherryBomb.variable)}>
       <body>
           <header className="site-header">
           <h1>Kiki’s Delivery Service</h1>
