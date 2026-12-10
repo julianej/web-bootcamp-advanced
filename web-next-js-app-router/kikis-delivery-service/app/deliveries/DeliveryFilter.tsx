@@ -70,8 +70,21 @@ export default function DeliveryFilter({
 
             <Link
               href={`/deliveries/${delivery.id}`}
-              className="button"
-            >
+                className="button
+                mb-4
+                w-full
+                rounded-lg
+                bg-primary
+                px-5 py-4
+                font-semibold
+                text-primary-foreground
+                transition
+                hover:brightness-95
+                active:translate-y-0
+                hover:-translate-y-px
+                bg-brand
+                "
+              >
               View details →
             </Link>
           </article>

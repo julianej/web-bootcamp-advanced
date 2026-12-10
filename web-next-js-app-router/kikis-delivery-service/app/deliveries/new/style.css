@@ -1,4 +1,6 @@
 
+@import "tailwindcss";
+
 /* =========================
    NEW DELIVERY PAGE
 ========================= */
@@ -24,14 +26,13 @@
   margin-bottom: 36px;
 }
 
-.new-delivery-header .eyebrow {
+/* .new-delivery-header .eyebrow {
   margin-bottom: 12px;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #777;
-}
+} */
 
 .new-delivery-header h1 {
   margin-bottom: 12px;
@@ -86,11 +87,17 @@
   gap: 24px;
 }
 
-.form-group {
+
+/* =========================
+TAILWIND .form-group {
+flex flex-col gap-2
+========================= */
+
+/* .form-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
+} */
 
 .form-group label {
   font-size: 0.9rem;

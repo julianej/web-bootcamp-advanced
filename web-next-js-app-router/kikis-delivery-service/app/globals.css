@@ -1,3 +1,6 @@
+/* ----------------------------------
+Replace the contents of app/globals.css with a single @import "tailwindcss"; line
+---------------------------------- */
 
 @import "tailwindcss";
 
@@ -5,28 +8,110 @@
    Global variables
 ---------------------------------- */
 
-:root {
-  --background: #fff8ed;
-  --foreground: #292323;
-
-  --color-pink: #e85d75;
-  --color-pink-light: #fff0f3;
-  --color-pink-dark: #cf5878;
-  --color-text-muted: #665b5b;
-  --color-border: #f4d5dc;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+
+:root {
+  /* Base */
+  --background: #fff8ed;
+  --foreground: #292323;
+
+  /* Cards and popovers */
+  --card: #fff0f3;
+  --card-foreground: #292323;
+
+  --popover: #ffffff;
+  --popover-foreground: #292323;
+
+  /* Primary - Pink */
+  --primary: #e85d75;
+  --primary-foreground: #ffffff;
+  --colorBrand: #e85d75; 
+
+  /* Secondary */
+  --secondary: #fff0f3;
+  --secondary-foreground: #cf5878;
+
+  /* Muted */
+  --muted: #f9e9e9;
+  --muted-foreground: #665b5b;
+
+  /* Accent */
+  --accent: #f4d5dc;
+  --accent-foreground: #292323;
+
+  /* Destructive */
+  --destructive: #dc3545;
+  --destructive-foreground: #ffffff;
+
+  /* Borders and inputs */
+  --border: #f4d5dc;
+  --input: #f4d5dc;
+  --ring: #e85d75;
+
+  /* Charts */
+  --chart-1: #e85d75;
+  --chart-2: #cf5878;
+  --chart-3: #f4a6b8;
+  --chart-4: #dceaff;
+  --chart-5: #d9f3df;
+
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+/* Tip: Tailwind's default spacing 
+scale uses 4px increments:
+
+- gap-1 = 4px
+- gap-2 = 8px
+- gap-3 = 12px
+- gap-4 = 16px */
+
 /* ----------------------------------
    Global styles
 ---------------------------------- */
-
 * {
   box-sizing: border-box;
 }
@@ -47,7 +132,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background-color: var(--color-pink);
+  background-color: var(--primary);
   color: #ffffff;
 }
 
@@ -130,7 +215,7 @@ body {
 .back-button {
   display: inline-block;
   padding: 1rem 2rem;
-  background: #e87995;
+  background: var(--primary);
   color: white;
   text-decoration: none;
   border-radius: 50px;
@@ -140,7 +225,7 @@ body {
 
 .button:hover,
 .back-button:hover {
-  background: var(--color-pink-dark);
+  background: var(--primary);
   transform: translateY(-2px);
 }
 
@@ -258,7 +343,7 @@ body {
   align-items: flex-start;
   gap: 1rem;
   padding: 1.5rem;
-  background: var(--background);
+  background: var(--accent);
   border-radius: 16px;
 }
 
