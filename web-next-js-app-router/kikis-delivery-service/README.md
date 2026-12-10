@@ -1,8 +1,10 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+
 ## Page Bases Routing
 ## 1. Direct data access (in-memory / static data)
 
+Next.js 16 App Router project with server components, client components, server functions, route handlers, and SQLite.
 First, run the development server:
 
 ```bash
