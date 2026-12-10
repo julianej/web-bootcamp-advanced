@@ -3,6 +3,8 @@ import { getDeliveryById } from "@/lib/services/deliveriesService";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
+
+
 // Delivery detail with a dynamic route
 // Add a dynamic route so each request has its own page at /deliveries/<id>.
 
@@ -34,11 +36,10 @@ export default async function DeliveryPage({
   // 4. Render the delivery details
   return (
     <main className="delivery-page">
-      <section className="delivery-card">
-
-        <div className="delivery-header">
-          <p className="eyebrow">Delivery details</p>
-          <h1>Delivery #{delivery.id}</h1>
+        <section className="CardContent delivery-card accent bg-accent">
+         <div className="CardHeader delivery-header pt-4 mb-9 text-center text new-delivery-header card">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] accent-foreground eyebrow">Delivery details</p>
+          <h2 className="m-0 text-[clamp(2rem,5vw,2.5rem)] font-normal [font-family:var(--font-cherry-bomb),cursive]">Delivery #{delivery.id}</h2>
           <span className="status-badge">
             {delivery.status}
           </span>
