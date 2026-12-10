@@ -52,14 +52,14 @@ export default function DeliveryFilter({
           value={selectedStatus}
           onValueChange={(value) => setSelectedStatus(value ?? "all")}
          >
-          <SelectTrigger className="w-full rounded-lg border justify-center border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 shadow-none focus:ring-2 focus:ring-gray-200">
+          <SelectTrigger className="w-full rounded-lg border justify-center border-gray-200 px-3 py-2 text-sm text-gray-700 shadow-none focus:ring-2 focus:ring-gray-200">
             <SelectValue placeholder="Select status" />
           </SelectTrigger>
 
           <SelectContent>
             <SelectGroup>
               <SelectLabel
-              className="w-full rounded-lg border justify-center border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 shadow-none focus:ring-2 focus:ring-gray-200">
+              className="w-full rounded-lg border justify-center border-gray-200 px-3 py-2 text-sm text-gray-700 shadow-none focus:ring-2 focus:ring-gray-200">
               Status
               </SelectLabel>
               <SelectItem 
