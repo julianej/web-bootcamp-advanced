@@ -10,10 +10,11 @@ import DeliveryFilter from "./DeliveryFilter";
 // and renders every request, showing its pickup, destination, and status.
 // Confirm that visiting /deliveries shows all four requests.
 
-export default function DeliveriesPage() {
+export default async function DeliveriesPage() {
 
-    // 1. Get all deliveries lib/servieces/deliveriesService.ts
-  const deliveries = getAllDeliveries();
+  // Wait for the database query to finish.
+  // check asyn CRUD operations for deliveries
+  const deliveries = await getAllDeliveries();
 
   return (
     <main className="deliveries-page">
