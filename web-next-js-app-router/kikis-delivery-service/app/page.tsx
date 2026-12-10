@@ -13,15 +13,23 @@ export default function Home() {
         <div className="CardContent delivery-card flex w-full flex-col items-center justify-between gap-10 rounded-3xl md:flex-row">
 
           {/* Left: Content */}
-          <div className="flex max-w-xl flex-col gap-6">
+          <div className="flex max-w-xl flex-col gap-6 pl-4">
+          <div>
 
+            {/* Logo */}
+            <Link
+              href="/"
+              className="text-center font-cherry-bomb text-6xl"
+            >
+             Parcel Delivery
+            </Link>
+            </div>
+            <h1 className="text-5xl leading-tight [font-family:var(--font-cherry-bomb),cursive] md:text-6xl">
+                 Service
+            </h1>
             <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] brand-color">
               Your friendly delivery service
             </p>
-
-            <h1 className="text-5xl leading-tight [font-family:var(--font-cherry-bomb),cursive] md:text-6xl">
-              Welcome to Deliveries!
-            </h1>
 
             <p className="font-sans text-lg leading-relaxed text-gray-600">
               Manage and track your deliveries in one place.

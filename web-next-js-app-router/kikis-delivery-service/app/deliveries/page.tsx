@@ -16,7 +16,8 @@ export default async function DeliveriesPage() {
   const deliveries = await getAllDeliveries();
 
   return (
-    <main className="min-h-screen px-6 py-10">
+    <main 
+    className="min-h-screen px-6 py-10">
       <section className="mx-auto max-w-6xl">
 
         {/* Page header */}

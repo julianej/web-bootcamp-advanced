@@ -19,15 +19,7 @@ export default function NewDeliveryPage() {
     px-4 py-10
     sm:px-6 sm:py-20
     new-delivery-page"
-      style={{
-      backgroundImage: `
-        linear-gradient(
-          rgba(20, 25, 35, 0.25),
-          rgba(20, 25, 35, 0.25)
-        ),
-        url('/kiki-3.png')
-      `,
-    }}>
+    >
       <section className="
         mx-auto
         w-full

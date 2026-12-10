@@ -51,15 +51,21 @@ export default function DeliveryFilter({
         <Select
           value={selectedStatus}
           onValueChange={(value) => setSelectedStatus(value ?? "all")}
-        >
-          <SelectTrigger id="status-filter" className="w-full max-w-48">
+         >
+          <SelectTrigger className="w-full rounded-lg border justify-center border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 shadow-none focus:ring-2 focus:ring-gray-200">
             <SelectValue placeholder="Select status" />
           </SelectTrigger>
 
           <SelectContent>
             <SelectGroup>
-              <SelectLabel>Status</SelectLabel>
-              <SelectItem value="all">All Statuses</SelectItem>
+              <SelectLabel
+              className="w-full rounded-lg border justify-center border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 shadow-none focus:ring-2 focus:ring-gray-200">
+              Status
+              </SelectLabel>
+              <SelectItem 
+                value="all"
+                className="rounded-lg px-3 py-2 text-sm text-gray-700 cursor-pointer focus:bg-gray-100 focus:text-black"
+              >All Statuses</SelectItem>
               {statuses.map((status) => (
                 <SelectItem key={status} value={status}>
                   {status}
