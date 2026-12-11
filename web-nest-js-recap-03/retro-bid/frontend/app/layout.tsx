@@ -17,7 +17,7 @@ export default function RootLayout({
       <body>
         <AuthProvider>
           <Navigation />
-          <main className="container main-content">{children}</main>
+          <main className="container-start main-content">{children}</main>
           <Footer />
         </AuthProvider>
       </body>

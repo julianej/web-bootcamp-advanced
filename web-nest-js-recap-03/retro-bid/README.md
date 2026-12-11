@@ -1,12 +1,13 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
 
 [circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
 [circleci-url]: https://circleci.com/gh/nestjs/nest
 
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+
+![Website](/assets/img/webpage-design.png)
+
+
 
 ## Description
 
@@ -209,25 +210,7 @@ retro-bid/
 ## Authentication & Authorization Flow
 
 ### 1. Authentication
-
-| Step | Action |
-|---|---|
-| 1 | User submits login credentials |
-| 2 | AuthController receives the request |
-| 3 | AuthService validates credentials |
-| 4 | Password is verified using Argon2 |
-| 5 | JWT is generated |
-| 6 | Frontend receives the authenticated session |
-
-### 2. Authorization
-
-| Component | Responsibility |
-|---|---|
-| JwtStrategy | Verifies JWT and identifies the user |
-| JwtAuthGuard | Protects authenticated endpoints |
-| RolesDecorator | Defines required roles |
-| RolesGuard | Checks user permissions |
-| Ownership Check | Verifies auction ownership |
+![Authentication and Authorization Flow](assets/img/authentication-authorization.png)
 
 ### 3. User Roles
 

@@ -1,5 +1,10 @@
 import RegisterForm from "@/components/auth/RegisterForm";
 
 export default function RegisterPage() {
-  return <RegisterForm />;
+
+  return (
+    <main className="bg-img">
+       <RegisterForm />;
+    </main>
+  );
 }
