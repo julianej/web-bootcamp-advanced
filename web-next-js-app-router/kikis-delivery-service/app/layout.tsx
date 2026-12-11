@@ -1,8 +1,10 @@
 
 import { Cherry_Bomb_One, Inter } from "next/font/google";
+
 import Link from "next/link";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import FlightPlanCount from "@/components/FlightPLanCount";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -56,6 +58,9 @@ export default function RootLayout({
                   </Link>
                 </li>
 
+                <Link href="/flight-plan">
+                <FlightPlanCount />
+              </Link>
                 <li>
                   <Link
                     href="/deliveries/new"

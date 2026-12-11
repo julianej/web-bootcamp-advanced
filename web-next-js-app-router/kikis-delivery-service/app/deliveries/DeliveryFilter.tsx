@@ -6,6 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { DeliveryRequest } from "@/lib/services/deliveriesService";
 import { buttonVariants } from "@/components/ui/button";
+import FlightPlanButton from "@/components/FlightPlanButton";
 
 import {
   Select,
@@ -16,6 +17,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 type DeliveryFilterProps = {
   deliveries: DeliveryRequest[];
@@ -44,7 +52,7 @@ export default function DeliveryFilter({
     <>
       {/* Status filter */}
       <div className="mb-6 flex flex-col gap-2 delivery-filter">
-        <label htmlFor="status-filter" className="font-semibold">
+        <label htmlFor="status-filter"   className="font-sans text-sm font-semibold text-foreground">
           Filter by status:
         </label>
 
@@ -53,7 +61,7 @@ export default function DeliveryFilter({
           onValueChange={(value) => setSelectedStatus(value ?? "all")}
          >
           <SelectTrigger className="w-full rounded-lg border justify-center border-gray-200 px-3 py-2 text-sm text-gray-700 shadow-none focus:ring-2 focus:ring-gray-200">
-            <SelectValue placeholder="Select status" />
+            <SelectValue className="justify-center" placeholder="Select status" />
           </SelectTrigger>
 
           <SelectContent>
@@ -64,7 +72,7 @@ export default function DeliveryFilter({
               </SelectLabel>
               <SelectItem 
                 value="all"
-                className="rounded-lg px-3 py-2 text-sm text-gray-700 cursor-pointer focus:bg-gray-100 focus:text-black"
+                className="rounded-lg px-3 py-2 text-sm text-gray-700 justify-center cursor-pointer focus:bg-gray-100 focus:text-black"
               >All Statuses</SelectItem>
               {statuses.map((status) => (
                 <SelectItem key={status} value={status}>
@@ -79,20 +87,20 @@ export default function DeliveryFilter({
       {/* Deliveries grid */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filteredDeliveries.map((delivery) => (
-          <article
-            className="CardContent delivery-list-card"
+          <Card
+             className="delivery-list-card font-sans"
             key={delivery.id}
           >
-            <div className="CardHeader delivery-list-header">
-              <h2 className="CardTitle">Delivery #{delivery.id}</h2>
+            <CardHeader className="CardHeader delivery-list-header">
+              <CardTitle className="CardTitle">Delivery #{delivery.id}</CardTitle>
 
               <span className={`status status-${delivery.status}`}>
                 {delivery.status}
               </span>
-            </div>
+            </CardHeader>
 
             {/* Delivery information */}
-            <div className="flex flex-col gap-2">
+            <CardContent className="flex flex-col gap-2">
               <p className="text-sm text-gray-700">
                 <strong className="font-semibold text-gray-900">
                   📦 Pickup:
@@ -106,7 +114,12 @@ export default function DeliveryFilter({
                 </strong>{" "}
                 {delivery.destination}
               </p>
-            </div>
+              
+              {/* Add to flight plan */}
+              <FlightPlanButton
+                deliveryId={String(delivery.id)}
+              />
+            </CardContent>
 
             {/* Details navigation */}
             <Link
@@ -120,7 +133,7 @@ export default function DeliveryFilter({
             >
               View details →
             </Link>
-          </article>
+          </Card>
         ))}
       </div>
     </>

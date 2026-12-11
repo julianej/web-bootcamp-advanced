@@ -8,12 +8,21 @@
 import { createDelivery } from "@/lib/services/deliveriesService";
 import { revalidatePath } from "next/cache";
 
-export async function addDelivery(formData: FormData) {
-  // 1. Read values from FormData.
-  const pickup = formData.get("pickup");
-  const destination = formData.get("destination");
+type DeliveryInput = {
+  pickup: unknown;
+  destination: unknown;
+};
 
-  // 2. Validate that both values are strings.
+export async function addDelivery({
+  pickup,
+  destination,
+}: DeliveryInput) {
+
+  // 1. Read values from FormData.
+  // const pickup = formData.get("pickup");
+  // const destination = formData.get("destination");
+
+  // 2. Validate Server Side, that both values are strings. 
   if (
     typeof pickup !== "string" ||
     typeof destination !== "string"
@@ -21,8 +30,12 @@ export async function addDelivery(formData: FormData) {
     throw new Error("Invalid delivery information.");
   }
 
+  // Reject empty or whitespace-only values.
+  const cleanPickup = pickup.trim();
+  const cleanDestination = destination.trim();
+
   // 3. Create the new delivery.
-  createDelivery(pickup, destination);
+  await createDelivery(cleanPickup, cleanDestination);
 
   // 4. Revalidate the deliveries page.
   revalidatePath("/deliveries");

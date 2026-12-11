@@ -1,7 +1,5 @@
 
-// import { createDelivery } from "@/lib/services/deliveriesService";
-// import { revalidatePath } from "next/cache";
-import { addDelivery } from "@/app/actions";
+import NewDeliveryForm from "./NewDeliveryForm";
 
 import Link from "next/link";
 import "./style.css";
@@ -42,82 +40,8 @@ export default function NewDeliveryPage() {
         </div>
 
         {/* <form action={createDeliveryAction}> */}
-         <form action={addDelivery}>
-
-          <div className="flex flex-col gap-2 form-group">
-            <label htmlFor="pickup">Pickup location</label>
-           <input
-              id="pickup"
-              name="pickup"
-              type="text"
-              placeholder="Enter pickup location"
-              className="
-                w-full
-                rounded-lg
-                border border-input
-                bg-background
-                px-4 py-3.5
-                text-[0.95rem]
-                text-foreground
-                outline-none
-                transition
-                placeholder:text-muted-foreground/60
-                hover:border-muted-foreground
-                focus:border-ring
-                focus:ring-[3px]
-                focus:ring-ring/15
-              "
-            />
-          </div>
-
-          <div className="flex flex-col gap-2 form-group">
-            <label htmlFor="destination">Destination</label>
-            <input
-             required
-              id="destination"
-              name="destination"
-              type="text"
-              placeholder="Enter destination"
-              className="
-                w-full
-                rounded-lg
-                border border-input
-                bg-background
-                px-4 py-3.5
-                text-[0.95rem]
-                text-foreground
-                outline-none
-                transition
-                placeholder:text-muted-foreground/60
-                hover:border-muted-foreground
-                focus:border-ring
-                focus:ring-[3px]
-                focus:ring-ring/15
-              "
-            />
-          </div>
-
-           <button
-            type="submit"
-            className="
-              mb-4
-              w-full
-              rounded-lg
-              bg-primary
-              px-5 py-4
-              font-semibold
-              text-primary-foreground
-              transition
-              hover:brightness-95
-              active:translate-y-0
-              hover:-translate-y-px
-              bg-brand
-            "
-          >
-            Create Delivery
-          </button>
-
-        </form>
+         <NewDeliveryForm />
+         
             {/* // Below the form: */}
             <Link href="/deliveries" 
             className="text-sm pt-4 text-gray-600 hover:text-black transition-colors underline underline-offset-4 back-link" 
