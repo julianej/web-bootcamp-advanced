@@ -284,17 +284,6 @@ Authorization: Bearer <access_token>
 The JWT identifies the authenticated user. The user ID is extracted from the token and used by the application to associate auctions and bids with the correct user.
 
 
-## Tech Stack
-
-- **Runtime:** Node.js
-- **Framework:** NestJS
-- **Language:** TypeScript
-- **ORM:** TypeORM
-- **Database:** SQLite
-- **Authentication:** JWT
-- **Validation:** class-validator, class-transformer
-- **Testing:** Vitest
-
 ## Getting Started
 
 <img width="1558" height="920" alt="Bildschirmfoto 2026-12-01 um 18 44 20" src="https://github.com/user-attachments/assets/c21f7af7-f40e-45c0-b614-439adb34637d" />
@@ -487,15 +476,6 @@ Check out a few resources that may come in handy when working with NestJS:
 - To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
 - Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
 
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
 
 ## License
 
