@@ -63,6 +63,7 @@ export class AuctionsService {
       ? new Date(dto.endsAt)
       : new Date(
           createdAt.getTime() + 3 * 24 * 60 * 60 * 1000,
+        // create a const AUCTIONTIME
         );
 
     if (endsAt <= createdAt) {
