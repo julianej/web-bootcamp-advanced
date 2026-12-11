@@ -11,6 +11,8 @@
 ## Description
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+![Technology Stack](assets/img/tech-stack.png)
+
 
 ## Learning Objectives
 
