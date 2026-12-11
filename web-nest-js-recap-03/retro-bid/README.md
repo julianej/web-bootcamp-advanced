@@ -12,6 +12,20 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Learning Objectives
+
+This project explores:
+
+- Building a NestJS application from scratch.
+- Integrating TypeORM and database configuration.
+- Implementing global request validation.
+- Enforcing domain-specific business rules.
+- Implementing JWT authentication and authorization.
+- Testing critical application behavior.
+- Documenting technical and architectural decisions.
+
+---
+
 
 ## Project setup
 
@@ -35,7 +49,7 @@ A full-stack used-tech auction application built with NestJS, Next.js, TypeScrip
 
 | Layer | Technology |
 |---|---|
-| Backend | NestJS |
+| Backend | NestJS | Server-side API
 | Frontend | Next.js (App Router) |
 | Language | TypeScript |
 | Database | SQLite |
@@ -488,19 +502,6 @@ The following features are intentionally excluded from this MVP:
 - Shipping and logistics
 - Physical hardware inspection workflows
 
-## Learning Objectives
-
-This project explores:
-
-- Building a NestJS application from scratch.
-- Integrating TypeORM and database configuration.
-- Implementing global request validation.
-- Enforcing domain-specific business rules.
-- Implementing JWT authentication and authorization.
-- Testing critical application behavior.
-- Documenting technical and architectural decisions.
-
----
 
 **Project:** Recap Project 3 – RetroBid  
 **Type:** Backend REST API  
