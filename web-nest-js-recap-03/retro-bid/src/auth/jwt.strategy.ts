@@ -11,7 +11,7 @@ interface JwtPayload {
 
 
 // Ensure that JWT_SECRET exists in .env
-function getJwtSecret(): string {
+export function getJwtSecret(): string {
   const jwtSecret = process.env.JWT_SECRET;
 
   if (!jwtSecret) {
