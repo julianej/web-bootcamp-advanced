@@ -24,6 +24,237 @@
 - **Winner determination:** Identify the highest bidder after an auction closes.
 - **Authorization:** Protect routes and enforce ownership restrictions.
 
+
+## Architecture
+
+# RetroBid – Project Structure
+
+A full-stack used-tech auction application built with NestJS, Next.js, TypeScript and SQLite.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | NestJS |
+| Frontend | Next.js (App Router) |
+| Language | TypeScript |
+| Database | SQLite |
+| ORM | TypeORM |
+| Authentication | Passport JWT |
+| Authorization | Guards, Roles and Ownership Checks |
+| Validation | class-validator, class-transformer |
+| Frontend State | React Context |
+| Styling | CSS / Tailwind CSS |
+
+---
+
+## Project Architecture
+
+```text
+retro-bid/
+│
+├── backend/
+│   │
+│   ├── src/
+│   │   ├── main.ts
+│   │   ├── app.module.ts
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── auth.module.ts
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.service.ts
+│   │   │   ├── auth.guard.ts
+│   │   │   ├── strategies/
+│   │   │   │   └── jwt.strategy.ts
+│   │   │   └── dto/
+│   │   │       ├── login.dto.ts
+│   │   │       └── register.dto.ts
+│   │   │
+│   │   ├── users/
+│   │   │   ├── users.module.ts
+│   │   │   ├── users.controller.ts
+│   │   │   ├── users.service.ts
+│   │   │   ├── entities/
+│   │   │   │   └── user.entity.ts
+│   │   │   └── dto/
+│   │   │
+│   │   ├── auctions/
+│   │   │   ├── auctions.module.ts
+│   │   │   ├── auctions.controller.ts
+│   │   │   ├── auctions.service.ts
+│   │   │   ├── entities/
+│   │   │   │   └── auction.entity.ts
+│   │   │   └── dto/
+│   │   │       ├── create-auction.dto.ts
+│   │   │       └── update-auction.dto.ts
+│   │   │
+│   │   ├── bids/
+│   │   │   ├── bids.module.ts
+│   │   │   ├── bids.controller.ts
+│   │   │   ├── bids.service.ts
+│   │   │   ├── entities/
+│   │   │   │   └── bid.entity.ts
+│   │   │   └── dto/
+│   │   │
+│   │   ├── common/
+│   │   │   ├── decorators/
+│   │   │   │   └── roles.decorator.ts
+│   │   │   ├── guards/
+│   │   │   │   ├── jwt-auth.guard.ts
+│   │   │   │   └── roles.guard.ts
+│   │   │   └── interfaces/
+│   │   │       └── jwt-payload.interface.ts
+│   │   │
+│   │   └── database/
+│   │       └── migrations/
+│   │
+│   ├── data/
+│   │   └── retrobid.sqlite
+│   │
+│   ├── test/
+│   ├── .env
+│   ├── .env.example
+│   ├── .gitignore
+│   └── package.json
+│
+│
+├── frontend/
+│   │
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   │
+│   │   ├── (auth)/
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   └── register/
+│   │   │       └── page.tsx
+│   │   │
+│   │   ├── auctions/
+│   │   │   ├── page.tsx
+│   │   │   ├── new/
+│   │   │   │   └── page.tsx
+│   │   │   └── [id]/
+│   │   │       └── page.tsx
+│   │   │
+│   │   ├── my-auctions/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── my-bids/
+│   │   │   └── page.tsx
+│   │   │
+│   │   └── admin/
+│   │       └── page.tsx
+│   │
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── Navigation.tsx
+│   │   │   └── Footer.tsx
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── LoginForm.tsx
+│   │   │   ├── RegisterForm.tsx
+│   │   │   └── ProtectedRoute.tsx
+│   │   │
+│   │   ├── auctions/
+│   │   │   ├── AuctionCard.tsx
+│   │   │   ├── AuctionList.tsx
+│   │   │   └── AuctionForm.tsx
+│   │   │
+│   │   └── bids/
+│   │       └── BidForm.tsx
+│   │
+│   ├── context/
+│   │   └── AuthContext.tsx
+│   │
+│   ├── hooks/
+│   │   └── useAuth.ts
+│   │
+│   ├── lib/
+│   │   ├── api.ts
+│   │   └── auth.ts
+│   │
+│   ├── types/
+│   │   ├── user.ts
+│   │   ├── auction.ts
+│   │   └── bid.ts
+│   │
+│   ├── public/
+│   ├── .env.local
+│   ├── .gitignore
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+## Authentication & Authorization Flow
+
+### 1. Authentication
+
+| Step | Action |
+|---|---|
+| 1 | User submits login credentials |
+| 2 | AuthController receives the request |
+| 3 | AuthService validates credentials |
+| 4 | Password is verified using Argon2 |
+| 5 | JWT is generated |
+| 6 | Frontend receives the authenticated session |
+
+### 2. Authorization
+
+| Component | Responsibility |
+|---|---|
+| JwtStrategy | Verifies JWT and identifies the user |
+| JwtAuthGuard | Protects authenticated endpoints |
+| RolesDecorator | Defines required roles |
+| RolesGuard | Checks user permissions |
+| Ownership Check | Verifies auction ownership |
+
+### 3. User Roles
+
+| Role | Permissions |
+|---|---|
+| Member | Browse auctions, place bids, create auctions |
+| Moderator | Member permissions plus moderation capabilities |
+
+### 4. Ownership Rules
+
+- Users can update their own auctions.
+- Users can delete their own auctions.
+- Users cannot modify another seller's auction.
+- Auctions with existing bids cannot be deleted if prohibited by the business rules.
+- Moderators can access moderation functionality according to backend policies.
+
+---
+
+## Environment Variables
+
+### Backend – `.env`
+
+```env
+DATABASE_PATH=data/retrobid.sqlite
+JWT_SECRET=your-long-random-secret
+JWT_EXPIRES_IN=1d
+PORT=3000
+```
+
+### Frontend – `.env.local`
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+```
+
+Never expose JWT secrets or other private credentials through `NEXT_PUBLIC_` variables.
+
+---
+
+## Development Commands
+
+
+
 ## API Routes
 
 All endpoints are available at:
