@@ -5,7 +5,7 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-![Website](/assets/img/webpage-design.png)
+![Website](assets/img/webpage-design.png)
 
 
 
@@ -210,7 +210,7 @@ retro-bid/
 ## Authentication & Authorization Flow
 
 ### 1. Authentication
-![Authentication and Authorization Flow](assets/img/authentication-authorization.png)
+![Authentication and Authorization Flow](assets/img/author-and-authent.png)
 
 ### 3. User Roles
 
