@@ -50,8 +50,8 @@ export class AuctionsController {
     );
   }
 
-
 // GET /auctions — public, with optional filters
+// GET http://localhost:3000/api/auctions
 @Get()
 @Public()
 findAll(
