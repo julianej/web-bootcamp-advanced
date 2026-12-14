@@ -29,7 +29,7 @@ The start page displays an overview of currently open auctions.
 
 **Data source:** `GET /api/auctions` 
 **API utility:** `lib/api.ts`
-**TEST Api:**.`curl http://localhost:4000/api/auctions`
+**TEST Api:**.`curl -i http://localhost:4000/api/auctions`
 
 ## API Integration
 
@@ -98,6 +98,7 @@ cat postcss.config.mjs
 ```
 
 ## NEXT CONFIG 
+configuration for your Next.js Backend application.
 Cache Components stays off: 
 pass --no-cache-components to create-next-app
 

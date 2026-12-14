@@ -38,7 +38,7 @@ function toResponse(auction: Auction, now: Date): AuctionResponseDto {
   return response;
 }
 
-@Controller("auctions")
+@Controller("api/auctions")
 export class AuctionsController {
   constructor(private readonly auctionsService: AuctionsService) {}
 
