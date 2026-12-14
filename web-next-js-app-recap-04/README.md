@@ -1,6 +1,6 @@
 
 # RetroBid Web
-![Frontend-Backend Setup](public/retrobid-grafic.png)
+![Frontend-Backend Setup](retrobid-frontend/public/retrobid-grafic.png)
 
 
 # Set Up RetroBid Web
