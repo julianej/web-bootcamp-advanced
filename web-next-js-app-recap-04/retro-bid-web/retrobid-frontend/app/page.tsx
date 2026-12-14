@@ -1,21 +1,12 @@
-import { getAuctions } from "@/lib/api";
-
-export default async function HomePage() {
-  const auctions = await getAuctions();
-
-  const openAuctions = auctions.filter(
-    (auction: { status: string }) => auction.status === "open"
-  );
-
+export default function HomePage() {
   return (
-    <main>
-      <h1>RetroBid</h1>
-
-      <section>
-        <h2>Currently open auctions</h2>
-
-        <p>{openAuctions.length}</p>
-      </section>
+    <main className="min-h-screen bg-black p-10 text-white">
+      <h1 className="text-4xl font-bold">
+        RetroBid
+      </h1>
+      <p className="mt-4 text-gray-400">
+        Welcome to RetroBid Web.
+      </p>
     </main>
   );
 }
