@@ -15,19 +15,38 @@ npm install
 cp .env.example .env
 ```
 
+## .ENV .gitignore
 Open `.env` and fill in `JWT_SECRET`. Any long random string works, for example the output of:
 
 ```bash
 node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
+`BACKEND_PORT` can stay as it is. Then start the server:
 ```
-
-`DATABASE_PATH` can stay as it is. Then start the server:
 
 ```bash
 npm run start:dev
 ```
 
-The API answers on `http://localhost:3000`. On the first start, the SQLite file appears at `DATABASE_PATH`, and the tables are created from the entities.
+
+## MAIN.TS setup for BACKEN/FRONTEND connection
+
+- Set the global API prefix in `main.ts` (`app.setGlobalPrefix("api")`).
+- Check `lib/api.ts` to ensure the frontend uses the correct API base URL.
+- Check `@Controller()` decorators to verify route paths.
+- Verify that controllers are registered in their respective modules.
+- Verify that feature modules are imported in `AppModule`.
+
+```bash
+  app.setGlobalPrefix("api");
+
+    UsersModule,
+    AuthModule,
+    AuctionsModule,
+    BidsModule,
+  ```
+
+The API answers im FRONTEND on `http://localhost:3000`. 
+On the first start, the SQLite file appears at `DATABASE_PATH`, and the tables are created from the entities.
 
 | Script              | What it does                                          |
 | ------------------- | ----------------------------------------------------- |

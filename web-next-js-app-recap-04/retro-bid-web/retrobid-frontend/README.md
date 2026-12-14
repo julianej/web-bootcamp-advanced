@@ -18,7 +18,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-## Start Home Page 
+## _APP/PAGE.TSX - Home Page 
 
 The start page displays an overview of currently open auctions.
 
@@ -29,9 +29,9 @@ The start page displays an overview of currently open auctions.
 
 **Data source:** `GET /api/auctions` 
 **API utility:** `lib/api.ts`
-**TEST Api:**.`curl -i http://localhost:4000/api/auctions`
+**TEST Api Endpoint:**.`curl -i http://localhost:4000/api/auctions`
 
-## API Integration
+## _LIB/API.TS Integration
 
 The API communication is implemented in `lib/api.ts`:
 The address of RetroBid comes from an environment variable that only the server reads 
@@ -58,7 +58,7 @@ export async function getAuctions() {
 }
 ```
 
-### Environment Variables
+### .ENV - Environment Variables
 
 The backend API URL is configured in `.env.local`:
 The project is a repository on GitHub. `env.example is committed`, .env.local is not.
