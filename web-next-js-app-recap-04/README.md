@@ -1,0 +1,60 @@
+
+# RetroBid Web
+![Frontend-Backend Setup](public/retrobid-grafic.png)
+
+
+# Set Up RetroBid Web
+
+## 1. Project Setup
+
+- [ ] Create the Next.js project using `create-next-app`.
+- [ ] Use the App Router and TypeScript.
+- [ ] Install and configure Tailwind CSS.
+- [ ] Set up shadcn/ui.
+- [ ] Pass `--no-cache-components` to `create-next-app` to keep Cache Components disabled.
+- [ ] Configure the project structure.
+- [ ] Add the required npm scripts.
+
+## 2. Backend Connection
+
+- [ ] Configure RetroBid Web to run on port `3000`.
+- [ ] Keep the RetroBid NestJS backend running on port `4000`.
+- [ ] Define the backend URL in an environment variable.
+- [ ] Ensure the backend URL is only accessed by server-side code.
+- [ ] Add `.env.example` with the required environment variables.
+- [ ] Add `.env.local` to `.gitignore`.
+- [ ] Verify that the frontend can communicate with the backend.
+
+## 3. API Integration
+
+- [ ] Configure the API connection in `lib/api.ts`.
+- [ ] Ensure every API request uses the configured backend URL.
+- [ ] Fetch auction data from RetroBid.
+- [ ] Retrieve the number of currently open auctions.
+- [ ] Handle API errors and unsuccessful responses.
+- [ ] Keep backend communication server-side.
+
+## 4. Start Page
+
+- [ ] Create the RetroBid Web start page.
+- [ ] Fetch the current auction data from the backend.
+- [ ] Display the number of currently open auctions.
+- [ ] Ensure the displayed count reflects the actual backend data.
+
+## 5. Testing & Build
+
+- [ ] Run `npm run dev`.
+- [ ] Verify that RetroBid Web starts on port `3000`.
+- [ ] Verify that RetroBid API runs on port `4000`.
+- [ ] Test the API connection.
+- [ ] Verify that the open auction count is displayed correctly.
+- [ ] Run `npm run build`.
+- [ ] Fix any build errors.
+
+## 6. GitHub & Version Control
+
+- [ ] Create a GitHub repository for RetroBid Web.
+- [ ] Configure `.gitignore`.
+- [ ] Commit `.env.example`.
+- [ ] Ensure `.env.local` is excluded from Git.
+- [ ] Commit and push the project to
