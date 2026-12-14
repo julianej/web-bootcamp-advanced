@@ -8,6 +8,8 @@ import { BidsModule } from "./bids/bids.module.js";
 import { UsersModule } from "./users/users.module.js";
 
 @Module({
+
+  // SET A GLOBAL PREFIX
   imports: [
     ConfigModule.forRoot(),
     TypeOrmModule.forRootAsync({

@@ -1,3 +1,7 @@
+
+// This is your Next.js root layout (app/layout.tsx). 
+// For RetroBid, I recommend replacing the default metadata with your application details.
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";

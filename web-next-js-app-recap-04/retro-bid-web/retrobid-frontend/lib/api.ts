@@ -1,8 +1,12 @@
-// implement Server Component so the backend address stays private.
+import "server-only";
 
+// implement Server Component so the backend address stays private.
+// This keeps the backend address private (server-side only).
 const API_URL = process.env.API_URL;
 
 export async function getAuctions() {
+
+  //CONFIGURATION
   if (!API_URL) {
     throw new Error("API_URL is not configured");
   }
@@ -12,8 +16,15 @@ export async function getAuctions() {
     cache: "no-store",
   });
 
+  // RESPONSE
   if (!response.ok) {
-    throw new Error("Failed to fetch auctions");
+    const errorBody = await response.text();
+
+    console.error("API error:", errorBody);
+
+    throw new Error(
+      `Failed to fetch auctions: ${response.status} ${response.statusText}`
+    );
   }
 
   return response.json();

@@ -1,33 +1,44 @@
+# RetroBid Frontend
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
-First, run the development server:
+First, initialize the frontend project:
 
 ```bash
-# initialise FRONTEND project: 
 npx create-next-app@latest .
-
-# start FRONTEND project: 
-npm run dev
-
 ```
 
-## Fetch the auction data
-"The start page shows how many auctions are open right now, loaded from RetroBid"
+Start the development server:
 
-### Start Page
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+## Start Home Page 
+
+The start page displays an overview of currently open auctions.
 
 - Displays the number of currently open auctions.
 - Fetches auction data dynamically from the RetroBid NestJS backend through its HTTP API.
 - Uses Next.js Server Components to retrieve data server-side.
 - Keeps the backend API URL in `.env.local` to avoid exposing it to the browser.
 
+**Data source:** `GET /api/auctions` 
+**API utility:** `lib/api.ts`
+**TEST Api:**.`curl http://localhost:4000/api/auctions`
 
-API Integration
+## API Integration
 
-The API communication is implemented in lib/api.ts:
+The API communication is implemented in `lib/api.ts`:
+The address of RetroBid comes from an environment variable that only the server reads 
+with: `import "server-only"`
 
+```ts
+import "server-only"
 const API_URL = process.env.API_URL;
 
 export async function getAuctions() {
@@ -45,20 +56,51 @@ export async function getAuctions() {
 
   return response.json();
 }
+```
 
-### Start Page
+### Environment Variables
 
-- Displays the number of currently open auctions.
-- Fetches auction data dynamically from the RetroBid NestJS backend through its HTTP API.
-- Uses Next.js Server Components to retrieve data server-side.
-- Keeps the backend API URL in `.env.local` to avoid exposing it to the browser.
-
-**Data source:** `GET /api/auctions` in lib/api.ts
-**Backend:** `http://localhost:4000`
-**Frontend:** `http://localhost:3000`
+The backend API URL is configured in `.env.local`:
+The project is a repository on GitHub. `env.example is committed`, .env.local is not.
+The environment variable is accessed exclusively on the server side 
+and is not exposed to the browser.
 
 
+```env
+API_URL=http://localhost:4000
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
+
+You can start editing the page by modifying `app/page.tsx`. 
+The page automatically updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a font family for Vercel.
+
+## Local Development URLs
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:4000 |
+
+
+## Tailwind CSS
+The project is set up as in the Next.js chapter, 
+with Tailwind CSS and shadcn/ui
+
+```bash
+npx tsc --version
+npm install -D "typescript@^6"
+npm ls tailwindcss @tailwindcss/postcss postcss
+cat postcss.config.mjs
+```
+
+## NEXT CONFIG 
+Cache Components stays off: 
+pass --no-cache-components to create-next-app
+
+```bash
+-frontend/next.config.ts
+```
