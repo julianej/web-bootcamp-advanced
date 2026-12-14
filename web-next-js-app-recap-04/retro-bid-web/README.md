@@ -1,6 +1,6 @@
 
 # RetroBid Web
-![Frontend-Backend Setup](./public/retrobid-grafic-get-auctions.png)
+![Frontend-Backend Setup](./retrobid-frontend/public/retrobid-grafic-get-auctions.png)
 
 
 ## Project Structure
