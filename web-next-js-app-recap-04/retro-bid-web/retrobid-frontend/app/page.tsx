@@ -1,33 +1,65 @@
 import { getAuctions } from "@/lib/api";
+import AuctionFilter from "./components/auctions/AuctionFilter";
+import AuctionCard from "./components/auctions/AuctionCard";
 
-export default async function HomePage() {
-  const auctions = await getAuctions();
+interface Props {
+  searchParams: Promise<{
+    status?: string;
+  }>;
+}
 
-  const openAuctions = auctions.filter(
-    (auction: { status: string }) => auction.status === "open"
+export default async function HomePage({
+  searchParams,
+}: Props) {
+  const params = await searchParams;
+
+  // Only "closed" activates the ended auctions filter.
+  const isClosed = params.status === "closed";
+
+  const status = isClosed ? "closed" : "open";
+
+  const auctions = await getAuctions(status);
+
+  // Sort open auctions by earliest ending date.
+  // Sort closed auctions by latest ending date.
+  const sortedAuctions = [...auctions].sort(
+    (a, b) => {
+      const dateA = new Date(a.endsAt).getTime();
+      const dateB = new Date(b.endsAt).getTime();
+
+      return isClosed
+        ? dateB - dateA
+        : dateA - dateB
+    }
   );
 
   return (
     <main>
       <h1>RetroBid</h1>
 
-      {/* 3. Display the number of currently open auctions */}
-      <h2>Currently Open Auctions</h2>
-      <p>{openAuctions.length} open auctions</p>
+      <AuctionFilter isClosed={isClosed} />
 
-      {/* 4. Display all available auctions */}
-      <h2>All Auctions</h2>
+      <h2>
+        {isClosed ? "Ended Auctions" : "Open Auctions"}
+      </h2>
 
-      {auctions.map((auction: any) => (
-        <article key={auction.id}>
-          <h3>{auction.title}</h3>
-          <p>{auction.description}</p>
-          <p>
-            Starting price: €
-            {(auction.startingPriceInCents / 100).toFixed(2)}
-          </p>
-        </article>
-      ))}
+      {sortedAuctions.length === 0 ? (
+        <p>
+          {isClosed
+            ? "No ended auctions found."
+            : "No open auctions found."}
+        </p>
+      ) : (
+        <section className="auction-list">
+          {sortedAuctions.map((auction) => (
+            <AuctionCard
+              key={auction.id}
+              auction={auction}
+              isClosed={isClosed}
+            />
+          ))}
+        </section>
+      )}
     </main>
   );
 }
