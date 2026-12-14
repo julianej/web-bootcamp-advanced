@@ -1,5 +1,6 @@
 # RetroBid Web
-![Frontend-Backend Setup](retro-bid-web/retrobid-frontend/public/retrobid-grafic.png)
+
+<img width="2772" height="2052" alt="Bildschirmfoto 2026-12-14 um 21 10 19" src="https://github.com/user-attachments/assets/b19db003-0d3f-4baf-a4fd-62b2ef82af8d" />
 
 # Set Up RetroBid Web
 
@@ -56,3 +57,6 @@
 - [ ] Commit `.env.example`.
 - [ ] Ensure `.env.local` is excluded from Git.
 - [ ] Commit and push the project to
+
+# RetroBid Web
+![Frontend-Backend Setup](retro-bid-web/retrobid-frontend/public/retrobid-grafic.png)
