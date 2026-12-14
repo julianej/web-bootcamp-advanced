@@ -1,20 +1,108 @@
 # RetroBid Frontend
+## Getting Started ## Frontend Installation – Next.js
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+### 1. Navigate to the project directory
 
-## Getting Started
+```bash
+cd web-next-js-app-recap-04
+```
 
-First, initialize the frontend project:
+
+### 2. Create Next.js project 
+## First, initialize the frontend project:
+
 
 ```bash
 npx create-next-app@latest .
 ```
 
-Start the development server:
+```bash
+npx create-next-app@latest retro-bid-web/retrobid-frontend \
+  --typescript \
+  --tailwind \
+  --eslint \
+  --app \
+  --no-cache-components \
+  --use-npm
+```
+
+### 3. Navigate into the frontend
+
+```bash
+cd retro-bid-web/retrobid-frontend
+```
+
+### 4. Initialize shadcn/ui
+
+```bash
+npx shadcn@latest init
+```
+
+### 5. Install shadcn/ui components
+
+```bash
+npx shadcn@latest add button card badge
+```
+
+### 6. Create API and environment files
+
+```bash
+mkdir -p lib
+touch lib/api.ts
+touch .env.local .env.example
+```
+
+### 7. Configure environment variables
+
+**`.env.local`**
+
+```env
+RETROBID_API_URL=http://localhost:4000/api
+```
+
+**`.env.example`**
+
+```env
+RETROBID_API_URL=http://localhost:4000/api
+```
+
+### 8. Configure npm scripts
+
+In `package.json`:
+
+```json
+"scripts": {
+  "dev": "next dev --port 3000",
+  "build": "next build",
+  "start": "next start --port 3000",
+  "lint": "eslint"
+}
+```
+
+### 9. Start development server
 
 ```bash
 npm run dev
 ```
+
+Frontend: http://localhost:3000
+
+### 10. Test production build
+
+```bash
+npm run build
+```
+
+### 11. Git setup
+
+```bash
+git init
+git add .
+git status
+git commit -m "Initial RetroBid frontend setup"
+```
+
+**Important:** Ensure `.env.local` is included in `.gitignore` and `.env.example` is committed.
 
 Open [http://localhost:3000](http://localhost:3000) to view the application.
 
