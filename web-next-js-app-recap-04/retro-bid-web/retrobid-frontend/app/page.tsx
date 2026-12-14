@@ -11,11 +11,23 @@ export default async function HomePage() {
     <main>
       <h1>RetroBid</h1>
 
-      <section>
-        <h2>Currently open auctions</h2>
+      {/* 3. Display the number of currently open auctions */}
+      <h2>Currently Open Auctions</h2>
+      <p>{openAuctions.length} open auctions</p>
 
-        <p>{openAuctions.length}</p>
-      </section>
+      {/* 4. Display all available auctions */}
+      <h2>All Auctions</h2>
+
+      {auctions.map((auction: any) => (
+        <article key={auction.id}>
+          <h3>{auction.title}</h3>
+          <p>{auction.description}</p>
+          <p>
+            Starting price: €
+            {(auction.startingPriceInCents / 100).toFixed(2)}
+          </p>
+        </article>
+      ))}
     </main>
   );
 }

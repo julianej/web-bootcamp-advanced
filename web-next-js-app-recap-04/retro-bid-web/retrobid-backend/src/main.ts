@@ -13,7 +13,7 @@ async function bootstrap() {
   await app.listen(4000);
 
   console.log(`RetroBid API running at http://localhost:4000`);
-  console.log(`Database: ${databasePath}`);
+  console.log(`Database: ${databasePath}`);  
 
 }
 await bootstrap();

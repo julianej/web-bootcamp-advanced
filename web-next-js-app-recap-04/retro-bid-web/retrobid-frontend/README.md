@@ -1,6 +1,11 @@
 # RetroBid Frontend
 ## Getting Started ## Frontend Installation – Next.js
 
+
+# RetroBid Web
+![Frontend-Backend Setup](/retrobid-frontend/public/retrobid-grafic-get-auctions.png)
+
+
 ### 1. Navigate to the project directory
 
 ```bash
@@ -93,18 +98,8 @@ Frontend: http://localhost:3000
 npm run build
 ```
 
-### 11. Git setup
-
-```bash
-git init
-git add .
-git status
-git commit -m "Initial RetroBid frontend setup"
-```
-
 **Important:** Ensure `.env.local` is included in `.gitignore` and `.env.example` is committed.
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ## _APP/PAGE.TSX - Home Page 
 

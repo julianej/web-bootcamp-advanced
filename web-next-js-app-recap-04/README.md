@@ -1,4 +1,3 @@
-
 # RetroBid Web
 ![Frontend-Backend Setup](retro-bid-web/retrobid-frontend/public/retrobid-grafic.png)
 

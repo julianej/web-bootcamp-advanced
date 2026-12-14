@@ -19,7 +19,7 @@ async function request(path: string, body: unknown, token?: string) {
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  const response = await fetch(`${apiUrl}${path}`, {
+  const response = await fetch(`${apiUrl}/api${path}`, {
     method: "POST",
     headers,
     body: JSON.stringify(body),

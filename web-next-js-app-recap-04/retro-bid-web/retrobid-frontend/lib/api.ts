@@ -2,7 +2,7 @@ import "server-only";
 
 // implement Server Component so the backend address stays private.
 // This keeps the backend address private (server-side only).
-const API_URL = process.env.API_URL;
+const API_URL = process.env.RETROBID_API_URL;
 
 export async function getAuctions() {
 
