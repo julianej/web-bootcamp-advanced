@@ -1,6 +1,7 @@
 # RetroBid Web
 
 <img width="2506" height="1820" alt="Bildschirmfoto 2026-12-15 um 13 48 31" src="https://github.com/user-attachments/assets/fa54e45d-967e-48e1-acef-b7b34abd94d7" />
+<img width="1986" height="850" alt="Bildschirmfoto 2026-12-15 um 13 36 57" src="https://github.com/user-attachments/assets/b17c4d02-23b3-4424-9394-22c0279bc362" />
 
 
 # Set Up RetroBid Web
