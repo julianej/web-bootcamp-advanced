@@ -80,7 +80,7 @@ async findOne(id: string): Promise<Auction> {
     throw new NotFoundException(`Auction ${id} not found`);
   }
 
-  console.log("BACKEND AUCTION:", auction);
+console.log("BACKEND AUCTION:", auction);
 console.log("BACKEND BIDS:", auction.bids);
 console.log("BACKEND BID COUNT:", auction.bids?.length);
 
