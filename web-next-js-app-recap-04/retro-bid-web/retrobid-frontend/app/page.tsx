@@ -39,11 +39,11 @@ export default async function HomePage({
   return (
   <main>
    <section className="hero container-start">
-    <div className="img-wrapper">
+    <div className="relative h-[400px] w-full overflow-hidden">
       <Image
         src="/miguel-angel-sanchez-troncoso-xv56z71BEcI-unsplash.png"
         alt="Pre-owned technology products"
-        priority
+        sizes="(max-width: 768px) 100vw, 50vw"
         fill={true}
         className="hero-background"
       />

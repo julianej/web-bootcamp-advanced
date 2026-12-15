@@ -18,6 +18,7 @@ export default function AuctionImage({
           alt={title}
           width={800}
           height={450}
+          loading="eager"
           className="h-full w-full object-cover"
         />
       ) : (
