@@ -10,11 +10,11 @@ export type AuthState = {
   error?: string;
 };
 
+
 export async function register(
   _prevState: AuthState,
   formData: FormData,
 ): Promise<AuthState> {
-
   const username = String(formData.get("username") ?? "").trim();
   const password = String(formData.get("password") ?? "");
 
@@ -49,10 +49,21 @@ export async function register(
     }
 
     if (!registerResponse.ok) {
-      return { error: "Could not create your account." };
+      const errorData = await registerResponse.json().catch(() => ({}));
+
+      console.error("Registration failed:", {
+        status: registerResponse.status,
+        error: errorData,
+      });
+
+      return {
+        error: Array.isArray(errorData.message)
+          ? errorData.message.join(", ")
+          : errorData.message || "Could not create your account.",
+      };
     }
 
-    // 2. Sign in immediately after registration.
+    // 2. Sign in immediately after successful registration.
     const loginResponse = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
       headers: {
@@ -63,14 +74,18 @@ export async function register(
     });
 
     if (!loginResponse.ok) {
-      return { error: "Account created, but automatic sign in failed. Please log in." };
+      return {
+        error: "Account created, but automatic sign in failed. Please log in.",
+      };
     }
 
     const data = await loginResponse.json();
-    const token = data.token;
+    const token = data.accessToken;
 
     if (!token || typeof token !== "string") {
-      return { error: "The API did not return a valid authentication token." };
+      return {
+        error: "The API did not return a valid authentication token.",
+      };
     }
 
     // 3. Store the token in an httpOnly cookie.
@@ -83,21 +98,19 @@ export async function register(
       path: "/",
       maxAge: 60 * 60,
     });
-  } catch {
-    return { error: "Unable to connect to RetroBid. Please try again." };
+  } catch (error) {
+    console.error("Registration error:", error);
+    return {
+      error: "Unable to connect to RetroBid. Please try again.",
+    };
   }
 
   // 4. Redirect after successful registration and login.
   redirect("/");
 }
 
-export async function logout() {
-  const cookieStore = await cookies();
 
-  cookieStore.delete("retrobid_token");
 
-  redirect("/");
-}
 
 export async function login(
   _prevState: AuthState,
@@ -109,6 +122,10 @@ export async function login(
   if (!username || !password) {
     return { error: "Please enter your username and password." };
   }
+
+  if (!API_URL) {
+    return { error: "API URL is not configured." };
+    }
 
   try {
     const response = await fetch(`${API_URL}/auth/login`, {
@@ -129,16 +146,22 @@ export async function login(
     }
 
     const data = await response.json();
+    const token = data.accessToken;
+
+    if (!token || typeof token !== "string") {
+      return { error: "Invalid authentication response from RetroBid." };
+    }
 
     const cookieStore = await cookies();
 
-    cookieStore.set("retrobid_token", data.token, {
+    cookieStore.set("retrobid_token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60,
     });
+
   } catch {
     return { error: "Unable to connect to RetroBid." };
   }

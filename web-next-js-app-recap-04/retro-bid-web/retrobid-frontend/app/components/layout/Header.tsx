@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { logout } from "@/app/actions/auth";
 
 export default async function Header() {
 
