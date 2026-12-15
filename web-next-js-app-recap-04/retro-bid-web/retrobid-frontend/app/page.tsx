@@ -1,6 +1,9 @@
 import { getAuctions } from "@/lib/api";
 import AuctionFilter from "./components/auctions/AuctionFilter";
 import AuctionCard from "./components/auctions/AuctionCard";
+import Link from "next/link";
+
+import Image from "next/image";
 
 interface Props {
   searchParams: Promise<{
@@ -34,16 +37,34 @@ export default async function HomePage({
   );
 
   return (
-    <main>
-      <h1>RetroBid</h1>
+  <main>
+   <section className="hero container-start">
+    <div className="img-wrapper">
+      <Image
+        src="/miguel-angel-sanchez-troncoso-xv56z71BEcI-unsplash.png"
+        alt="Pre-owned technology products"
+        priority
+        fill={true}
+        className="hero-background"
+      />
+    </div>
+      {/* <div className="hero-overlay"></div> */}
+
+      <div className="hero-content">
+        <h1>Find Your Next Retro Treasure.</h1>
+        <p className="hero-copy">
+          Discover pre-owned technology, place bids, and give great gear a new home.
+        </p>
+      </div>
+    </section>
 
       <AuctionFilter isClosed={isClosed} />
 
-      <h2>
+      {/* <h2>
         {isClosed ? "Ended Auctions" : "Open Auctions"}
-      </h2>
+      </h2> */}
 
-      {sortedAuctions.length === 0 ? (
+     {sortedAuctions.length === 0 ? (
         <p>
           {isClosed
             ? "No ended auctions found."
@@ -52,11 +73,15 @@ export default async function HomePage({
       ) : (
         <section className="auction-list">
           {sortedAuctions.map((auction) => (
-            <AuctionCard
+            <Link
               key={auction.id}
-              auction={auction}
-              isClosed={isClosed}
-            />
+              href={`/auctions/${auction.id}`}
+            >
+              <AuctionCard
+                auction={auction}
+                isClosed={isClosed}
+              />
+            </Link>
           ))}
         </section>
       )}

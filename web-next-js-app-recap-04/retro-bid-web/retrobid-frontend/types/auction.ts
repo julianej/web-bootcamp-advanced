@@ -4,7 +4,7 @@ export interface Auction {
   description: string;
   seller: string;
   winner?: string | null;
-  currentPrice: number;
+  currentPriceInCents: number;
   bidCount: number;
   status: "open" | "closed";
   endsAt: string;

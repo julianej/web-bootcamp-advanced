@@ -27,6 +27,14 @@ export class AuctionResponseDto {
   status: AuctionStatus;
 
   @Expose()
+  bids: {
+    id: string;
+    bidder: string;
+    amountInCents: number;
+    createdAt: Date;
+  }[];
+
+  @Expose()
   winner: string | null;
 
   @Expose()

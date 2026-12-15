@@ -35,6 +35,14 @@ function toResponse(auction: Auction, now: Date): AuctionResponseDto {
   response.bidCount = auction.bids.length;
   response.status = getStatus(auction, now);
   response.winner = getWinner(auction, now);
+
+  response.bids = auction.bids.map((bid) => ({
+    id: bid.id,
+    bidder: bid.bidder,
+    amountInCents: bid.amountInCents,
+    createdAt: bid.createdAt,
+  }));
+
   return response;
 }
 
@@ -61,6 +69,7 @@ export class AuctionsController {
   ): Promise<AuctionResponseDto[]> {
     const auctions = await this.auctionsService.findAll(query);
     const now = new Date();
+    
     return auctions.map((auction) => toResponse(auction, now));
   }
 
@@ -70,7 +79,9 @@ export class AuctionsController {
     @Param("id", ParseUUIDPipe) id: string,
   ): Promise<AuctionResponseDto> {
     const auction = await this.auctionsService.findOne(id);
-    return toResponse(auction, new Date());
+    return toResponse(
+      auction, 
+      new Date());
   }
 
   @Patch(":id")

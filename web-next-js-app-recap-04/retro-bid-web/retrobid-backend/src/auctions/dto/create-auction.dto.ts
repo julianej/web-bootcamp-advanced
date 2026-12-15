@@ -18,6 +18,10 @@ export class CreateAuctionDto {
   @MaxLength(120)
   title: string;
 
+  @IsOptional()
+  @IsString()
+  imageUrl?: string;
+
   @Trim()
   @IsString()
   @IsNotEmpty()

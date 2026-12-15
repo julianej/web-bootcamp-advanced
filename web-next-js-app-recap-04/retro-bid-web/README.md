@@ -109,3 +109,7 @@ return (
 ```
 
 - **Terminal:** node --env-file=.env.local  scripts/seed.mts
+
+
+### BID HISTORY CONNECTION!
+[Frontend-Backend Connection](./retrobid-frontend/public/retrobid-grafic-bid-history.png)

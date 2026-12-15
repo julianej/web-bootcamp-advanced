@@ -9,6 +9,7 @@ type Listing = {
   title: string;
   description: string;
   startingPriceInCents: number;
+  imageUrl?: string;
   endsInMinutes?: number;
 };
 
@@ -65,6 +66,7 @@ const gameBoy = await list(rita, {
   title: "Game Boy Color, Atomic Purple",
   description: "Light scratches on the screen cover, battery cover included.",
   startingPriceInCents: 3500,
+  imageUrl: "/retrobid-gameboy.png",
 });
 const synth = await list(sam, {
   title: "Roland Juno-106",

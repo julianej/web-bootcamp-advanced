@@ -8,20 +8,22 @@ export default function AuctionFilter({
   isClosed,
 }: Props) {
   return (
-    <nav className="auction-filter">
-      <Link
-        href="/"
-        aria-current={!isClosed ? "page" : undefined}
-      >
-        Open Auctions
-      </Link>
+      <nav className="auction-filter">
+        <Link
+          href="/"
+          className={!isClosed ? "active" : ""}
+          aria-current={!isClosed ? "page" : undefined}
+        >
+          Open Auctions
+        </Link>
 
-      <Link
-        href="/?status=closed"
-        aria-current={isClosed ? "page" : undefined}
-      >
-        Ended Auctions
-      </Link>
-    </nav>
+        <Link
+          href="/?status=closed"
+          className={isClosed ? "active" : ""}
+          aria-current={isClosed ? "page" : undefined}
+        >
+          Ended Auctions
+        </Link>
+      </nav>
   );
 }

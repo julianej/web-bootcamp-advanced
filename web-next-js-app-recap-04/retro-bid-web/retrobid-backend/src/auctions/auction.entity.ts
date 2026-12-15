@@ -6,6 +6,7 @@ import {
   PrimaryGeneratedColumn,
   type Relation,
 } from "typeorm";
+
 import { Bid } from "../bids/bid.entity.js";
 
 @Entity("auctions")
@@ -15,6 +16,9 @@ export class Auction {
 
   @Column({ length: 120 })
   title: string;
+
+  @Column({ type: "varchar", nullable: true })
+  imageUrl: string | null;
 
   @Column({ type: "text" })
   description: string;

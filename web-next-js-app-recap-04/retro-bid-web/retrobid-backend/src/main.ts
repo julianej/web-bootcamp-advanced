@@ -1,19 +1,24 @@
+
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module.js";
 
 async function bootstrap() {
-  const databasePath = process.env.BACKEND_PORT || 'data/retrobid-fresh.sqlite';
+  const port = process.env.BACKEND_PORT || 4000;
 
   const app = await NestFactory.create(AppModule);
 
-  // SET PREFIX for API routing (check lib/api.ts)
-  // also check @CONTROLLERS 
+  app.enableCors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
+    credentials: true,
+  });
+
+  // Global API prefix
   app.setGlobalPrefix("api");
 
-  await app.listen(4000);
+  await app.listen(port);
 
-  console.log(`RetroBid API running at http://localhost:4000`);
-  console.log(`Database: ${databasePath}`);  
-
+  console.log(`RetroBid API running at http://localhost:${port}`);
 }
+
 await bootstrap();

@@ -25,6 +25,7 @@ export class AuctionsService {
     const auction = await this.auctions.save(
       this.auctions.create({
         title: dto.title,
+        imageUrl: dto.imageUrl,
         description: dto.description,
         startingPriceInCents: dto.startingPriceInCents,
         endsAt: dto.endsAt ?? new Date(Date.now() + DEFAULT_DURATION_IN_MS),
@@ -66,16 +67,25 @@ export class AuctionsService {
     return builder.getMany();
   }
 
-  async findOne(id: string): Promise<Auction> {
-    const auction = await this.auctions.findOne({
-      where: { id },
-      relations: { bids: true },
-    });
-    if (!auction) {
-      throw new NotFoundException(`Auction ${id} not found`);
-    }
-    return auction;
+async findOne(id: string): Promise<Auction> {
+  const auction = await this.auctions.findOne({
+    where: { id },
+    relations: {
+      // seller: true,  // ❌ seller is not a relation
+      bids: true,
+    },
+  });
+
+  if (!auction) {
+    throw new NotFoundException(`Auction ${id} not found`);
   }
+
+  console.log("BACKEND AUCTION:", auction);
+console.log("BACKEND BIDS:", auction.bids);
+console.log("BACKEND BID COUNT:", auction.bids?.length);
+
+  return auction;
+}
 
   /** Every auction the user has bid on, once each, with all of its bids. */
   findBidOnBy(username: string): Promise<Auction[]> {

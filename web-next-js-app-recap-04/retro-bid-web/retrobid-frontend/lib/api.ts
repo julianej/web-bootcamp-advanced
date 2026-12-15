@@ -2,7 +2,7 @@ import "server-only";
 
 // implement Server Component so the backend address stays private.
 // This keeps the backend address private (server-side only).
-const API_URL = process.env.RETROBID_API_URL;
+const API_URL = process.env.RETROBID_API_URL || "http://localhost:4000";
 
 export async function getAuctions() {
 
@@ -25,6 +25,23 @@ export async function getAuctions() {
     throw new Error(
       `Failed to fetch auctions: ${response.status} ${response.statusText}`
     );
+  }
+
+  return response.json();
+}
+
+// AUCTION by ID
+
+export async function getAuctionById(id: string) {
+  const response = await fetch(
+    `${API_URL}/api/auctions/${id}`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch auction: ${response.status}`);
   }
 
   return response.json();

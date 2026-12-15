@@ -1,4 +1,7 @@
+
 import type { Auction } from "@/types/auction";
+import "./styles.css";    
+
 
 interface Props {
   auction: Auction;
@@ -9,34 +12,54 @@ export default function AuctionCard({
   auction,
   isClosed,
 }: Props) {
-  const formattedPrice = new Intl.NumberFormat(
-    "en-US",
-    {
-      style: "currency",
-      currency: "EUR",
-    }
-  ).format(auction.currentPrice / 100);
+
+  // Convert cents into euros and format the price
+  const formattedPrice = new Intl.NumberFormat("de-DE", {
+    style: "currency",
+    currency: "EUR",
+  }).format(auction.currentPriceInCents / 100);
 
   return (
     <article className="auction-card">
-      <h2>{auction.title}</h2>
 
-      <p>Seller: {auction.seller}</p>
+      <div className="auction-card-header">
+        <span className={`auction-status ${isClosed ? "closed" : "open"}`}>
+          {isClosed ? "Ended" : "Live auction"}
+        </span>
 
-      <p>Current price: {formattedPrice}</p>
+        <span className="auction-bids">
+          {auction.bidCount} bids
+        </span>
+      </div>
 
-      <p>Bids: {auction.bidCount}</p>
+      <div className="auction-card-content">
+        <h2>{auction.title}</h2>
 
-      {isClosed ? (
-        <p>
-          Winner: {auction.winner || "Nobody bid"}
+        <p className="auction-seller">
+          Sold by <strong>{auction.seller}</strong>
         </p>
-      ) : (
-        <p>
-          Ends:{" "}
-          {new Date(auction.endsAt).toLocaleString()}
-        </p>
-      )}
+
+        <div className="auction-price">
+          <span>Current price</span>
+          <strong>{formattedPrice}</strong>
+        </div>
+
+        <div className="auction-card-footer">
+          {isClosed ? (
+            <p>
+              Winner: <strong>{auction.winner || "Nobody bid"}</strong>
+            </p>
+          ) : (
+            <p>
+              Ends:{" "}
+              <strong>
+                {new Date(auction.endsAt).toLocaleString("de-DE")}
+              </strong>
+            </p>
+          )}
+        </div>
+      </div>
+
     </article>
   );
 }
