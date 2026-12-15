@@ -78,6 +78,7 @@ await list(sam, {
   description:
     "Folding instant camera, leather in good shape. Film not included.",
   startingPriceInCents: 9000,
+  imageUrl: "/retrobid-polarroid.png",
 });
 await list(pete, {
   title: "Sega Dreamcast with VMU",

@@ -56,5 +56,4 @@
 - [ ] Ensure `.env.local` is excluded from Git.
 - [ ] Commit and push the project to
 
-# RetroBid Web
-![Frontend-Backend Setup](retro-bid-web/retrobid-frontend/public/retrobid-grafic.png)
+

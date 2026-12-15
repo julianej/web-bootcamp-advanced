@@ -1,3 +1,6 @@
+# Api Set Up
+![Frontend-Backend Setup](retro-bid-web/retrobid-frontend/public/retrobid-grafic.png)
+
 
 # RetroBid Web
 ![Frontend-Backend Setup](./retrobid-frontend/public/retrobid-grafic-get-auctions.png)
@@ -112,4 +115,4 @@ return (
 
 
 ### BID HISTORY CONNECTION!
-[Frontend-Backend Connection](./retrobid-frontend/public/retrobid-grafic-bid-history.png)
+![Frontend-Backend Connection](./retrobid-frontend/public/retrobid-grafic-bid-history.png)

@@ -9,6 +9,9 @@ export class AuctionResponseDto {
   title: string;
 
   @Expose()
+  imageUrl: string | null;
+
+  @Expose()
   description: string;
 
   @Expose()
