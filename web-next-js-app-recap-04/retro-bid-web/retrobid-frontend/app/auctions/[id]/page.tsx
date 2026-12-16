@@ -5,9 +5,13 @@ import { getAuctionById } from "@/lib/api";
 import BidHistory from "@/app/components/bids/BidHistory";
 import AuctionCountdown from "@/app/components/auctions/AuctionCountdown";
 import { formatPriceInCents } from "@/lib/utils";
+import BidForm from "./BidForm";
+
+import { cookies } from "next/headers";
 
 import Link from "next/link";
 import AuctionImage from "@/app/components/auctions/AuctionImg";
+
 
 interface Props {
   params: Promise<{
@@ -23,6 +27,7 @@ export default async function AuctionDetailsPage({
 }: Props) {
   const { id } = await params;
 
+
   if (!UUID_REGEX.test(id)) {
     notFound();
   }
@@ -37,6 +42,38 @@ export default async function AuctionDetailsPage({
     notFound();
   }
 
+  // 3. Read authentication cookie
+  const cookieStore = await cookies();
+  const token = cookieStore.get("retrobid_token")?.value;
+
+  // 4. Extract username from JWT payload
+  let username: string | null = null;
+
+  if (token) {
+    try {
+      const payload = JSON.parse(
+        Buffer.from(token.split(".")[1], "base64url").toString("utf8")
+      );
+
+      if (
+        typeof payload.username === "string" &&
+        typeof payload.exp === "number" &&
+        payload.exp > Math.floor(Date.now() / 1000)
+      ) {
+        username = payload.username;
+      }
+    } catch {
+      username = null;
+    }
+  }
+
+  // 5. Determine whether the user can bid
+  const canBid =
+     Boolean(username) &&
+     username !== auction.seller
+     && auction.status === "open";
+
+  // 6. Format price
   const formatPrice = (price: number) =>
     `${(price / 100).toFixed(2)} €`;
 
@@ -95,9 +132,43 @@ export default async function AuctionDetailsPage({
         </div>
           <section className="rounded-xl border border-neutral-200 p-6 md:p-8">
 
-            <BidHistory bids={auction.bids ?? []} />
-          </section>
+          <BidHistory bids={auction.bids ?? []} />
 
+          </section>
+           {/* BID FORM / AUTHENTICATION */}
+            {!username ? (
+              <div className="rounded-lg border border-neutral-200 p-5">
+                <p className="mb-4 text-sm text-neutral-600">
+                  Sign in to participate in this auction and place your bid.
+                </p>
+
+                <Link
+                  href="/login"
+                  className="inline-flex items-center justify-center rounded-lg bg-neutral-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700"
+                >
+                  Sign in to place a bid →
+                </Link>
+              </div>
+            ) : canBid ? (
+              <BidForm
+                auctionId={auction.id}
+                startingPriceInCents={auction.startingPriceInCents}
+                currentPriceInCents={auction.currentPriceInCents}
+                bidCount={auction.bidCount}
+              />
+            ) : (
+              <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-5">
+                <p className="text-sm font-semibold text-neutral-800">
+                  Bidding unavailable
+                </p>
+
+                <p className="mt-1 text-sm leading-relaxed text-neutral-500">
+                  {username === auction.seller
+                    ? "You cannot place bids on your own auction."
+                    : "This auction is no longer accepting bids."}
+                </p>
+              </div>
+            )}
         </div>
 
         {/* SIDEBAR */}
