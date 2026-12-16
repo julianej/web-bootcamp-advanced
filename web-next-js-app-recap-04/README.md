@@ -81,6 +81,9 @@
 - [ ] Display the current number of open auctions.
 - [ ] Link each auction to its detail page.
 
+<img width="2466" height="1824" alt="Bildschirmfoto 2026-12-16 um 18 20 00" src="https://github.com/user-attachments/assets/5ee57ee2-3c75-43c0-9d10-83654f615753" />
+
+
 ### 2. New Auction (`/auctions/new`)
 
 - [ ] Requires authentication.
