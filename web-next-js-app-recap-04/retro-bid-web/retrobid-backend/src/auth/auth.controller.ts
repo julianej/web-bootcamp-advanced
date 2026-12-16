@@ -23,6 +23,7 @@ export class AuthController {
 @Post("login")
   @HttpCode(HttpStatus.OK)
   async login(@Body() dto: LoginDto): Promise<TokenResponseDto> {
+    console.log(dto);
     const accessToken = await this.authService.login(dto);
     return { accessToken };
   }

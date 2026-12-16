@@ -25,6 +25,7 @@ export class AuthService {
   async login(dto: LoginDto): Promise<string> {
     const user = await this.usersService.findByUsername(dto.username);
     // The same message for both cases, so the login does not reveal which usernames exist
+    console.log(user);
     if (!user || !(await argon2.verify(user.passwordHash, dto.password))) {
       throw new UnauthorizedException("Invalid username or password");
     }

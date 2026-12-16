@@ -111,7 +111,6 @@ export async function register(
 
 
 
-
 export async function login(
   _prevState: AuthState,
   formData: FormData,
@@ -126,9 +125,10 @@ export async function login(
   if (!API_URL) {
     return { error: "API URL is not configured." };
     }
+    console.log(API_URL)
 
   try {
-    const response = await fetch(`${API_URL}/auth/login`, {
+    const response = await fetch(`${API_URL}/api/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -136,6 +136,8 @@ export async function login(
       body: JSON.stringify({ username, password }),
       cache: "no-store",
     });
+
+    console.log(response.status)
 
     if (response.status === 401 || response.status === 404) {
       return { error: "Invalid username or password." };
@@ -167,4 +169,15 @@ export async function login(
   }
 
   redirect("/");
+}
+
+
+export async function logout(): Promise<void> {
+  const cookieStore = await cookies();
+
+  // Remove the JWT authentication cookie
+  cookieStore.delete("retrobid_token");
+
+  // Redirect after successful logout
+  redirect("/login");
 }
