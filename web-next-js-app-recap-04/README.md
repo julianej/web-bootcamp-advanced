@@ -68,7 +68,6 @@
 - [ ] My Bids (token)
 
 # RetroBid Pages
-<img width="3274" height="1928" alt="Bildschirmfoto 2026-12-16 um 15 19 26" src="https://github.com/user-attachments/assets/0525a101-66bc-47e9-bbfa-01d203945d03" />
 <img width="1536" height="1024" alt="retrobid-grafic-bid-authentification" src="https://github.com/user-attachments/assets/c5de6e98-1dd6-4cfa-8c93-d063963aa549" />
 
 
