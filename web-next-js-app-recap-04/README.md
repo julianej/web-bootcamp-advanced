@@ -1,3 +1,4 @@
+![Uploading Bildschirmfoto 2026-12-16 um 18.03.35.png…]()
 # RetroBid Web
 
 <img width="2506" height="1820" alt="Bildschirmfoto 2026-12-15 um 13 48 31" src="https://github.com/user-attachments/assets/fa54e45d-967e-48e1-acef-b7b34abd94d7" />
