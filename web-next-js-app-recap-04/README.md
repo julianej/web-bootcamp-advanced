@@ -62,7 +62,8 @@
 
 # RetroBid Pages
 <img width="3274" height="1928" alt="Bildschirmfoto 2026-12-16 um 15 19 26" src="https://github.com/user-attachments/assets/0525a101-66bc-47e9-bbfa-01d203945d03" />
-<img width="2884" height="1670" alt="Bildschirmfoto 2026-12-16 um 12 25 11" src="https://github.com/user-attachments/assets/1faada3a-6c01-4dff-827b-4876f2de017b" />
+
+<img width="1632" height="1592" alt="Bildschirmfoto 2026-12-16 um 11 52 55" src="https://github.com/user-attachments/assets/a4590cee-4d5a-4d3f-8b4b-4a5b0c5462a0" />
 
 
 
