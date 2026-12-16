@@ -93,6 +93,9 @@
 - [ ] Redirect to the newly created auction after successful submission.
 - [ ] Handle validation and API errors.
 
+<img width="2464" height="1846" alt="Bildschirmfoto 2026-12-16 um 18 21 21" src="https://github.com/user-attachments/assets/f0d406c1-9504-4500-8a5c-ab536df27082" />
+
+
 ### 3. Auction Details (`/auctions/[id]`)
 
 - [ ] Publicly accessible.
