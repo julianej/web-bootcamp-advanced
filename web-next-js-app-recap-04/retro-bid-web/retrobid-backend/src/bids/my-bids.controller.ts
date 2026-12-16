@@ -1,32 +1,25 @@
+
 import { Controller, Get } from "@nestjs/common";
-import {
-  getCurrentPriceInCents,
-  getMyBidStatus,
-  getMyHighestBidInCents,
-} from "../auctions/auction-state.js";
-import { AuctionsService } from "../auctions/auctions.service.js";
+import { plainToInstance } from "class-transformer";
 import type { AuthUser } from "../auth/auth.types.js";
 import { CurrentUser } from "../auth/current-user.decorator.js";
+import { BidsService } from "./bids.service.js";
 import { MyBidResponseDto } from "./dto/my-bid-response.dto.js";
 
-// The user comes from the token. A username in the path would either repeat it
-// or contradict it, so the route is /me/bids.
+// The user comes from the token.
+// No username is needed in the URL.
 @Controller("me/bids")
 export class MyBidsController {
-  constructor(private readonly auctionsService: AuctionsService) {}
+  constructor(private readonly bidsService: BidsService) {}
 
   @Get()
-  async findAll(@CurrentUser() user: AuthUser): Promise<MyBidResponseDto[]> {
-    const auctions = await this.auctionsService.findBidOnBy(user.username);
-    const now = new Date();
-    return auctions.map((auction) => ({
-      auctionId: auction.id,
-      title: auction.title,
-      endsAt: auction.endsAt,
-      currentPriceInCents: getCurrentPriceInCents(auction),
-      // Every auction in the list has at least one bid of this user
-      myHighestBidInCents: getMyHighestBidInCents(auction, user.username) ?? 0,
-      status: getMyBidStatus(auction, user.username, now),
-    }));
+  async findMyBids(
+    @CurrentUser() user: AuthUser,
+  ): Promise<MyBidResponseDto[]> {
+    const bids = await this.bidsService.findMyBids(user.username);
+
+    return plainToInstance(MyBidResponseDto, bids, {
+      excludeExtraneousValues: true,
+    });
   }
 }

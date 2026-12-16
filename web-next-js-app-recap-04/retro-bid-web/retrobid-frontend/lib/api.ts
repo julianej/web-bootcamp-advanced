@@ -1,4 +1,13 @@
+import { MyBid } from "@/app/types/my-bid";
 import "server-only";
+
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
 
 // implement Server Component so the backend address stays private.
 // This keeps the backend address private (server-side only).
@@ -42,6 +51,25 @@ export async function getAuctionById(id: string) {
 
   if (!response.ok) {
     throw new Error(`Failed to fetch auction: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+
+export async function getMyBids(token: string): Promise<MyBid[]> {
+  const API_URL = process.env.RETROBID_API_URL;
+
+  const response = await fetch(`${API_URL}/api/me/bids`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new ApiError(response.status, "Failed to fetch your bids");
   }
 
   return response.json();

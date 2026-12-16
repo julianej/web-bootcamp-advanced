@@ -33,22 +33,37 @@ export default async function Header() {
   const username = await getUsername();
 
   return (
-    <header className="border-b border-neutral-200 bg-white">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <header className="mx-auto border-b max-w-[1600px] px-4  border-neutral-200 bg-white">
+      <nav className="mx-auto flex items-center justify-between px-6 py-4">
 
         {/* Logo */}
         <Link href="/" className="text-xl font-bold tracking-tight">
           RetroBid
         </Link>
 
-        {/* Navigation */}
+       {/* Navigation */}
         <div className="flex items-center gap-6 text-sm font-medium">
 
           {username ? (
             <>
+              {/* Signed-in user */}
               <span className="text-neutral-600">
                 Hello, <strong className="text-black">{username}</strong>
               </span>
+
+              <Link
+                href="/my-bids"
+                className="text-neutral-700 transition hover:text-black"
+              >
+                My Bids
+              </Link>
+
+              <Link
+                href="/auctions/new"
+                className="rounded-md bg-black px-4 py-2 text-white transition hover:bg-neutral-700"
+              >
+                + Create Auction
+              </Link>
 
               <form action={logout}>
                 <button
@@ -61,29 +76,30 @@ export default async function Header() {
             </>
           ) : (
             <>
+              {/* Guest */}
               <Link
                 href="/login"
-                className="text-neutral-700 hover:text-black"
+                className="text-neutral-700 transition hover:text-black"
               >
                 Sign in
               </Link>
 
               <Link
                 href="/register"
-                className="rounded-md border border-neutral-300 px-4 py-2 transition hover:bg-neutral-700"
+                className="rounded-md border border-neutral-300 px-4 py-2 text-black transition hover:bg-neutral-100"
               >
                 Sign up
+              </Link>
+
+              <Link
+                href="/auctions/new"
+                className="rounded-md bg-black px-4 py-2 text-white transition hover:bg-neutral-700"
+              >
+                + Create Auction
               </Link>
             </>
           )}
 
-          {/* Always visible */}
-          <Link
-            href="/auctions/new"
-            className="rounded-md bg-black px-4 py-2 text-white transition hover:bg-neutral-700"
-          >
-            + Create Auction
-          </Link>
         </div>
       </nav>
     </header>

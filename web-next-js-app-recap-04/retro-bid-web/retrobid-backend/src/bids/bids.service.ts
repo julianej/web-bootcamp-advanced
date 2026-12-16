@@ -3,9 +3,20 @@ import {
   ForbiddenException,
   Injectable,
 } from "@nestjs/common";
+
+import {
+  getMinimumBidInCents, 
+  getStatus, 
+  getCurrentPriceInCents,
+  getMyBidStatus,
+  getMyHighestBidInCents,
+} from "../auctions/auction-state.js";
+
+
+import { MyBidResponseDto } from "./dto/my-bid-response.dto.js";
+
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { getMinimumBidInCents, getStatus } from "../auctions/auction-state.js";
 import { AuctionsService } from "../auctions/auctions.service.js";
 import { Bid } from "./bid.entity.js";
 
@@ -45,5 +56,38 @@ export class BidsService {
   async findForAuction(auctionId: string): Promise<Bid[]> {
     const auction = await this.auctionsService.findOne(auctionId);
     return auction.bids.toSorted((a, b) => b.amountInCents - a.amountInCents);
+  }
+
+ /**
+ * Returns one entry per auction the user has bid on.
+ * Each entry includes the user's highest bid and the current auction state.
+ */
+  async findMyBids(username: string): Promise<MyBidResponseDto[]> {
+    const bids = await this.bids.find({
+      where: { bidder: username },
+      relations: {
+        auction: {
+          bids: true,
+        },
+      },
+    });
+
+    // Multiple bids can belong to the same auction.
+    // We only want one result per auction.
+    const auctions = new Map(
+      bids.map((bid) => [bid.auction.id, bid.auction]),
+    );
+
+    const now = new Date();
+
+    return Array.from(auctions.values()).map((auction) => ({
+      auctionId: auction.id,
+      title: auction.title,
+      highestBidInCents:
+        getMyHighestBidInCents(auction, username)!,
+      currentPriceInCents: getCurrentPriceInCents(auction),
+      endsAt: auction.endsAt,
+      status: getMyBidStatus(auction, username, now),
+    }));
   }
 }

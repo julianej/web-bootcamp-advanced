@@ -58,6 +58,7 @@ export default async function HomePage({
       </div>
     </section>
 
+<section className="mx-auto border-b max-w-[1600px] px-4  border-neutral-200 bg-white">
       <AuctionFilter isClosed={isClosed} />
 
       {/* <h2>
@@ -71,7 +72,7 @@ export default async function HomePage({
             : "No open auctions found."}
         </p>
       ) : (
-        <section className="auction-list">
+        <section className="auction-list mx-auto border-b max-w-[1600px] px-4  border-neutral-200 bg-white">
           {sortedAuctions.map((auction) => (
             <Link
               key={auction.id}
@@ -85,6 +86,7 @@ export default async function HomePage({
           ))}
         </section>
       )}
+      </section>
     </main>
   );
 }

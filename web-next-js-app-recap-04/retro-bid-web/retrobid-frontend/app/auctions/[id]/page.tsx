@@ -8,6 +8,7 @@ import { formatPriceInCents } from "@/lib/utils";
 import BidForm from "./BidForm";
 
 import { cookies } from "next/headers";
+import { jwtVerify } from "jose";
 
 import Link from "next/link";
 import AuctionImage from "@/app/components/auctions/AuctionImg";
@@ -22,16 +23,18 @@ interface Props {
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+
 export default async function AuctionDetailsPage({
   params,
 }: Props) {
+  // 1. Get auction ID
   const { id } = await params;
-
 
   if (!UUID_REGEX.test(id)) {
     notFound();
   }
 
+  // 2. Fetch auction
   const auction = await getAuctionById(id);
 
     // console.log("AUCTION:", auction);
@@ -45,37 +48,37 @@ export default async function AuctionDetailsPage({
   // 3. Read authentication cookie
   const cookieStore = await cookies();
   const token = cookieStore.get("retrobid_token")?.value;
-
-  // 4. Extract username from JWT payload
+  
+  // 4. Verify JWT and retrieve username
   let username: string | null = null;
 
-  if (token) {
+  if (token && process.env.JWT_SECRET) {
     try {
-      const payload = JSON.parse(
-        Buffer.from(token.split(".")[1], "base64url").toString("utf8")
+      const secret = new TextEncoder().encode(
+        process.env.JWT_SECRET
       );
 
-      if (
-        typeof payload.username === "string" &&
-        typeof payload.exp === "number" &&
-        payload.exp > Math.floor(Date.now() / 1000)
-      ) {
+      const { payload } = await jwtVerify(token, secret);
+
+      if (typeof payload.username === "string") {
         username = payload.username;
       }
-    } catch {
+    } catch (error) {
+      console.error("JWT verification failed:", error);
       username = null;
     }
   }
 
-  // 5. Determine whether the user can bid
+  // 5. Check bidding eligibility
   const canBid =
-     Boolean(username) &&
-     username !== auction.seller
-     && auction.status === "open";
+    Boolean(username) &&
+    username !== auction.seller &&
+    auction.status === "open";
 
   // 6. Format price
   const formatPrice = (price: number) =>
     `${(price / 100).toFixed(2)} €`;
+
 
   return (
     <main className="mx-auto w-full max-w-[1440px] px-5 py-12 md:px-10 lg:px-16">
