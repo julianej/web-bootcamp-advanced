@@ -69,8 +69,6 @@
 
 # RetroBid Pages
 <img width="1536" height="1024" alt="retrobid-grafic-bid-authentification" src="https://github.com/user-attachments/assets/c5de6e98-1dd6-4cfa-8c93-d063963aa549" />
-<img width="3270" height="1768" alt="Bildschirmfoto 2026-12-16 um 18 00 15" src="https://github.com/user-attachments/assets/8b01c0f9-c1c6-4090-a078-ad0983295d47" />
-<img width="2476" height="1970" alt="Bildschirmfoto 2026-12-16 um 18 03 35" src="https://github.com/user-attachments/assets/a69d9cdd-fb81-4496-bb21-907e9021c9a6" />
 
 
 ## Pages & Routing
@@ -104,6 +102,9 @@
 - [ ] Display bid submission feedback.
 - [ ] Handle unavailable or invalid auction IDs.
 
+<img width="2476" height="1970" alt="Bildschirmfoto 2026-12-16 um 18 03 35" src="https://github.com/user-attachments/assets/a69d9cdd-fb81-4496-bb21-907e9021c9a6" />
+
+
 ### 4. Login (`/login`)
 
 - [ ] Display the login form.
@@ -133,3 +134,6 @@
 - [ ] Display the auction end date.
 - [ ] Display the user's bidding status (Leading / Outbid).
 - [ ] Handle loading, empty and error states.
+
+<img width="3270" height="1768" alt="Bildschirmfoto 2026-12-16 um 18 00 15" src="https://github.com/user-attachments/assets/8b01c0f9-c1c6-4090-a078-ad0983295d47" />
+
