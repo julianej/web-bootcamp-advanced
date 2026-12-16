@@ -34,6 +34,9 @@
 - [ ] Handle API errors and unsuccessful responses.
 - [ ] Keep backend communication server-side.
 
+<img width="1536" height="1024" alt="retrobid-grafic-get-auctions" src="https://github.com/user-attachments/assets/b379102a-2e2e-444d-a788-2a71a524e84e" />
+
+
 ## 4. Start Page
 
 - [ ] Create the RetroBid Web start page.
