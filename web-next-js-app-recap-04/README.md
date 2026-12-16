@@ -73,5 +73,63 @@
 <img width="2476" height="1970" alt="Bildschirmfoto 2026-12-16 um 18 03 35" src="https://github.com/user-attachments/assets/a69d9cdd-fb81-4496-bb21-907e9021c9a6" />
 
 
+## Pages & Routing
 
+### 1. Auction Overview (`/`)
 
+- [ ] Publicly accessible.
+- [ ] Fetch available auctions from the backend.
+- [ ] Display auction cards with relevant information.
+- [ ] Display the current number of open auctions.
+- [ ] Link each auction to its detail page.
+
+### 2. New Auction (`/auctions/new`)
+
+- [ ] Requires authentication.
+- [ ] Display the auction creation form.
+- [ ] Validate form inputs.
+- [ ] Submit new auctions to the backend using the authentication token.
+- [ ] Redirect to the newly created auction after successful submission.
+- [ ] Handle validation and API errors.
+
+### 3. Auction Details (`/auctions/[id]`)
+
+- [ ] Publicly accessible.
+- [ ] Fetch auction details using the auction ID.
+- [ ] Display auction information, current price and end date.
+- [ ] Display seller information.
+- [ ] Include a bid form for authenticated users.
+- [ ] Submit bids using the authentication token.
+- [ ] Validate bid amounts.
+- [ ] Display bid submission feedback.
+- [ ] Handle unavailable or invalid auction IDs.
+
+### 4. Login (`/login`)
+
+- [ ] Display the login form.
+- [ ] Authenticate users against the backend.
+- [ ] Validate login credentials.
+- [ ] Store the authentication token securely.
+- [ ] Redirect authenticated users after successful login.
+- [ ] Display authentication errors.
+
+### 5. Register (`/register`)
+
+- [ ] Display the registration form.
+- [ ] Collect username and password.
+- [ ] Validate registration inputs.
+- [ ] Submit registration data to the backend.
+- [ ] Handle registration errors.
+- [ ] Redirect users to login after successful registration.
+
+### 6. My Bids (`/my-bids`)
+
+- [ ] Requires authentication.
+- [ ] Fetch the authenticated user's bids from the backend.
+- [ ] Display every auction the user has bid on.
+- [ ] Display the auction title with a link to its detail page.
+- [ ] Display the user's highest bid.
+- [ ] Display the current auction price.
+- [ ] Display the auction end date.
+- [ ] Display the user's bidding status (Leading / Outbid).
+- [ ] Handle loading, empty and error states.
