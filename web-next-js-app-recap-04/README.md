@@ -126,6 +126,9 @@
 - [ ] Redirect authenticated users after successful login.
 - [ ] Display authentication errors.
 
+<img width="2502" height="1954" alt="Bildschirmfoto 2026-12-16 um 18 56 30" src="https://github.com/user-attachments/assets/d5bde453-263d-44f8-9af3-00026f3bff37" />
+
+
 ### 5. Register (`/register`)
 
 - [ ] Display the registration form.
