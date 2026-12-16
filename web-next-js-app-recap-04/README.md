@@ -111,7 +111,8 @@
 - [ ] Display bid submission feedback.
 - [ ] Handle unavailable or invalid auction IDs.
 
-<img width="2476" height="1970" alt="Bildschirmfoto 2026-12-16 um 18 03 35" src="https://github.com/user-attachments/assets/a69d9cdd-fb81-4496-bb21-907e9021c9a6" />
+
+<img width="3506" height="1942" alt="Bildschirmfoto 2026-12-15 um 13 52 26" src="https://github.com/user-attachments/assets/7bd2b628-4474-4cd5-bed8-de15531fb362" />
 
 ### FEATURE 3. Place a Bid (`/auctions/[id]`)
 <img width="2514" height="1736" alt="Bildschirmfoto 2026-12-16 um 18 41 32" src="https://github.com/user-attachments/assets/7a8a3f2e-4f2b-4d44-8715-f89196492725" />
@@ -151,4 +152,5 @@
 - [ ] Handle loading, empty and error states.
 
 <img width="3270" height="1768" alt="Bildschirmfoto 2026-12-16 um 18 00 15" src="https://github.com/user-attachments/assets/8b01c0f9-c1c6-4090-a078-ad0983295d47" />
+<img width="2476" height="1970" alt="Bildschirmfoto 2026-12-16 um 18 03 35" src="https://github.com/user-attachments/assets/a69d9cdd-fb81-4496-bb21-907e9021c9a6" />
 
