@@ -118,8 +118,7 @@ return (
 ![Frontend-Backend Connection](./retrobid-frontend/public/retrobid-grafic-bid-history.png)
 
 
-### Bonus: Watchlist
-## Implementation Order
+## Bonus: Watchlist - Implementation Order
 
 The Watchlist feature is implemented in five steps. Each step builds on the previous one, separating state management, data fetching, and UI functionality.
 
