@@ -59,4 +59,18 @@
 - [ ] Ensure `.env.local` is excluded from Git.
 - [ ] Commit and push the project to
 
+## 7.Pages
+
+- [ ] Auction Overview (public)
+- [ ] Auction New Form (Token)
+- [ ] Auction ID (public) + inkl Bid Form (Token)
+- [ ] Login / Register (token)
+- [ ] My Bids (token)
+
+# RetroBid Pages
+<img width="1536" height="1024" alt="retrobid-grafic-bid-authentification" src="https://github.com/user-attachments/assets/c5de6e98-1dd6-4cfa-8c93-d063963aa549" />
+
+
+
+
 
