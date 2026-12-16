@@ -113,6 +113,9 @@
 
 <img width="2476" height="1970" alt="Bildschirmfoto 2026-12-16 um 18 03 35" src="https://github.com/user-attachments/assets/a69d9cdd-fb81-4496-bb21-907e9021c9a6" />
 
+### FEATURE 3. Place a Bid (`/auctions/[id]`)
+<img width="2514" height="1736" alt="Bildschirmfoto 2026-12-16 um 18 41 32" src="https://github.com/user-attachments/assets/7a8a3f2e-4f2b-4d44-8715-f89196492725" />
+
 
 ### 4. Login (`/login`)
 
