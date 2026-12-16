@@ -61,6 +61,7 @@ const c64 = await list(rita, {
   title: "Commodore 64 with 1541 Floppy Drive",
   description: "Breadbin C64, tested, with power supply and two joysticks.",
   startingPriceInCents: 12000,
+  imageUrl: "/retrobid-commodore.png",
 });
 const gameBoy = await list(rita, {
   title: "Game Boy Color, Atomic Purple",

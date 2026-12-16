@@ -1,8 +1,9 @@
 
 import { getAuctions } from "@/lib/api";
 import Link from "next/link";
-import Image from "next/image";
+import AuctionImage from "../components/auctions/AuctionImg";
 
+// AUCTION TYPE
 export type Auction = {
   id: string;
   title: string;
@@ -12,13 +13,24 @@ export type Auction = {
   bidCount: number;
   status: string;
   endsAt: string;
-  imgUrl?: string;
+  imageUrl?: string | null;
 };
 
+// AUCTION OVERVIEW PAGE
 export default async function AuctionsPage() {
 
   // 1. FETCH DATA FROM BACKEND
   const auctions = await getAuctions();
+
+  console.log("AUCTIONS:", auctions);
+
+    console.log(
+    "IMAGE URLS:",
+    auctions.map((auction) => ({
+        title: auction.title,
+        imgUrl: auction.imageUrl,
+    }))
+    );
 
   // 2. FILTER OPEN AUCTIONS
   const openAuctions = auctions.filter(
@@ -58,38 +70,20 @@ export default async function AuctionsPage() {
 
         {/* AUCTIONS LIST */}
         {hasAuctions ? (
-
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
             {openAuctions.map((auction) => (
-
-              <article
-                key={auction.id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition hover:border-neutral-400 hover:shadow-lg"
-              >
-
+                <article key={auction.id}>
                 {/* AUCTION IMAGE */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
-
-                  {auction.imgUrl ? (
-                    <Image
-                      src={auction.imgUrl}
-                      alt={auction.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-sm text-neutral-400">
-                      No image available
-                    </div>
-                  )}
-
+                  <AuctionImage
+                    imageUrl={auction.imageUrl}
+                    title={auction.title}
+                  />
                 </div>
 
                 {/* AUCTION DETAILS */}
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-
                   <span className="mb-3 w-fit rounded-full border border-green-600/30 bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
                     Open
                   </span>
@@ -129,11 +123,9 @@ export default async function AuctionsPage() {
 
                 </div>
               </article>
-
             ))}
 
           </div>
-
         ) : (
 
           /* EMPTY STATE */
@@ -148,9 +140,7 @@ export default async function AuctionsPage() {
               </p>
             </div>
           </section>
-
         )}
-
       </section>
     </main>
   );
