@@ -10,7 +10,6 @@ export type AuthState = {
   error?: string;
 };
 
-
 export async function register(
   _prevState: AuthState,
   formData: FormData,
@@ -108,7 +107,6 @@ export async function register(
   // 4. Redirect after successful registration and login.
   redirect("/");
 }
-
 
 
 export async function login(

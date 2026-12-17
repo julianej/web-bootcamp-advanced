@@ -5,6 +5,7 @@ import { ApiError, getMyBids } from "@/lib/api";
 import Link from "next/link";
 
 export default async function MyBidsPage() {
+    
   // AUTH COOKIES JWT
   const cookieStore = await cookies();
   const token = cookieStore.get("retrobid_token")?.value;

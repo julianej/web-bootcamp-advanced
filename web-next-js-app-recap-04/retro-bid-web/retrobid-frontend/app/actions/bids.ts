@@ -11,14 +11,9 @@
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { BidResult } from "../types/my-bid";
 
 const API_URL = process.env.RETROBID_API_URL;
-
-export type BidResult = {
-  success?: boolean;
-  error?: string;
-  status?: number;
-};
 
 export async function placeBid(
   // PROPS of create-bid.dto

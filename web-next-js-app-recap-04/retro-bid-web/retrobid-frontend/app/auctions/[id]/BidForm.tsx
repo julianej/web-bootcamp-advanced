@@ -18,6 +18,7 @@ export default function BidForm({
   currentPriceInCents,
   bidCount,
 }: BidFormProps) {
+    
   const router = useRouter();
 
   const [amount, setAmount] = useState("");

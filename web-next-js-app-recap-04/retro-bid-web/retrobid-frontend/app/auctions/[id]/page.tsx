@@ -8,7 +8,7 @@ import { formatPriceInCents } from "@/lib/utils";
 import BidForm from "./BidForm";
 
 import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
+import { decodeJwt } from "jose";
 
 import Link from "next/link";
 import AuctionImage from "@/app/components/auctions/AuctionImg";
@@ -46,35 +46,36 @@ export default async function AuctionDetailsPage({
   }
 
   // 3. Read authentication cookie
-  const cookieStore = await cookies();
-  const token = cookieStore.get("retrobid_token")?.value;
-  
-  // 4. Verify JWT and retrieve username
-  let username: string | null = null;
+const cookieStore = await cookies();
+const token = cookieStore.get("retrobid_token")?.value;
 
-  if (token && process.env.JWT_SECRET) {
-    try {
-      const secret = new TextEncoder().encode(
-        process.env.JWT_SECRET
-      );
+// 4. Decode JWT and retrieve username
+let username: string | null = null;
 
-      const { payload } = await jwtVerify(token, secret);
+if (token) {
+  try {
+    const payload = decodeJwt(token);
 
-      if (typeof payload.username === "string") {
-        username = payload.username;
-      }
-    } catch (error) {
-      console.error("JWT verification failed:", error);
-      username = null;
+    // Check expiration
+    const isExpired =
+      typeof payload.exp !== "number" ||
+      payload.exp * 1000 <= Date.now();
+
+    if (!isExpired && typeof payload.username === "string") {
+      username = payload.username;
     }
+  } catch (error) {
+    console.error("JWT decoding failed:", error);
+    username = null;
   }
+}
 
-  // 5. Check bidding eligibility
-  const canBid =
-    Boolean(username) &&
-    username !== auction.seller &&
-    auction.status === "open";
-
+// 5. Check bidding eligibility
+const canBid =
+  Boolean(username) &&
+  username !== auction.seller &&
+  auction.status === "open";
+  
   // 6. Format price
   const formatPrice = (price: number) =>
     `${(price / 100).toFixed(2)} €`;
