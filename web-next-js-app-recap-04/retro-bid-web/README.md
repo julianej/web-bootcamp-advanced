@@ -116,3 +116,70 @@ return (
 
 ### BID HISTORY CONNECTION!
 ![Frontend-Backend Connection](./retrobid-frontend/public/retrobid-grafic-bid-history.png)
+
+
+## Bonus: Watchlist - Implementation Order
+
+The Watchlist feature is implemented in five steps. Each step builds on the previous one, separating state management, data fetching, and UI functionality.
+
+### Step 1 – Zustand Store
+
+**Foundation**
+
+`lib/stores/watchlist-store.ts`
+
+- [ ] Create a Zustand store.
+- [ ] Store auction IDs in an array.
+- [ ] Implement `addToWatchlist()`, `removeFromWatchlist()` and `toggleWatchlist()`.
+- [ ] Enable the `persist` middleware to save IDs in `localStorage`.
+- [ ] Ensure the watchlist survives browser reloads.
+
+### Step 2 – Route Handler
+
+`app/api/watchlist/route.ts`
+
+- [ ] Receive auction IDs from the frontend.
+- [ ] Fetch current auction data from the NestJS backend.
+- [ ] Return only auctions matching the requested IDs.
+- [ ] Exclude withdrawn auctions.
+- [ ] Use `cache: "no-store"` to ensure fresh auction data.
+
+### Step 3 – Watch Button
+
+`components/WatchButton.tsx`
+
+- [ ] Implement as a Client Component (`"use client"`).
+- [ ] Read and update the Zustand store.
+- [ ] Display the appropriate Watch / Unwatch state.
+- [ ] Reuse the component on auction cards and auction detail pages.
+
+### Step 4 – Header Counter
+
+`components/WatchlistCount.tsx`
+
+- [ ] Read the number of stored auction IDs from Zustand.
+- [ ] Display the watchlist count next to the Watchlist navigation link.
+- [ ] Update the count immediately when an auction is added or removed.
+
+### Step 5 – Watchlist Page
+
+`app/watchlist/page.tsx`
+
+- [ ] Read stored auction IDs after client-side hydration.
+- [ ] Fetch current auction data from `/api/watchlist`.
+- [ ] Display each auction's title, current price and status.
+- [ ] Allow users to remove auctions from their watchlist.
+- [ ] Handle empty watchlists and loading states.
+- [ ] Ensure withdrawn auctions no longer appear in the list.
+
+---
+
+### Acceptance Test
+
+- [ ] Open RetroBid as a guest.
+- [ ] Add two auctions to the watchlist.
+- [ ] Navigate to `/watchlist`.
+- [ ] Reload the browser.
+- [ ] Verify that both auctions are still displayed.
+- [ ] Verify that current prices and statuses are retrieved from the backend.
+- [ ] Verify that withdrawn auctions disappear from the watchlist.
