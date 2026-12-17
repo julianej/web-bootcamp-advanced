@@ -153,6 +153,8 @@ The RetroBid API is available as a Docker image on Docker Hub.
 Pull the image:
 
 ```bash
+- 5433 is the port accessible from your Mac.
+- 5432 is the PostgreSQL port inside the container.
 docker pull julianej/retrobid:1.0
 ```
 
