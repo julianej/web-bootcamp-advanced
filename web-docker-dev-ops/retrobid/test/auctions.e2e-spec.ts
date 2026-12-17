@@ -109,6 +109,25 @@ describe("Auctions (e2e)", () => {
     });
   });
 
+
+  it("sets createdAt to the current time", async () => {
+    // Arrange: create an auction
+    const id = await listItem(app, ada);
+
+    // Act: retrieve the auction
+    const response = await request(app.getHttpServer())
+      .get(`/auctions/${id}`)
+      .expect(200);
+
+    // Assert: createdAt is within 5 seconds of now
+    const { createdAt } = response.body;
+
+    expect(
+      Math.abs(Date.now() - Date.parse(createdAt)),
+    ).toBeLessThan(5000);
+  });
+
+
   describe("managing a listing", () => {
     it("lets only the seller fix the text, and only until the first bid", async () => {
       const bob = await signUp(app, "bob");

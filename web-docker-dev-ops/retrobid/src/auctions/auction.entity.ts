@@ -29,7 +29,7 @@ export class Auction {
   @Column({ length: 40 })
   seller: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: "timestamptz" })
   createdAt: Date;
 
   @OneToMany(() => Bid, (bid) => bid.auction)

@@ -1,3 +1,4 @@
+
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -8,5 +9,10 @@ export default defineConfig({
     globals: true,
     root: "./",
     include: ["**/*.spec.ts"],
+    fileParallelism: false,
+    env: {
+      DATABASE_URL: "postgres://postgres:postgres@localhost:5433/retrobid_test",
+      TZ: "Europe/Berlin",
+    },
   },
 });
