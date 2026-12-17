@@ -134,4 +134,39 @@ src/
   bids/       bids, POST and GET /auctions/:id/bids, and GET /me/bids
   common/     the @Trim() decorator for DTOs
 test/         e2e tests and their helpers
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
 ```
+
+
+## Docker Image
+
+![RetroBid Docker Hub](public/Bildschirmfoto 2026-12-17 um 13.28.14.png)
+
+The RetroBid API is available as a Docker image on Docker Hub.
+
+**Image:** [`julianej/retrobid:1.0`](https://hub.docker.com/r/julianej/retrobid)
+
+Pull the image:
+
+```bash
+docker pull julianej/retrobid:1.0
+```
+
+Run the container:
+
+```bash
+docker run --rm \
+  --name retrobid \
+  -p 4000:4000 \
+  -e PORT=4000 \
+  -e DATABASE_URL="your-database-url" \
+  -e JWT_SECRET="your-jwt-secret" \
+  julianej/retrobid:1.0
+```
+
+The API is then available at:
+
+`http://localhost:4000`
