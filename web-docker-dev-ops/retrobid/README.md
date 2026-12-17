@@ -143,7 +143,8 @@ README.md
 
 ## Docker Image
 
-![RetroBid Docker Hub](public/Bildschirmfoto 2026-12-17 um 13.28.14.png)
+![RetroBid Docker Hub](public/docker-container-images.png)
+![RetroBid Docker Hub](public/docker-hub.png)
 
 The RetroBid API is available as a Docker image on Docker Hub.
 
