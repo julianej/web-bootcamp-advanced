@@ -26,6 +26,6 @@ export class Bid {
   @Column()
   amountInCents: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: "timestamptz" })
   createdAt: Date;
 }

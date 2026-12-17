@@ -17,7 +17,7 @@ export class User {
   @Column()
   passwordHash: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: "timestamptz" })
   createdAt: Date;
 }
 

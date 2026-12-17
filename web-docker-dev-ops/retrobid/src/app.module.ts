@@ -14,8 +14,8 @@ import { UsersModule } from "./users/users.module.js";
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: "better-sqlite3",
-        database: config.getOrThrow<string>("DATABASE_PATH"),
+        type: "postgres",
+        url: config.getOrThrow<string>("DATABASE_URL"),
         autoLoadEntities: true,
         synchronize: true,
       }),
