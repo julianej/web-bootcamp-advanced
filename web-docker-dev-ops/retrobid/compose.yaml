@@ -46,7 +46,11 @@ services:
       timeout: 5s
       retries: 5
 
-  retrobid:
+# Test the API 
+# curl -i http://localhost:4000/auctions
+# verify the port is FREE: lsof -i :4000
+
+  retrobid:   # CORRECT: direct child of services
     profiles: ["prod"]
     build: .
     container_name: retrobid-api
@@ -68,8 +72,10 @@ services:
       POSTGRES_USER: retrobid
       POSTGRES_PASSWORD: retrobid_prod
       POSTGRES_DB: retrobid
-    volumes:
-      - postgres_prod_data:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5434:5432"
+    tmpfs:
+      - /var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -79,3 +85,34 @@ services:
 volumes:
   postgres_data:
   postgres_prod_data:
+
+#url -i http://localhost:4000/auctions                                                        
+# HTTP/1.1 200 OK
+# X-Powered-By: Express
+# Content-Type: application/json; charset=utf-8
+# Content-Length: 2
+# ETag: W/"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w"
+# Date: Fri, 18 Dec 2026 17:05:46 GMT
+# Connection: keep-alive
+# Keep-Alive: timeout=5
+
+# Check whether production has existing tables
+# docker compose --profile prod exec db-prod \                                                   
+# psql -U retrobid -d retrobid -c '\dt'
+
+#            List of tables
+#  Schema |   Name   | Type  |  Owner   
+# --------+----------+-------+----------
+#  public | auctions | table | retrobid
+#  public | bids     | table | retrobid
+#  public | users    | table | retrobid
+# (3 rows)
+
+
+# CHECK MIGRATION
+#docker compose --profile prod exec db-prod \
+# psql -U retrobid -d retrobid \
+# -c 'SELECT * FROM migrations;'
+
+# Don't manually create the migrations table or write a migration yourself. 
+# TypeORM will create that table automatically when it runs the first CLI-generated migration.
