@@ -173,3 +173,7 @@ docker run --rm \
 The API is then available at:
 
 `http://localhost:4000`
+
+## Docker Production Image
+<img width="2532" height="1430" alt="Bildschirmfoto 2026-12-18 um 17 38 25" src="https://github.com/user-attachments/assets/96362819-5137-402d-b479-b562cffad5c7" />
+
