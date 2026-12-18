@@ -176,4 +176,5 @@ The API is then available at:
 
 ## Docker Production Image
 <img width="2532" height="1430" alt="Bildschirmfoto 2026-12-18 um 17 38 25" src="https://github.com/user-attachments/assets/96362819-5137-402d-b479-b562cffad5c7" />
+<img width="3484" height="2114" alt="Bildschirmfoto 2026-12-18 um 18 05 21" src="https://github.com/user-attachments/assets/292e30f4-80c9-4e90-9953-fd8d35ae63ef" />
 
