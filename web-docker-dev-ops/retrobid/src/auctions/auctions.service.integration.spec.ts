@@ -7,6 +7,8 @@ import { BidsService } from "../bids/bids.service.js";
 import { Auction } from "./auction.entity.js";
 import { AuctionsService } from "./auctions.service.js";
 
+import { DataSource } from "typeorm";
+
 const minutes = (count: number) => new Date(Date.now() + count * 60 * 1000);
 
 describe("AuctionsService with a database", () => {
@@ -14,6 +16,7 @@ describe("AuctionsService with a database", () => {
   let auctionsService: AuctionsService;
   let bidsService: BidsService;
   let auctions: Repository<Auction>;
+  let bids: Repository<Bid>;
 
   async function listItem(title: string, startingPriceInCents: number) {
     const auction = await auctionsService.createAuction("ada", {
@@ -32,8 +35,8 @@ describe("AuctionsService with a database", () => {
     moduleRef = await Test.createTestingModule({
       imports: [
         TypeOrmModule.forRoot({
-          type: "better-sqlite3",
-          database: ":memory:",
+          type: "postgres",
+          url: process.env.DATABASE_URL,
           autoLoadEntities: true,
           synchronize: true,
         }),
@@ -41,9 +44,17 @@ describe("AuctionsService with a database", () => {
       ],
     }).compile();
 
+
     auctionsService = moduleRef.get(AuctionsService);
     bidsService = moduleRef.get(BidsService);
+
     auctions = moduleRef.get(getRepositoryToken(Auction));
+    bids = moduleRef.get(getRepositoryToken(Bid));
+
+    // CLEAR DATA: TRUNCATE TABLE	Leert Tabellen vollständig.
+    await moduleRef.get(DataSource).query(`
+      TRUNCATE TABLE "bids", "auctions" RESTART IDENTITY CASCADE
+    `);
   });
 
   afterEach(async () => {
